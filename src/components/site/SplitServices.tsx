@@ -27,7 +27,7 @@ export function SplitServices() {
           Six divisions. <span className="accent text-gold">One team on your side.</span>
         </h2>
       </div>
-      <div className="mx-auto max-w-[96rem] px-3 pb-[20vh] md:px-8">
+      <div className="mx-auto max-w-[96rem] px-3 pb-10 md:px-8 lg:pb-[6vh]">
         {divisions.map((d, i) => <Card key={d.slug} i={i} slug={d.slug} no={d.no} name={d.name} intro={d.intro} tags={d.services.slice(0, 4)} />)}
       </div>
     </section>

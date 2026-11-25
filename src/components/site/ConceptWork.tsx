@@ -45,19 +45,8 @@ export function FrameworkDetail() {
   return (
     <section data-phoenix="fwdetail" className="bg-obsidian px-5 py-24 text-ivory md:px-10">
       <div className="mx-auto max-w-6xl">
-        <p className="eyebrow text-gold">The 5D framework, stage by stage</p>
-        <ol className="mt-10 divide-y divide-ivory/15 border-y border-ivory/15">
-          {stages.map((s, i) => (
-            <li key={s.name} className="grid gap-3 py-7 md:grid-cols-[3rem_10rem_1fr_1fr_1fr] md:gap-8">
-              <span className="font-mono text-sm text-gold">0{i + 1}</span>
-              <h3 className="display-caps text-2xl">{s.name}</h3>
-              <p className="text-ivory/80"><span className="eyebrow block text-xs text-ivory/50">What happens</span>{s.text}</p>
-              <p className="text-ivory/80"><span className="eyebrow block text-xs text-ivory/50">You receive</span>{s.get}</p>
-              <p className="text-ivory/80"><span className="eyebrow block text-xs text-ivory/50">Your part</span>{s.you}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <p className="eyebrow text-gold">How engagements are structured</p>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
           <div className="rounded-3xl bg-plum p-8"><p className="font-mono text-xs text-gold">Discover + Define</p><h3 className="display-caps mt-2 text-2xl">30-day diagnostic sprint</h3><p className="mt-3 text-ivory/80">An audit, ranked priorities and agreed KPIs, ending in a Day-30 decision gate. You can stop here and keep the plan.</p></div>
           <div className="rounded-3xl bg-plum-2 p-8"><p className="font-mono text-xs text-gold">Design + Deliver + Develop</p><h3 className="display-caps mt-2 text-2xl">90-day programme</h3><p className="mt-3 text-ivory/80">If you go ahead, we build and run the plan in a pilot, report weekly and scale what works. Individual services can also be hired on their own.</p></div>
         </div>

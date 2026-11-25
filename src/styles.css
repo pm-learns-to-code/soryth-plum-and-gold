@@ -140,3 +140,4 @@
 
 /* The guide's gentle hover while it flies with the scroll. */
 @keyframes phoenix-hover { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(-2deg); } }
+.phoenix-hover { animation: phoenix-hover 7s ease-in-out infinite; }

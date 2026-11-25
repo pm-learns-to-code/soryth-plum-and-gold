@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { LivePhoenix } from "@/components/keeper/LivePhoenix";
 import { CONTACT, SITE, divisions, industries, services } from "@/content/site";
 
 const links = [
@@ -78,7 +79,11 @@ export function PageShell({ crumbs, eyebrow, title, lead, cta, children }: {
       <SiteHeader />
       <main>
         <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_80%_0%,var(--plum-2),var(--obsidian)_60%)] px-5 pb-20 pt-36 md:px-10">
-          <div className="mx-auto max-w-6xl">
+          <motion.div aria-hidden initial={{ opacity: 0, x: 80, y: -30 }} animate={{ opacity: 0.85, x: 0, y: 0 }} transition={{ duration: 1.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute right-[4vw] top-1/2 hidden w-[26vw] max-w-[440px] -translate-y-1/2 lg:block">
+            <div className="phoenix-hover"><LivePhoenix flip className="w-full drop-shadow-[0_0_40px_color-mix(in_oklab,var(--gold)_35%,transparent)]" /></div>
+          </motion.div>
+          <div className="relative mx-auto max-w-6xl">
             <nav aria-label="Breadcrumb" className="font-mono text-xs uppercase tracking-wider text-ivory/60">
               <ol className="flex flex-wrap gap-2">
                 <li><Link to="/" className="hover:text-gold">Home</Link></li>
@@ -91,7 +96,7 @@ export function PageShell({ crumbs, eyebrow, title, lead, cta, children }: {
             </nav>
             <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="eyebrow mt-12 text-gold">{eyebrow}</motion.p>
             <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="display-caps mt-4 max-w-5xl text-[11vw] leading-[0.92] md:text-[5.5vw]">{title}</motion.h1>
+              className="display-caps mt-4 max-w-5xl text-[11vw] leading-[0.92] md:text-[5.5vw] lg:max-w-[62%]">{title}</motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="mt-8 max-w-2xl text-lg leading-relaxed text-ivory/80 md:text-xl">{lead}</motion.p>
             {cta && <a href={cta.href} className="mt-10 inline-block rounded-full bg-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-obsidian transition hover:scale-105">{cta.label} →</a>}
           </div>

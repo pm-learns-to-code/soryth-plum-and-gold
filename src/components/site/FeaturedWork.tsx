@@ -47,7 +47,7 @@ export function FeaturedProjects({ list = projects }: { list?: Project[] }) {
 /** Homepage block: the real featured projects. */
 export function FeaturedWork() {
   return (
-    <section id="selected-work" data-phoenix="selected" className="bg-obsidian px-5 py-28 text-ivory md:px-10">
+    <section id="selected-work" data-phoenix="selected" className="bg-obsidian px-5 pb-28 pt-16 text-ivory md:px-10">
       <div className="mx-auto max-w-7xl">
         <p className="eyebrow text-gold">Selected work · live projects</p>
         <h2 className="display-caps mt-3 max-w-4xl text-[10vw] leading-[0.9] md:text-[5vw]">Work you can <span className="accent text-gold">open and use.</span></h2>
