@@ -28,4 +28,4 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
-- The Keeper of Origin is one reusable R3F component (src/components/keeper), lazy-loaded client-side; swap the procedural KeeperModel for a GLB without changing its props — one master character for every appearance.
+- The signature character (currently the Eternal Phoenix) is one reusable R3F component (src/components/keeper), lazy-loaded client-side; swap the procedural KeeperModel for a GLB without changing its props — one master character for every appearance.

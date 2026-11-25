@@ -4,7 +4,7 @@ import { useMemo, useRef, useEffect, useState } from "react";
 import * as THREE from "three";
 
 /**
- * THE KEEPER OF ORIGIN — Soryth's master character.
+ * THE ETERNAL PHOENIX — Soryth's master character.
  * Procedural placeholder: swap <KeeperModel/> for a GLB later; keep the same props.
  */
 export type KeeperProps = {
@@ -36,78 +36,151 @@ function useReducedMotion() {
   return r;
 }
 
+const FEATHER_GOLD = new THREE.Color("#C99B55");
+const FEATHER_PLUM = new THREE.Color("#5A2C58");
+const OPEN_FOLDED = -1.05; // wing rotation when closed
+const FLAP_SPEED = 0.7;
+const FLAP_AMP = 0.07;
+
+/** Long sculptural blade along +x, length 1, with a centre rib bevel. */
+function useBlade(width: number) {
+  return useMemo(() => {
+    const sh = new THREE.Shape();
+    sh.moveTo(0, 0);
+    sh.bezierCurveTo(0.25, width, 0.7, width * 0.9, 1, 0);
+    sh.bezierCurveTo(0.7, -width * 0.35, 0.25, -width * 0.45, 0, 0);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 0.006, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.008, bevelSegments: 2, curveSegments: 14 });
+    g.computeVertexNormals();
+    return g;
+  }, [width]);
+}
+
+type Layer = { n: number; len: (u: number) => number; a0: number; a1: number; from: number; z: number; w: number };
+const LAYERS: Layer[] = [
+  { n: 11, len: (u) => 1.1 + u * 1.5, a0: -0.55, a1: 1.05, from: 0.45, z: -0.02, w: 0.16 }, // primaries
+  { n: 13, len: (u) => 0.95 + u * 0.35, a0: -1.75, a1: -0.6, from: 0.0, z: 0.0, w: 0.2 },   // secondaries
+  { n: 16, len: (u) => 0.45 + u * 0.35, a0: -1.5, a1: 0.5, from: 0.05, z: 0.03, w: 0.22 },   // coverts
+];
+const arm = (t: number) => new THREE.Vector3(0.2 + t * 1.9, 0.55 + t * 0.85 - t * t * 0.25, -t * 0.25);
+
+function Wing({ open, side, t }: { open: { current: number }; side: 1 | -1; t: { current: number } }) {
+  const g = useRef<THREE.Group>(null);
+  const refs = useRef<(THREE.InstancedMesh | null)[]>([]);
+  const blades = [useBlade(0.16), useBlade(0.2), useBlade(0.22)];
+  const tmp = useMemo(() => new THREE.Object3D(), []);
+  const tint = useMemo(() => new THREE.Color(), []);
+  useEffect(() => {
+    LAYERS.forEach((L, li) => {
+      const m = refs.current[li]; if (!m) return;
+      for (let i = 0; i < L.n; i++) {
+        const k = (i * 37 + li * 11) % 7;
+        tint.copy(FEATHER_GOLD).lerp(FEATHER_PLUM, li === 0 ? (k < 3 ? 0.55 : 0.1) : k < 2 ? 0.45 : 0.05);
+        m.setColorAt(i, tint);
+      }
+      if (m.instanceColor) m.instanceColor.needsUpdate = true;
+    });
+  }, [tint]);
+  useFrame(() => {
+    const o = open.current, time = t.current;
+    if (g.current) {
+      g.current.rotation.z = THREE.MathUtils.lerp(OPEN_FOLDED, 0, o) + Math.sin(time * FLAP_SPEED) * FLAP_AMP * o;
+      g.current.rotation.y = Math.sin(time * FLAP_SPEED + 0.6) * 0.06 * o + (1 - o) * 0.5;
+    }
+    LAYERS.forEach((L, li) => {
+      const m = refs.current[li]; if (!m) return;
+      for (let i = 0; i < L.n; i++) {
+        const u = i / (L.n - 1);
+        const p = arm(L.from + u * (1 - L.from));
+        const full = THREE.MathUtils.lerp(L.a0, L.a1, u);
+        const ang = THREE.MathUtils.lerp(-1.45, full, 0.25 + 0.75 * o) + Math.sin(time * 1.3 + i * 0.6 + li) * 0.015;
+        tmp.position.set(p.x, p.y, p.z + L.z + i * 0.002);
+        tmp.rotation.set(0.15 * (1 - u), -0.12, ang);
+        const l = L.len(u);
+        tmp.scale.set(l, 1, 1);
+        tmp.updateMatrix();
+        m.setMatrixAt(i, tmp.matrix);
+      }
+      m.instanceMatrix.needsUpdate = true;
+    });
+  });
+  return (
+    <group ref={g} scale={[side, 1, 1]}>
+      {LAYERS.map((L, li) => (
+        <instancedMesh key={li} ref={(r) => { refs.current[li] = r; }} args={[blades[li], undefined, L.n]}>
+          <meshPhysicalMaterial metalness={1} roughness={0.27 + li * 0.04} clearcoat={0.4} clearcoatRoughness={0.3} side={THREE.DoubleSide} />
+        </instancedMesh>
+      ))}
+    </group>
+  );
+}
+
+/** Tail: two ribbons tracing a vertical figure-8 beneath the body. */
+class TailCurve extends THREE.Curve<THREE.Vector3> {
+  constructor(private phase = 0) { super(); }
+  override getPoint(t: number, target = new THREE.Vector3()) {
+    const a = t * Math.PI * 1.85 + this.phase;
+    const d = 1 + Math.sin(a) ** 2;
+    return target.set((0.55 * Math.sin(a) * Math.cos(a)) / d * 2, 0.3 - (1.1 * (Math.cos(a) + 1)) / d - t * 0.4, 0.15 * Math.sin(a));
+  }
+}
+
 function KeeperModel({ reveal, still }: { reveal: KeeperProps["reveal"]; still: boolean }) {
   const root = useRef<THREE.Group>(null);
   const head = useRef<THREE.Group>(null);
-  const infinity = useRef<THREE.Group>(null);
   const key = useRef<THREE.PointLight>(null);
-  const goldMat = useRef<THREE.MeshPhysicalMaterial>(null);
+  const eye = useRef<THREE.MeshStandardMaterial>(null);
+  const open = useRef(0);
+  const time = useRef(0);
 
-  // Faceless architectural helmet — a lathe silhouette, tall and narrow, cut by a vertical slit.
-  const helmet = useMemo(() => {
-    const pts: THREE.Vector2[] = [];
-    const prof: [number, number][] = [
-      [0.0, -1.55], [0.32, -1.5], [0.42, -1.25], [0.36, -1.0], [0.5, -0.7], [0.66, -0.25],
-      [0.72, 0.2], [0.7, 0.6], [0.6, 0.95], [0.42, 1.25], [0.2, 1.48], [0.0, 1.58],
-    ];
-    prof.forEach(([x, y]) => pts.push(new THREE.Vector2(x, y)));
-    const g = new THREE.LatheGeometry(pts, 7, Math.PI * 0.08, Math.PI * 1.84); // heptagonal facets, open front seam
-    g.computeVertexNormals();
-    return g;
-  }, []);
-  const inner = useMemo(() => new THREE.LatheGeometry(
-    [[0, -1.2], [0.4, -0.8], [0.55, 0], [0.48, 0.8], [0, 1.25]].map(([x, y]) => new THREE.Vector2(x!, y!)), 24), []);
-  const loop = useMemo(() => new THREE.TubeGeometry(new Lemniscate(1.9), 300, 0.05, 12, true), []);
-  const loopThin = useMemo(() => new THREE.TubeGeometry(new Lemniscate(2.1), 300, 0.012, 6, true), []);
-  const ribs = useMemo(() => Array.from({ length: 5 }, (_, i) => -0.9 + i * 0.45), []);
+  const body = useMemo(() => new THREE.LatheGeometry(
+    [[0, -0.75], [0.16, -0.55], [0.26, -0.1], [0.27, 0.35], [0.18, 0.75], [0.1, 1.0], [0, 1.08]].map(([x, y]) => new THREE.Vector2(x!, y!)), 10), []);
+  const tails = useMemo(() => [0, 0.5, -0.45].map((ph, i) => new THREE.TubeGeometry(new TailCurve(ph), 160, 0.035 - i * 0.008, 8, false)), []);
+  const crest = useBlade(0.18);
 
   useFrame((state, dt) => {
     const d = Math.min(dt, 0.05);
-    const t = state.clock.elapsedTime;
+    if (!still) time.current += d;
+    const t = time.current;
     const r = THREE.MathUtils.clamp(reveal.current, 0, 1);
+    open.current = still ? 1 : THREE.MathUtils.damp(open.current, THREE.MathUtils.smoothstep(r, 0.15, 1), 3, d);
     if (root.current) {
-      root.current.position.y = still ? 0 : Math.sin(t * 0.5) * FLOAT_AMP;
-      root.current.scale.setScalar(0.92 + r * 0.08);
+      root.current.position.y = Math.sin(t * 0.5) * FLOAT_AMP + (1 - r) * -0.3;
+      root.current.scale.setScalar(0.9 + r * 0.1);
     }
     if (head.current && !still) {
-      const px = state.pointer.x, py = state.pointer.y;
-      head.current.rotation.y = THREE.MathUtils.damp(head.current.rotation.y, px * 0.35 + Math.sin(t * 0.2) * 0.08, 1.5, d);
-      head.current.rotation.x = THREE.MathUtils.damp(head.current.rotation.x, -py * 0.12, 1.5, d);
-    }
-    if (infinity.current && !still) {
-      infinity.current.rotation.z += d * RING_SPEED;
-      infinity.current.rotation.y = Math.sin(t * 0.3) * 0.25;
+      head.current.rotation.y = THREE.MathUtils.damp(head.current.rotation.y, state.pointer.x * 0.4 + Math.sin(t * 0.25) * 0.1, 1.5, d);
+      head.current.rotation.x = THREE.MathUtils.damp(head.current.rotation.x, -state.pointer.y * 0.15, 1.5, d);
     }
     if (key.current) {
       key.current.position.x = THREE.MathUtils.damp(key.current.position.x, state.pointer.x * 3, 2, d);
       key.current.position.y = THREE.MathUtils.damp(key.current.position.y, 1 + state.pointer.y * 2, 2, d);
-      key.current.intensity = r * 18;
+      key.current.intensity = r * 22;
     }
-    if (goldMat.current) goldMat.current.envMapIntensity = 0.15 + r * 1.1;
+    if (eye.current) eye.current.emissiveIntensity = 0.3 + r * 2.5;
   });
 
+  const gold = <meshPhysicalMaterial color={FEATHER_GOLD} metalness={1} roughness={0.25} clearcoat={0.4} />;
   return (
     <group ref={root}>
-      <pointLight ref={key} position={[2, 1, 3]} color="#F1D6A0" distance={12} decay={2} />
-      <group ref={head}>
-        <mesh geometry={helmet}>
-          <meshPhysicalMaterial ref={goldMat} color={GOLD} metalness={1} roughness={0.32} clearcoat={0.3} clearcoatRoughness={0.4} side={THREE.DoubleSide} flatShading />
+      <pointLight ref={key} position={[2, 1, 3]} color="#F1D6A0" distance={14} decay={2} />
+      <Wing open={open} side={1} t={time} />
+      <Wing open={open} side={-1} t={time} />
+      <mesh geometry={body} position={[0, -0.1, 0.05]}>{gold}</mesh>
+      {tails.map((g, i) => (
+        <mesh key={i} geometry={g} position={[0, -0.6, 0]}>
+          <meshPhysicalMaterial color={i === 1 ? FEATHER_PLUM : FEATHER_GOLD} metalness={1} roughness={0.22} />
         </mesh>
-        <mesh geometry={inner}>
-          <meshPhysicalMaterial color="#120612" metalness={0.6} roughness={0.5} sheen={1} sheenColor={PLUM} />
-        </mesh>
-        {ribs.map((y, i) => (
-          <mesh key={i} position={[0, y, 0]} rotation-x={Math.PI / 2}>
-            <torusGeometry args={[0.6 + Math.cos(y) * 0.12, 0.008, 6, 64]} />
-            <meshStandardMaterial color={GOLD} metalness={1} roughness={0.25} />
-          </mesh>
+      ))}
+      <group ref={head} position={[0, 1.05, 0.08]} scale={1.5}>
+        <mesh scale={[0.15, 0.16, 0.2]}><sphereGeometry args={[1, 20, 16]} />{gold}</mesh>
+        <mesh position={[0, -0.02, 0.24]} rotation-x={Math.PI / 2 + 0.35}><coneGeometry args={[0.05, 0.2, 8]} />{gold}</mesh>
+        {[-1, 1].map((sd) => (
+          <mesh key={sd} position={[sd * 0.1, 0.03, 0.12]}><sphereGeometry args={[0.022, 12, 12]} />
+            <meshStandardMaterial ref={sd === 1 ? eye : null} color="#F6EFE6" emissive="#E8C27A" emissiveIntensity={2} /></mesh>
         ))}
-        {/* Infinity worn through the head: vertical figure-8 crossing at the brow */}
-        <group ref={infinity} position={[0, 0.1, 0.35]} rotation={[0, 0, Math.PI / 2]}>
-          <mesh geometry={loop}><meshStandardMaterial color="#D6AD63" metalness={1} roughness={0.18} /></mesh>
-          <mesh geometry={loopThin} rotation-x={0.4}><meshStandardMaterial color="#B98BA7" metalness={0.9} roughness={0.35} /></mesh>
-          <mesh><sphereGeometry args={[0.07, 24, 24]} /><meshStandardMaterial color="#F6EFE6" emissive="#D6AD63" emissiveIntensity={1.4} /></mesh>
-        </group>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <mesh key={i} geometry={crest} position={[0, 0.06, -0.08]} rotation={[0, Math.PI / 2, 2.0 + i * 0.22]} scale={[0.45 + i * 0.06, 1, 1]}>{gold}</mesh>
+        ))}
       </group>
     </group>
   );
@@ -132,11 +205,11 @@ function Dust({ count = 160 }: { count?: number }) {
 function Rig({ framing }: { framing: "hero" | "origin" }) {
   useFrame((state, dt) => {
     const c = state.camera;
-    const baseZ = framing === "hero" ? 6.6 : 7.4;
+    const baseZ = framing === "hero" ? 8.5 : 9.5;
     c.position.x = THREE.MathUtils.damp(c.position.x, state.pointer.x * 0.3, 1.2, Math.min(dt, 0.05));
     c.position.y = THREE.MathUtils.damp(c.position.y, state.pointer.y * 0.2, 1.2, Math.min(dt, 0.05));
     c.position.z = baseZ;
-    c.lookAt(0, framing === "origin" ? 0.3 : 0, 0);
+    c.lookAt(0, framing === "origin" ? 0.7 : 0.6, 0);
   });
   return null;
 }
@@ -151,8 +224,12 @@ export default function KeeperScene({ reveal, framing = "hero" }: KeeperProps) {
         <ambientLight intensity={0.05} />
         <directionalLight position={[-4, 2, -3]} intensity={1.2} color="#7A4A78" />
         <directionalLight position={[3, -2, 2]} intensity={0.3} color="#D6AD63" />
+        <directionalLight position={[3, 3, 4]} intensity={0.6} color="#F1D6A0" />
+        <directionalLight position={[-3, 3, 4]} intensity={0.6} color="#F1D6A0" />
         <Environment resolution={128}>
           <Lightformer intensity={1.4} color="#F1D6A0" position={[0, 4, 2]} scale={[6, 1, 1]} />
+          <Lightformer intensity={1.1} color="#F1D6A0" position={[-3, 3, 3]} scale={[4, 1, 1]} />
+          <Lightformer intensity={1.1} color="#F1D6A0" position={[3, 3, 3]} scale={[4, 1, 1]} />
           <Lightformer intensity={0.8} color="#4F294E" position={[-4, 0, 0]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} />
           <Lightformer intensity={0.5} color="#B98BA7" position={[4, -1, -2]} rotation-y={-Math.PI / 2} scale={[6, 2, 1]} />
         </Environment>

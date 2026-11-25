@@ -130,7 +130,7 @@ function Index() {
           <Keeper framing="origin" mode="scroll" target={originRef} className="absolute inset-x-0 top-0 h-[78%]" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-obsidian to-transparent" />
           <div className="relative z-10 mb-12 px-5 text-center">
-            <p className="eyebrow text-gold">The Keeper of Origin</p>
+            <p className="eyebrow text-gold">The Eternal Phoenix</p>
             <Words text="Every impact begins at an *origin*" className="display-caps mt-4 text-[8vw] md:text-[4vw]" accentClass="text-gold" />
             <Fade delay={0.4}><p className="mx-auto mt-4 max-w-md text-ivory/60">Your idea sits at the centre. Our capabilities orbit it — endlessly — until it becomes impact.</p></Fade>
           </div>
