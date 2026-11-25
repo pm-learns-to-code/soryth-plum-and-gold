@@ -5,7 +5,7 @@ import { Embers, useEmberScroll } from "@/components/keeper/Embers";
 import { FlightJourney } from "@/components/keeper/FlightJourney";
 import { PhoenixCompanion } from "@/components/keeper/PhoenixCompanion";
 import { motion, AnimatePresence } from "motion/react";
-import arteeImg from "@/assets/artee-makhija.png.asset.json";
+import arteeImg from "@/assets/artee-makhija.webp.asset.json";
 import pratikImg from "@/assets/pratik-mishra.jpg.asset.json";
 import { Link } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter } from "@/components/site/Shell";
@@ -101,7 +101,7 @@ function Index() {
 
       {/* 6 · Framework (pinned) */}
       <div id="framework" data-phoenix="framework"><FlightJourney stages={siteStages.map((x) => [x.name, x.text] as [string, string])} /></div>
-      <section className="bg-obsidian px-5 pb-20 text-center text-ivory md:px-10">
+      <section data-phoenix="fwdetail" className="bg-obsidian px-5 pb-20 text-center text-ivory md:px-10">
         <p className="mx-auto max-w-2xl text-lg text-ivory/75">Start with a 30-day diagnostic sprint, continue into a 90-day programme, or engage a single service on its own.</p>
         <Link to="/about" hash="framework" className="mt-6 inline-block rounded-full border border-gold px-5 py-2.5 font-display text-xs font-extrabold uppercase text-gold">See the full methodology →</Link>
       </section>
@@ -160,7 +160,7 @@ function Index() {
           <span className="accent mb-4 rotate-6 rounded-full bg-obsidian px-5 py-3 text-xl text-gold">{siteFaqs.length} honest answers</span>
         </div>
       </section>
-      <section className="bg-ivory px-5 py-16 text-plum md:px-10">
+      <section data-phoenix="faqs" className="bg-ivory px-5 py-16 text-plum md:px-10">
         <div className="mx-auto max-w-4xl">
           {siteFaqs.map(([q, a], i) => (
             <div key={q} className="border-b border-plum/15">

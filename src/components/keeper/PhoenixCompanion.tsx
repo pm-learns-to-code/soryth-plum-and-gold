@@ -19,9 +19,9 @@ const JOURNEY: Record<string, Stop> = {
   fix:       { x: 10, y: 78, w: 12, perch: true, say: "Then we fix them — together." },
   // hand-off: it lands where the sideways chapter's phoenix starts, then that one takes over
   framework: { x: 22, y: 80, w: 22, hidden: true },
-  divisions: { x: 50, y: 110, w: 11, hidden: true },
+  divisions: { x: 95, y: 92, w: 7, perch: true },
   askproof:  { x: 86, y: 78, w: 12, perch: true, say: "Fair question…" },
-  proof:     { x: 50, y: 110, w: 9, hidden: true },
+  proof:     { x: 94, y: 90, w: 8, perch: true },
   rupee:     { x: 88, y: 80, w: 11, perch: true },
   measure:   { x: 88, y: 80, w: 11, perch: true, say: "Now it's measurable." },
   cards:     { x: 92, y: 80, w: 9, perch: true },
@@ -72,14 +72,15 @@ export function PhoenixCompanion() {
 
   const stop = JOURNEY[key] ?? OFF_LEFT;
   const showPerch = !!stop.perch && !flying;
-  const left = useTransform(x, (v) => `${v}vw`);
-  const top = useTransform(y, (v) => `${v}vh`);
-  const width = useTransform(w, (v) => `${v}vw`);
+  // GPU-only motion: translate + scale instead of animating left/top/width
+  const tx = useTransform(x, (v) => `calc(${v}vw - 50%)`);
+  const ty = useTransform(y, (v) => `calc(${v}vh - 50%)`);
+  const scale = useTransform(w, (v) => v / 12);
 
   return (
     <div className="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden>
       {!still && [0.06, 0.1, 0.15, 0.22, 0.3].map((k, i) => <Spark key={i} x={x} y={y} k={k} i={i} on={flying && !stop.hidden} />)}
-      <motion.div className="absolute" style={{ left, top, width, x: "-50%", y: "-50%" }}
+      <motion.div className="absolute left-0 top-0 w-[12vw] will-change-transform" style={{ x: tx, y: ty, scale }}
         animate={{ opacity: stop.hidden ? 0 : 1 }} transition={{ duration: 0.7 }}>
         <AnimatePresence mode="popLayout" initial={false}>
           {showPerch ? (

@@ -1,7 +1,7 @@
 import { autoplayRef, isAppleWebKit } from "@/lib/autoplay";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useMotionValue, useMotionValueEvent, useSpring, useTransform, useMotionTemplate, animate, useReducedMotion } from "motion/react";
-import phoenix from "@/assets/golden_phoenix.png.asset.json";
+import phoenix from "@/assets/golden_phoenix.webp.asset.json";
 import flight from "@/assets/phoenix_flight_720.mp4.asset.json";
 import flightAnim from "@/assets/phoenix_flight_anim.webp.asset.json";
 

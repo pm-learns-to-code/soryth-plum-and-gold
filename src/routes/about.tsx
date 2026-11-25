@@ -4,7 +4,7 @@ import { FrameworkDetail } from "@/components/site/ConceptWork";
 import { PageShell, Section } from "@/components/site/Shell";
 import { letters, stages, SITE } from "@/content/site";
 import { pageHead, orgLd } from "@/lib/seo";
-import arteeImg from "@/assets/artee-makhija.png.asset.json";
+import arteeImg from "@/assets/artee-makhija.webp.asset.json";
 import pratikImg from "@/assets/pratik-mishra.jpg.asset.json";
 
 const founders = [
