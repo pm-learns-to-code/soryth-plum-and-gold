@@ -130,7 +130,7 @@ function Index() {
         <div className="mt-14 flex flex-wrap justify-center gap-8">
           {([["Artee Makhija", "Strategy & Brand", arteeImg.url, -5], ["Pratik Mishra", "Product & Technology", pratikImg.url, 4]] as [string, string, string, number][]).map(([n, r, img, rot], i) => (
             <motion.figure key={n} initial={{ opacity: 0, y: 80, rotate: 0 }} whileInView={{ opacity: 1, y: 0, rotate: rot }} whileHover={{ rotate: 0, scale: 1.04 }}
-              viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.9, delay: 0.2 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.9, delay: 0.2 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
               className="w-60 bg-ivory p-3 pb-5 text-left text-plum shadow-2xl md:w-72">
               <img src={img} alt={`Portrait of ${n}`} loading="lazy" width={800} height={800} className="aspect-square w-full object-cover grayscale" />
               <figcaption className="mt-4">

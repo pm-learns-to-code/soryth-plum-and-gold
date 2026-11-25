@@ -83,7 +83,7 @@ function Piece({ k, src, alt, sx, sy, still, front, onFront }: { k: number; src:
       animate={{ scale: front ? 1.1 : 1 }} transition={{ duration: 0.4, ease }}>
       <motion.img src={src} alt={alt} loading="lazy" width={1000} height={750}
         initial={still ? false : { opacity: 0, y: 80, rotate: 0, scale: 0.9 }}
-        whileInView={{ opacity: 1, y: 0, rotate: s.r, scale: 1 }} viewport={{ once: true, amount: 0.3 }}
+        whileInView={{ opacity: 1, y: 0, rotate: s.r, scale: 1 }} viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 1, delay: 0.15 + k * 0.12, ease }}
         className="h-full w-full cursor-zoom-in rounded-xl object-cover shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)]" />
     </motion.div>

@@ -20,7 +20,7 @@ export function ConceptWork() {
         <p className="mt-5 max-w-2xl text-lg text-plum/75">Demonstrations of how our divisions combine on typical briefs. These are concepts, not client projects.</p>
         <div className="mt-14 grid gap-5 md:grid-cols-2">
           {CONCEPTS.map((c, i) => (
-            <motion.article key={c.title} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }}
+            <motion.article key={c.title} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.8, delay: (i % 2) * 0.12, ease }}
               className="flex flex-col rounded-[2rem] border border-plum/15 bg-petal/60 p-7 md:p-10">
               <div className="flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-orchid-deep">

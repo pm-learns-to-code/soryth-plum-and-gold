@@ -13,7 +13,7 @@ export function FeaturedProjects({ list = projects }: { list?: Project[] }) {
         const shots = SHOTS[p.slug] ?? [];
         const [cover, second] = shots;
         return (
-          <motion.article key={p.slug} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.9, ease }}
+          <motion.article key={p.slug} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.9, ease }}
             className={`grid items-center gap-10 lg:grid-cols-12 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
             <Link to="/work/$slug" params={{ slug: p.slug }} className="group relative block lg:col-span-7" aria-label={`View the ${p.name} project`}>
               {cover && <div className="relative z-0 overflow-hidden transition-transform duration-500 hover:z-30 hover:scale-[1.02] rounded-[1.75rem] border border-ivory/10 shadow-2xl">
