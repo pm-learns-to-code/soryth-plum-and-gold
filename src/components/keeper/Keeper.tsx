@@ -34,7 +34,7 @@ export function Keeper({ framing = "hero", mode = "intro", target, className = "
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     if (still) return;
     if (mode === "scroll") reveal.set(Math.min(1, Math.max(0, (p - 0.1) / 0.35)));
-    if (mode === "retreat") reveal.set(Math.min(1, Math.max(0, (p - 0.05) / 0.25)) - Math.min(1, Math.max(0, (p - 0.38) / 0.12)));
+    if (mode === "retreat") reveal.set(Math.min(1, Math.max(0, (p - 0.05) / 0.25)) * (1 - Math.min(1, Math.max(0, (p - 0.8) / 0.2))));
   });
   useEffect(() => {
     if (still) return;

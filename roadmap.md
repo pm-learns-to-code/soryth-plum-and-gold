@@ -1,5 +1,10 @@
 # Roadmap — Master Website Evolution
 
+## Current phoenix review
+- [x] Inspect the complete homepage and prior refinements
+- [x] Build a consistent left-facing phoenix journey with safe placements and deliberate hand-offs
+- [x] Verify forward/reverse scrolling, desktop, phone and tablet media (browser emulation; real-device Safari remains manual)
+
 ## Done
 - [x] Brand positioning, hero "One origin. Infinite directions.", SORYTH letters reveal, 360° and Industries on home
 - [x] Pages: about, divisions (+6), industries (+4), services (+6), work, contact

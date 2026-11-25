@@ -32,3 +32,4 @@ use the editor.
 - All site copy lives in src/content/site.ts; division/industry/service pages are $slug templates reading it, and the sitemap is generated from it — add an entry, never a new page file.
 - Every indexable route builds its head with pageHead() from src/lib/seo.ts (title, description, canonical, social tags, breadcrumb + JSON-LD) so SEO stays consistent.
 - Homepage services use the split-screen <SplitServices> (src/components/site): copy from site.ts divisions, display titles mapped per slug inside the component, art from PROOF in src/components/site/proof.ts.
+- The homepage companion resolves its beat from measured scroll geometry in keeper/journey.ts and stays in a reserved reading margin; dedicated hero, methodology and closing birds take over by viewport coverage, preventing stale observer stops and text overlap.

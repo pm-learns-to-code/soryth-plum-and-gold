@@ -46,7 +46,7 @@ function Index() {
   const contactEmbers = useEmberScroll(contactRef, 0.3);
 
   return (
-    <main className="overflow-x-clip bg-obsidian">
+    <main className="phoenix-story overflow-x-clip bg-obsidian">
       <SiteHeader />
 
       <PhoenixCompanion />
@@ -147,14 +147,14 @@ function Index() {
       {/* 12 · Pricing */}
       <section data-phoenix="pricing" id="pricing" className="relative bg-obsidian px-5 py-28 text-ivory md:px-10">
         <div className="mx-auto max-w-6xl">
-          <Words text="Pricing" className="display-caps text-[22vw] leading-[0.8] text-gold md:text-[14vw]" />
+          <Words text="Pricing" className="display-caps text-6xl leading-[0.8] text-gold md:text-8xl lg:text-9xl" />
           <p className="accent mt-2 text-2xl text-ivory/70">every engagement is scoped and quoted at a fixed fee — published amounts are starting prices</p>
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
+          <div className="mt-14 grid gap-5 lg:grid-cols-3">
             {sitePlans.map(({ name, price, who: text, includes: items, receive, next, duration, involvement }, i) => { const tone = ["bg-petal text-plum", "bg-gold text-obsidian", "bg-ivory text-plum"][i]; return (
               <Fade key={name} delay={i * 0.12} className={`flex flex-col rounded-3xl p-8 ${tone}`}>
                 <h3 className="display-caps text-2xl">{name}</h3>
                 <p className="eyebrow mt-6 opacity-60">Starts at</p>
-                <p className="display-caps text-5xl">{price}</p>
+                <p className="display-caps text-4xl md:text-5xl">{price}</p>
                 <p className="mt-1 text-sm opacity-70">+ GST</p>
                 <p className="mt-6 text-base">{text}</p>
                 <ul className="mt-6 space-y-2 text-sm">{items.map((x) => <li key={x}>✦ {x}</li>)}</ul>
@@ -173,8 +173,8 @@ function Index() {
       {/* 13 · FAQs */}
       <section data-phoenix="faqs" id="faqs" className="bg-gold px-5 pt-24 text-obsidian md:px-10">
         <div className="mx-auto flex max-w-6xl items-end justify-between">
-          <Words text="FAQs" className="display-caps text-[22vw] leading-[0.8] md:text-[14vw]" />
-          <span className="accent mb-4 rotate-6 rounded-full bg-obsidian px-5 py-3 text-xl text-gold">{siteFaqs.length} honest answers</span>
+          <Words text="FAQs" className="display-caps text-6xl leading-[0.8] md:text-8xl lg:text-9xl" />
+          <span className="accent mb-4 hidden rotate-6 rounded-full bg-obsidian px-5 py-3 text-xl text-gold sm:block">{siteFaqs.length} honest answers</span>
         </div>
       </section>
       <section data-phoenix="faqs" className="bg-ivory px-5 py-16 text-plum md:px-10">
@@ -208,7 +208,7 @@ function Index() {
           <Fade delay={0.6}><a href={CONTACT} className="mt-12 inline-block rounded-full bg-gold px-8 py-4 font-display text-base font-extrabold uppercase text-obsidian transition hover:scale-105">Start a conversation →</a></Fade>
         </div>
       </section>
-      <SiteFooter />
+      <div data-phoenix="footer"><SiteFooter /></div>
     </main>
   );
 }

@@ -137,3 +137,14 @@
 @keyframes scene-leave {
   to { opacity: 0; transform: translateY(-10vh) scale(0.96); filter: blur(6px); }
 }
+
+/* The guide has its own reading margin, including through tall cards and charts. */
+.phoenix-story > [data-phoenix]:not([data-phoenix="top"]):not([data-phoenix="framework"]):not([data-phoenix="contact"]):not([data-phoenix="footer"]) {
+  padding-right: 76px;
+}
+@media (min-width: 768px) {
+  .phoenix-story > [data-phoenix]:not([data-phoenix="top"]):not([data-phoenix="framework"]):not([data-phoenix="contact"]):not([data-phoenix="footer"]) { padding-right: 116px; }
+}
+@media (min-width: 1024px) {
+  .phoenix-story > [data-phoenix]:not([data-phoenix="top"]):not([data-phoenix="framework"]):not([data-phoenix="contact"]):not([data-phoenix="footer"]) { padding-right: 160px; }
+}

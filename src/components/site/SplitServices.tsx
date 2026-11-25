@@ -51,7 +51,7 @@ function Card({ i, slug, no, name, intro, tags }: { i: number; slug: string; no:
       <motion.article style={{ scale }} className="relative mb-6 flex origin-top flex-col overflow-hidden rounded-[2.5rem] bg-ivory text-plum shadow-2xl lg:absolute lg:inset-x-0 lg:top-[11svh] lg:mb-0 lg:h-[80svh] lg:flex-row">
         <div className="flex flex-col justify-center p-8 md:p-14 lg:w-[45%]">
           <span className="font-mono text-sm text-orchid-deep">{no} —</span>
-          <h3 className="display-caps mt-4 text-4xl leading-[0.95] md:text-6xl">{TITLE[slug]}</h3>
+          <h3 className="display-caps mt-4 text-3xl leading-[0.95] md:text-5xl lg:text-3xl xl:text-4xl 2xl:text-5xl [overflow-wrap:anywhere]">{TITLE[slug]}</h3>
           <ul className="mt-6 flex flex-wrap gap-2">
             {tags.map((t) => <li key={t} className="rounded-full border border-plum/20 px-3 py-1 text-sm text-plum/80">{t}</li>)}
           </ul>
@@ -74,7 +74,7 @@ function Card({ i, slug, no, name, intro, tags }: { i: number; slug: string; no:
 }
 
 function Piece({ k, src, alt, sx, sy, still }: { k: number; src: string; alt: string; sx: MotionValue<number>; sy: MotionValue<number>; still: boolean }) {
-  const s = SLOTS[k % SLOTS.length]!;
+  const s = SLOTS[k % SLOTS.length] ?? { l: 6, t: 8, w: 56, r: -3, d: 10 };
   const x = useTransform(sx, (v) => v * -s.d), y = useTransform(sy, (v) => v * -s.d);
   return (
     <motion.div className="absolute" style={{ left: `${s.l}%`, top: `${s.t}%`, width: `${s.w}%`, x, y, zIndex: k + 1 }}>
