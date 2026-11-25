@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { Keeper } from "@/components/keeper/Keeper";
 import { motion, AnimatePresence } from "motion/react";
 import arteeImg from "@/assets/artee-makhija.png.asset.json";
 import pratikImg from "@/assets/pratik-mishra.jpg.asset.json";
@@ -70,6 +71,7 @@ function Index() {
   useSmoothScroll();
   const [menu, setMenu] = useState(false);
   const [faq, setFaq] = useState<number | null>(0);
+  const originRef = useRef<HTMLElement>(null);
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   return (
@@ -103,7 +105,8 @@ function Index() {
 
       {/* 1 · Hero */}
       <section id="top" className={`${scene} bg-obsidian text-ivory`}>
-        <OrbitMark className="absolute -top-[10vw] -right-[12vw] w-[60vw] opacity-90 md:w-[42vw]" />
+        <Keeper framing="hero" className="absolute inset-y-0 right-[-20vw] w-[90vw] opacity-60 md:right-[-6vw] md:w-[55vw] md:opacity-100" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_60%,var(--obsidian)_30%,transparent_75%)]" />
         <div className="relative z-10 mt-24 w-full max-w-6xl text-left">
           <Words as="h1" text="The business partner growing companies call when their ideas need to *turn into impact*"
             className="display-caps text-[10vw] md:text-[5.6vw]" accentClass="text-gold" />
@@ -119,6 +122,19 @@ function Index() {
       <section id="band" className="relative -rotate-2 scale-105 bg-gold py-6 text-obsidian">
         <Marquee items={["Brand", "Growth", "Intelligence", "Ventures", "Technology", "People"]} />
         <Marquee items={["Strategy", "Search", "AI", "CRM", "Content", "Go-to-market"]} reverse outline />
+      </section>
+
+      {/* 2b · The Infinite Origin — full reveal of the Keeper */}
+      <section id="origin" ref={originRef} className="relative h-[200svh] bg-obsidian text-ivory">
+        <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-end">
+          <Keeper framing="origin" mode="scroll" target={originRef} className="absolute inset-x-0 top-0 h-[78%]" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-obsidian to-transparent" />
+          <div className="relative z-10 mb-12 px-5 text-center">
+            <p className="eyebrow text-gold">The Keeper of Origin</p>
+            <Words text="Every impact begins at an *origin*" className="display-caps mt-4 text-[8vw] md:text-[4vw]" accentClass="text-gold" />
+            <Fade delay={0.4}><p className="mx-auto mt-4 max-w-md text-ivory/60">Your idea sits at the centre. Our capabilities orbit it — endlessly — until it becomes impact.</p></Fade>
+          </div>
+        </div>
       </section>
 
       {/* 3 · The fork */}
