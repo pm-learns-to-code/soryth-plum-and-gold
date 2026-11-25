@@ -58,8 +58,8 @@ function Index() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_60%,var(--obsidian)_30%,transparent_75%)]" />
         <div className="relative z-10 mt-[36svh] w-full max-w-6xl text-left md:mt-[40svh] lg:mt-24">
           <Words as="h1" text="One origin. *Infinite directions.*"
-            className="display-caps text-[12vw] md:text-[7vw]" accentClass="text-gold" />
-          <Fade delay={0.7}><p className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/80 md:text-xl">An integrated business growth partner combining strategy, brand, marketing, technology and intelligence to help organisations turn complex challenges into measurable progress.</p></Fade>
+            className="display-caps max-w-[11ch] text-[12vw] md:text-[7vw]" accentClass="text-gold" />
+          <Fade delay={0.7}><p className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/80 md:text-xl">One growth partner for strategy, brand, marketing and technology — turning complex business challenges into measurable progress.</p></Fade>
           <Fade delay={0.9} className="mt-10 flex flex-wrap items-center gap-4">
             <a href="#services" className="rounded-full bg-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-obsidian">Explore what we do →</a>
             <a href={CONTACT} className="rounded-full border border-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-gold">Start a conversation →</a>

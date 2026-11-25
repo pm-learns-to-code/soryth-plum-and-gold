@@ -1,40 +1,59 @@
-import { Bars, Fade, Words } from "@/components/scenes";
+import { Fade } from "@/components/scenes";
 
-type Story = { client: string; eyebrow: string; head: string; body: string; rows: [string, number, string][]; min: number; max: number; unit: "rating" | "pct" | "x" | "n"; note: string; bg: string };
-
-/* Work proof as statistics. Real diagnostic findings only, framed by service; clients stay anonymous. */
-const STORIES: Story[] = [
-  { client: "Reputation · Multi-city brand", eyebrow: "Before our first meeting, we audited", head: "48 locations across *India*", body: "The brand was strong everywhere — but not equally strong. Weighted Google rating by city, from public listings:",
-    rows: [["Surat", 4.9, "590 avg. reviews per location"], ["Ahmedabad", 4.77, "981 avg. reviews per location"], ["Delhi", 4.76, "896 avg. reviews per location"], ["Pune", 4.73, "863 avg. reviews per location"], ["Mumbai", 4.72, "review count not captured"]], min: 4.6, max: 4.95, unit: "rating", note: "Method: Google rating per city, weighted by review count, from public listings at the time of the audit · 5 of the cities sampled shown", bg: "bg-ivory" },
-  { client: "SEO · Content audit", eyebrow: "We found demand leaking from", head: "Pages that *stopped* working", body: "Old blog pages had lost most of their search visits — traffic nobody was watching:",
-    rows: [["At peak", 100, "search visits"], ["Today", 10, "~90% lower"]], min: 0, max: 100, unit: "pct", note: "Indexed to peak = 100%", bg: "bg-petal" },
-  { client: "Intelligence · Competitor study", eyebrow: "Then we looked at the competition", head: "Rivals pulling *4×* the traffic", body: "The nearest rival drew around four times the organic visits:",
-    rows: [["The brand", 1, "baseline"], ["Top rival", 4, "≈4× traffic"]], min: 0, max: 4, unit: "x", note: "Estimated organic traffic, relative", bg: "bg-ivory" },
-  { client: "Strategy · Prioritisation", eyebrow: "Finally, we made it actionable", head: "48 sites, *10* to fix first", body: "Instead of fixing everything at once, we ranked where effort would return the most:",
-    rows: [["Audited", 48, "locations"], ["Fix first", 10, "highest return"]], min: 0, max: 48, unit: "n", note: "Priority list from the diagnostic", bg: "bg-petal" },
+/* Work proof as statistics. Real diagnostic findings only, framed by service; clients stay anonymous.
+   All four findings sit together on one screen so they read as one diagnostic. */
+const RATINGS: [string, number, string][] = [
+  ["Surat", 4.9, "590 avg. reviews"], ["Ahmedabad", 4.77, "981 avg. reviews"], ["Delhi", 4.76, "896 avg. reviews"],
+  ["Pune", 4.73, "863 avg. reviews"], ["Mumbai", 4.72, "reviews not captured"],
 ];
-const fmt = { rating: (v: number) => v.toFixed(2), pct: (v: number) => `${v}%`, x: (v: number) => `${v}×`, n: (v: number) => `${v}` };
 
 export function ProofStats() {
   return (
-    <div id="proof" data-phoenix="proof">
-      <section className="bg-plum px-5 py-24 text-center text-ivory md:px-10">
-        <p className="eyebrow text-gold">Diagnostic proof</p>
-        <h2 className="display-caps mx-auto mt-3 max-w-4xl text-[9vw] leading-[0.95] md:text-[4.5vw]">Every engagement starts <span className="accent text-gold">with evidence.</span></h2>
-        <p className="mx-auto mt-5 max-w-xl text-lg text-ivory/75">Real findings from a recent diagnostic — the same method we apply to brands, retailers, restaurants and enterprises.</p>
-      </section>
-      {STORIES.map((s) => (
-        <section key={s.client} className={`flex min-h-[100svh] items-center justify-center px-5 py-24 text-center text-plum md:px-10 ${s.bg}`}>
-          <div className="w-full max-w-5xl">
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-orchid-deep">{s.client}</p>
-            <p className="eyebrow mt-4 text-plum/70">{s.eyebrow}</p>
-            <Words text={s.head} className="display-caps mt-3 text-[10vw] md:text-[5.5vw]" accentClass="text-orchid-deep" />
-            <Fade delay={0.3}><p className="mx-auto mt-4 max-w-xl text-lg text-plum/75">{s.body}</p></Fade>
-            <div className="mt-12 text-left"><Bars min={s.min} max={s.max} rows={s.rows} fmt={fmt[s.unit]} /></div>
-            <p className="mt-4 text-left font-mono text-xs text-plum/60">{s.note} · real diagnostic · client kept private</p>
-          </div>
-        </section>
-      ))}
-    </div>
+    <section id="proof" data-phoenix="proof" className="bg-plum px-5 py-24 text-ivory md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <div className="text-center">
+          <p className="eyebrow text-gold">Diagnostic proof</p>
+          <h2 className="display-caps mx-auto mt-3 max-w-4xl text-[9vw] leading-[0.95] md:text-[4.5vw]">Every engagement starts <span className="accent text-gold">with evidence.</span></h2>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-ivory/75">Four real findings from one recent diagnostic of a multi-city brand — the same method we apply across industries.</p>
+        </div>
+        <div className="mt-14 grid gap-4 md:grid-cols-2">
+          <Fade className="rounded-3xl bg-ivory p-7 text-plum md:row-span-2">
+            <Tag n="01" label="Reputation" />
+            <p className="display-caps mt-4 text-5xl md:text-6xl">48</p>
+            <p className="mt-1 text-lg">locations audited across India — strong everywhere, but not equally.</p>
+            <ul className="mt-6 space-y-3">
+              {RATINGS.map(([city, v, note]) => (
+                <li key={city} className="grid grid-cols-[6.5rem_minmax(0,1fr)_3rem] items-center gap-3 text-sm">
+                  <span className="font-semibold">{city}</span>
+                  <span className="h-2 rounded-full bg-plum/10"><span className="block h-full rounded-full bg-orchid-deep" style={{ width: `${((v - 4.6) / 0.35) * 100}%` }} /></span>
+                  <span className="text-right font-mono">{v.toFixed(2)}</span>
+                  <span className="col-span-3 -mt-2 font-mono text-[11px] text-plum/55">{note}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 font-mono text-[11px] text-plum/60">Google rating per city, weighted by review count, from public listings at the time of the audit. 5 of the cities sampled shown.</p>
+          </Fade>
+          <Stat n="02" label="SEO · Content audit" big="~90%" text="drop in search visits to old blog pages since their peak — demand nobody was watching." note="Indexed to peak = 100%" />
+          <Stat n="03" label="Intelligence · Competitors" big="≈4×" text="the organic traffic drawn by the nearest rival compared with the brand." note="Estimated organic traffic, relative" />
+          <Stat n="04" label="Strategy · Prioritisation" big="10 of 48" text="locations ranked to fix first, where effort would return the most." note="Priority list from the diagnostic" className="md:col-span-2" />
+        </div>
+        <p className="mt-6 text-center font-mono text-xs text-ivory/55">Real diagnostic · client kept private</p>
+      </div>
+    </section>
+  );
+}
+
+function Tag({ n, label }: { n: string; label: string }) {
+  return <p className="font-mono text-xs uppercase tracking-[0.25em] text-orchid-deep"><span className="text-gold">{n}</span> · {label}</p>;
+}
+
+function Stat({ n, label, big, text, note, className = "" }: { n: string; label: string; big: string; text: string; note: string; className?: string }) {
+  return (
+    <Fade className={`flex flex-col rounded-3xl bg-petal p-7 text-plum ${className}`}>
+      <Tag n={n} label={label} />
+      <p className="accent mt-4 text-5xl text-orchid-deep md:text-6xl">{big}</p>
+      <p className="mt-2 text-lg">{text}</p>
+      <p className="mt-auto pt-4 font-mono text-[11px] text-plum/60">{note}</p>
+    </Fade>
   );
 }

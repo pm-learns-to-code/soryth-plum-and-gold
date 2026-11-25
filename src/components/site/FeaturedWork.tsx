@@ -16,12 +16,12 @@ export function FeaturedProjects({ list = projects }: { list?: Project[] }) {
           <motion.article key={p.slug} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.9, ease }}
             className={`grid items-center gap-10 lg:grid-cols-12 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
             <Link to="/work/$slug" params={{ slug: p.slug }} className="group relative block lg:col-span-7" aria-label={`View the ${p.name} project`}>
-              {cover && <div className="overflow-hidden rounded-[1.75rem] border border-ivory/10 shadow-2xl">
+              {cover && <div className="relative z-0 overflow-hidden transition-transform duration-500 hover:z-30 hover:scale-[1.02] rounded-[1.75rem] border border-ivory/10 shadow-2xl">
                 <div className="flex items-center gap-1.5 bg-plum px-4 py-2.5"><i className="h-2.5 w-2.5 rounded-full bg-ivory/30" /><i className="h-2.5 w-2.5 rounded-full bg-ivory/30" /><i className="h-2.5 w-2.5 rounded-full bg-ivory/30" /><span className="ml-3 font-mono text-[11px] text-ivory/60">{p.url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}</span></div>
-                <img src={cover.src} alt={cover.alt} width={cover.w} height={cover.h} loading="lazy" className="w-full transition-transform duration-700 group-hover:scale-[1.02]" />
+                <img src={cover.src} alt={cover.alt} width={cover.w} height={cover.h} loading="lazy" className="w-full" />
               </div>}
               {second && <img src={second.src} alt={second.alt} width={second.w} height={second.h} loading="lazy"
-                className={`absolute -bottom-10 hidden w-[42%] rounded-2xl border border-ivory/15 shadow-2xl md:block ${i % 2 ? "-left-6" : "-right-6"}`} />}
+                className={`absolute -bottom-10 z-10 hidden w-[42%] rounded-2xl transition-transform duration-500 hover:z-40 hover:scale-105 border border-ivory/15 shadow-2xl md:block ${i % 2 ? "-left-6" : "-right-6"}`} />}
             </Link>
             <div className="lg:col-span-5">
               <p className="font-mono text-xs uppercase tracking-widest text-gold">{String(i + 1).padStart(2, "0")} · {p.category}</p>

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { divisions } from "@/content/site";
@@ -11,10 +11,10 @@ const TITLE: Record<string, string> = {
 const ease = [0.22, 1, 0.36, 1] as const;
 /* collage slots: left%, top%, width%, rotate, parallax depth */
 const SLOTS = [
-  { l: 6, t: 8, w: 56, r: -3, d: 10 },
-  { l: 46, t: 4, w: 46, r: 4, d: 22 },
-  { l: 10, t: 50, w: 42, r: 3, d: 30 },
-  { l: 50, t: 46, w: 42, r: -4, d: 16 },
+  { l: 4, t: 5, w: 54, h: 46, r: -2, d: 10 },
+  { l: 44, t: 9, w: 52, h: 42, r: 2.5, d: 22 },
+  { l: 6, t: 50, w: 46, h: 45, r: 2, d: 30 },
+  { l: 47, t: 48, w: 49, h: 47, r: -2.5, d: 16 },
 ];
 
 /* KOTA-style services: full-width cards that stack as you scroll, each with a collage of real work pieces. */
@@ -44,6 +44,7 @@ function Card({ i, slug, no, name, intro, tags }: { i: number; slug: string; no:
   const mx = useMotionValue(0), my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 60, damping: 18 }), sy = useSpring(my, { stiffness: 60, damping: 18 });
   const pieces = PROOF[slug] ?? [];
+  const [front, setFront] = useState<number | null>(null);
   const lead = intro.split(". ").slice(0, 2).join(". ").replace(/\.?$/, ".");
 
   return (
@@ -64,7 +65,7 @@ function Card({ i, slug, no, name, intro, tags }: { i: number; slug: string; no:
         <div className="relative m-3 h-[70vw] max-h-[520px] overflow-hidden rounded-[2rem] rounded-tr-[7rem] bg-obsidian md:h-[60vw] lg:m-5 lg:ml-0 lg:h-auto lg:max-h-none lg:flex-1"
           onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5); }}
           onPointerLeave={() => { mx.set(0); my.set(0); }}>
-          {pieces.map((pc, k) => <Piece key={pc.src} k={k} src={pc.src} alt={pc.alt} sx={sx} sy={sy} still={!!still} />)}
+          {pieces.map((pc, k) => <Piece key={pc.src} k={k} src={pc.src} alt={pc.alt} sx={sx} sy={sy} still={!!still} front={front === k} onFront={(on) => setFront(on ? k : null)} />)}
           <span className="absolute bottom-5 left-6 font-mono text-xs uppercase tracking-widest text-ivory/60">Illustrative examples of the work</span>
         </div>
         <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-obsidian" />
@@ -73,17 +74,18 @@ function Card({ i, slug, no, name, intro, tags }: { i: number; slug: string; no:
   );
 }
 
-function Piece({ k, src, alt, sx, sy, still }: { k: number; src: string; alt: string; sx: MotionValue<number>; sy: MotionValue<number>; still: boolean }) {
-  const s = SLOTS[k % SLOTS.length] ?? { l: 6, t: 8, w: 56, r: -3, d: 10 };
+function Piece({ k, src, alt, sx, sy, still, front, onFront }: { k: number; src: string; alt: string; sx: MotionValue<number>; sy: MotionValue<number>; still: boolean; front: boolean; onFront: (on: boolean) => void }) {
+  const s = SLOTS[k % SLOTS.length] ?? { l: 4, t: 5, w: 54, h: 46, r: -2, d: 10 };
   const x = useTransform(sx, (v) => v * -s.d), y = useTransform(sy, (v) => v * -s.d);
   return (
-    <motion.div className="absolute" style={{ left: `${s.l}%`, top: `${s.t}%`, width: `${s.w}%`, x, y, zIndex: k + 1 }}>
+    <motion.div className="absolute" style={{ left: `${s.l}%`, top: `${s.t}%`, width: `${s.w}%`, height: `${s.h}%`, x, y, zIndex: front ? 20 : k + 1 }}
+      onPointerEnter={() => onFront(true)} onPointerLeave={() => onFront(false)}
+      animate={{ scale: front ? 1.1 : 1 }} transition={{ duration: 0.4, ease }}>
       <motion.img src={src} alt={alt} loading="lazy" width={1000} height={750}
         initial={still ? false : { opacity: 0, y: 80, rotate: 0, scale: 0.9 }}
         whileInView={{ opacity: 1, y: 0, rotate: s.r, scale: 1 }} viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 1, delay: 0.15 + k * 0.12, ease }}
-        whileHover={{ scale: 1.04, rotate: 0, zIndex: 10 }}
-        className="w-full rounded-xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)]" />
+        className="h-full w-full cursor-zoom-in rounded-xl object-cover shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)]" />
     </motion.div>
   );
 }
