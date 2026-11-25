@@ -5,11 +5,20 @@ export function autoplayRef(rate = 1) {
     if (!v || v.dataset["ap"]) return;
     v.dataset["ap"] = "1";
     v.muted = true; v.defaultMuted = true; v.playsInline = true; v.playbackRate = rate;
-    const tryPlay = () => { v.playbackRate = rate; void v.play().catch(() => {}); };
-    const kick = () => { tryPlay(); window.removeEventListener("touchstart", kick); window.removeEventListener("scroll", kick); };
-    window.addEventListener("touchstart", kick, { passive: true });
+    // iOS reads these as attributes, and React doesn't write `muted` to the DOM
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+    let visible = true;
+    const tryPlay = () => { if (!visible || !v.paused) return; v.playbackRate = rate; void v.play().catch(() => {}); };
+    // keep retrying on real taps until playback actually starts (Low Power Mode / data saver block autoplay
+    // until a gesture; scroll alone is not a gesture, so it must not cancel the tap listeners)
+    const evs = ["touchend", "click", "pointerup", "keydown"] as const;
+    const kick = () => tryPlay();
+    evs.forEach((e) => window.addEventListener(e, kick, { passive: true }));
     window.addEventListener("scroll", kick, { passive: true });
-    new IntersectionObserver(([e]) => { if (e?.isIntersecting) tryPlay(); else v.pause(); }, { rootMargin: "200px" }).observe(v);
+    v.addEventListener("playing", () => { evs.forEach((e) => window.removeEventListener(e, kick)); window.removeEventListener("scroll", kick); }, { once: true });
+    v.addEventListener("loadeddata", tryPlay);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) tryPlay(); });
+    new IntersectionObserver(([e]) => { visible = !!e?.isIntersecting; if (visible) tryPlay(); else v.pause(); }, { rootMargin: "200px" }).observe(v);
   };
 }
 
