@@ -9,7 +9,7 @@ export function Words({ text, className = "", accentClass = "", delay = 0, as: T
 }) {
   const parts = text.split(/(\*[^*]+\*)/).filter(Boolean);
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.3 });
+  const inView = useInView(ref, { once: true, amount: 0.1 });
   let idx = 0;
   return (
     <div ref={ref}><Tag className={className}>
@@ -38,7 +38,7 @@ export function Words({ text, className = "", accentClass = "", delay = 0, as: T
 
 export function Fade({ children, delay = 0, className = "", y = 30 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {
   return (
-    <motion.div initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }}
+    <motion.div initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.8, ease, delay }} className={className}>
       {children}
     </motion.div>
@@ -186,7 +186,7 @@ function ProgressDots({ p, n }: { p: MotionValue<number>; n: number }) {
 /* Horizontal bars that grow when visible. */
 export function Bars({ rows, max, min, fmt = (v: number) => v.toFixed(2) }: { rows: [string, number, string][]; max: number; min: number; fmt?: (v: number) => string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: true, amount: 0.1 });
   return (
     <div ref={ref} className="grid items-end gap-2 border-t-2 border-plum pt-4 md:gap-4" style={{ height: "22rem", gridTemplateColumns: `repeat(${rows.length}, minmax(0, 1fr))` }}>
       {rows.map(([label, v, note], i) => (

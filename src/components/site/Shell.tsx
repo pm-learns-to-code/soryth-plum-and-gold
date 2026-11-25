@@ -115,7 +115,7 @@ export function Section({ title, kicker, children, tone = "dark" }: { title: str
     <section className={`px-5 py-20 md:px-10 ${t}`}>
       <div className="mx-auto max-w-6xl">
         {kicker && <p className={`eyebrow ${tone === "light" ? "text-orchid-deep" : "text-gold"}`}>{kicker}</p>}
-        <motion.h2 initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.6 }}
+        <motion.h2 initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }} transition={{ duration: 0.5 }}
           className="display-caps mt-3 max-w-4xl text-4xl leading-tight md:text-5xl">{title}</motion.h2>
         <div className="mt-10">{children}</div>
       </div>

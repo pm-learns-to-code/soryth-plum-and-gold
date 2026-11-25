@@ -28,7 +28,7 @@ function About() {
         <p className="max-w-3xl text-xl text-ivory/80">Every possibility begins somewhere. Every transformation creates another beginning. The six letters of our name are the principles we work by: our philosophy, not a translation.</p>
         <ol className="mt-12 grid gap-4 md:grid-cols-3">
           {letters.map(([l, w, t], i) => (
-            <motion.li key={l} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
+            <motion.li key={l} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ delay: (i % 3) * 0.08 }}
               className="rounded-3xl border border-ivory/10 p-7">
               <span className="display-caps text-7xl text-gold">{l}</span>
               <h3 className="accent mt-2 text-3xl">{w}</h3><p className="mt-3 text-ivory/75">{t}</p>
