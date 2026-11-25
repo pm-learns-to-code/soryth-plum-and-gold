@@ -243,10 +243,10 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export const plans: { name: string; price: string; who: string; includes: string[]; receive: string; next: string }[] = [
-  { name: "Brand audit", price: "₹25,000", who: "Teams who want an honest outside read before committing to anything bigger.", includes: ["Business and search audit", "Competitor benchmark", "Ranked fix list"], receive: "A written audit and a walkthrough call.", next: "Fix it yourselves, or move into a sprint." },
-  { name: "Diagnostic sprint", price: "₹2,20,000", who: "Businesses that know demand is leaking but not where — 30 days to find it and measure it.", includes: ["Funnel diagnostics", "Attribution and reporting set-up", "Day-30 decision gate"], receive: "Working measurement, a diagnosis and an agreed plan.", next: "Go / no-go on a 90-day programme." },
-  { name: "90-day programme", price: "₹3,00,000", who: "Leaders ready to diagnose, pilot and run — multiple divisions under one engagement lead.", includes: ["Everything in the sprint", "Pilot build and conversion fixes", "Monthly growth and content partnership"], receive: "A live pilot, weekly reports and a scale plan.", next: "Scale what worked, market by market." },
+export const plans: { name: string; price: string; who: string; includes: string[]; receive: string; next: string; duration: string; involvement: string }[] = [
+  { name: "Brand audit", price: "₹25,000", who: "Teams who want an honest outside read before committing to anything bigger.", includes: ["Business and search audit", "Competitor benchmark", "Ranked fix list"], receive: "A written audit and a walkthrough call.", next: "Fix it yourselves, or move into a sprint.", duration: "Fixed scope, agreed before we start", involvement: "Access to your numbers and one walkthrough call" },
+  { name: "Diagnostic sprint", price: "₹2,20,000", who: "Businesses that know demand is leaking but not where — 30 days to find it and measure it.", includes: ["Funnel diagnostics", "Attribution and reporting set-up", "Day-30 decision gate"], receive: "Working measurement, a diagnosis and an agreed plan.", next: "Go / no-go on a 90-day programme.", duration: "30 days", involvement: "Kick-off, data access and a Day-30 decision meeting" },
+  { name: "90-day programme", price: "₹3,00,000", who: "Leaders ready to diagnose, pilot and run — multiple divisions under one engagement lead.", includes: ["Everything in the sprint", "Pilot build and conversion fixes", "Monthly growth and content partnership"], receive: "A live pilot, weekly reports and a scale plan.", next: "Scale what worked, market by market.", duration: "90 days", involvement: "A weekly 30-minute review and approvals at checkpoints" },
 ];
 
 export const faqs: [string, string][] = [

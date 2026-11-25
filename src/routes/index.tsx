@@ -70,11 +70,9 @@ function Index() {
       {/* Positioning */}
       <section data-phoenix="positioning" className={`${scene} bg-plum text-ivory`}>
         <Words text="One ecosystem. *Six disciplines.*" className={big} accentClass="text-gold" />
-        <Fade delay={0.5}><p className="mx-auto mt-10 max-w-2xl text-lg leading-relaxed text-ivory/80 md:text-xl">SORYTH brings together specialist capabilities across brand, growth, intelligence, ventures, technology and people. We connect ideas with expertise and strategy with execution to solve complex business challenges.</p></Fade>
+        <Fade delay={0.5}><p className="mx-auto mt-10 max-w-2xl text-lg leading-relaxed text-ivory/80 md:text-xl">SORYTH brings together specialist capabilities across brand, growth, intelligence, ventures, technology and people. The six divisions work under one strategic direction — and you engage only the capabilities your business needs.</p></Fade>
       </section>
 
-      {/* Brand philosophy: the six letters */}
-      <div data-phoenix="letters"><Letters letters={letters} /></div>
 
       {/* Industries */}
       <section data-phoenix="industries" className={`${scene} bg-ivory text-plum`}>
@@ -86,6 +84,7 @@ function Index() {
                 <span className="font-mono text-xs text-gold">0{i + 1}</span>
                 <span className="display-caps mt-2 text-xl">{ind.name}</span>
                 <span className="accent mt-2 text-xl text-gold">{ind.tagline}</span>
+                <ul className="mt-4 space-y-1.5 text-sm text-ivory/75">{ind.challenges.slice(0, 2).map((c) => <li key={c}>— {c}</li>)}</ul>
                 <span className="mt-auto pt-6 font-mono text-xs uppercase text-ivory/70 group-hover:text-gold">Explore →</span>
               </Link>
             </motion.div>
@@ -96,14 +95,15 @@ function Index() {
       {/* 7 · Services — split screen */}
       <div data-phoenix="divisions"><SplitServices /></div>
 
-      {/* Concept work */}
-      <ConceptWork />
-      {/* 9 · Our work */}
+      {/* Selected work: real diagnostic first, then clearly labelled concepts */}
       <ProofStats />
+      <ConceptWork />
 
       {/* 6 · Framework (pinned) */}
       <div id="framework" data-phoenix="framework"><FlightJourney stages={siteStages.map((x) => [x.name, x.text] as [string, string])} /></div>
       <FrameworkDetail />
+      {/* Philosophy: the six letters */}
+      <div data-phoenix="letters"><Letters letters={letters} /></div>
       {/* 4 · Hello */}
       <section data-phoenix="hello" id="hello" className={`${scene} bg-plum text-ivory`}>
         <Words as="p" text="Hi, we're *Artee & Pratik*" className="display-caps text-[9vw] md:text-[5vw]" accentClass="text-gold" />
@@ -128,9 +128,9 @@ function Index() {
       <section data-phoenix="pricing" id="pricing" className="relative bg-obsidian px-5 py-28 text-ivory md:px-10">
         <div className="mx-auto max-w-6xl">
           <Words text="Pricing" className="display-caps text-[22vw] leading-[0.8] text-gold md:text-[14vw]" />
-          <p className="accent mt-2 text-2xl text-ivory/70">fixed fees, no surprise retainers</p>
+          <p className="accent mt-2 text-2xl text-ivory/70">every engagement is scoped and quoted at a fixed fee — published amounts are starting prices</p>
           <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {sitePlans.map(({ name, price, who: text, includes: items, receive, next }, i) => { const tone = ["bg-petal text-plum", "bg-gold text-obsidian", "bg-ivory text-plum"][i]; return (
+            {sitePlans.map(({ name, price, who: text, includes: items, receive, next, duration, involvement }, i) => { const tone = ["bg-petal text-plum", "bg-gold text-obsidian", "bg-ivory text-plum"][i]; return (
               <Fade key={name} delay={i * 0.12} className={`flex flex-col rounded-3xl p-8 ${tone}`}>
                 <h3 className="display-caps text-2xl">{name}</h3>
                 <p className="eyebrow mt-6 opacity-60">Starts at</p>
@@ -139,12 +139,14 @@ function Index() {
                 <p className="mt-6 text-base">{text}</p>
                 <ul className="mt-6 space-y-2 text-sm">{items.map((x) => <li key={x}>✦ {x}</li>)}</ul>
                 <p className="mt-6 text-sm"><span className="eyebrow block opacity-60">You receive</span>{receive}</p>
+                <p className="mt-3 text-sm"><span className="eyebrow block opacity-60">Duration</span>{duration}</p>
+                <p className="mt-3 text-sm"><span className="eyebrow block opacity-60">Your involvement</span>{involvement}</p>
                 <p className="mt-3 text-sm"><span className="eyebrow block opacity-60">What happens next</span>{next}</p>
                 <a href={CONTACT} className="mt-auto inline-block self-start rounded-full bg-obsidian px-5 py-2.5 pt-2.5 font-display text-xs font-extrabold uppercase text-ivory [margin-top:2rem]">Book a call →</a>
               </Fade>
             ); })}
           </div>
-          <p className="mt-6 text-sm text-ivory/50">INR, ex-GST, from the SORYTH 2026 rate card. Ad spend and shoots billed separately.</p>
+          <p className="mt-6 text-sm text-ivory/50">INR, ex-GST, from the SORYTH 2026 rate card. Not included: ad spend, media buying, shoots and third-party tools — billed separately at cost. Individual services (a website, a campaign, a research study) can be engaged on their own and are quoted separately.</p>
         </div>
       </section>
 

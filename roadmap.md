@@ -18,4 +18,5 @@
 - [x] Services redesign per uploaded brief (stacked split cards with real-work collages)
 - [x] Services brief part 4–7: label mockups as illustrative, no invented results, no office stock photos
 - [x] Refinement brief: homepage reorder, remove fork/tickers/repeats, concept work, 5D detail + sprint vs programme, mobile hero phoenix
+- [x] Final refinement brief: homepage journey order, compact philosophy, pricing clarity, 5D client role
 - [ ] Refinement brief: enquiry form with validation (needs Lovable Cloud), genuine Selected Work (needs real projects)

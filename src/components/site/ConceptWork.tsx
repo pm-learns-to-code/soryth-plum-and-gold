@@ -15,7 +15,7 @@ export function ConceptWork() {
   return (
     <section id="work" data-phoenix="concept" className="bg-ivory px-5 py-28 text-plum md:px-10">
       <div className="mx-auto max-w-6xl">
-        <p className="eyebrow text-orchid-deep">Concept work</p>
+        <p className="eyebrow text-orchid-deep">Selected work · concepts</p>
         <h2 className="display-caps mt-3 max-w-4xl text-[10vw] leading-[0.9] md:text-[5vw]">How we'd approach it — <span className="accent text-orchid-deep">across industries.</span></h2>
         <p className="mt-5 max-w-2xl text-lg text-plum/75">Demonstrations of how our divisions combine on typical briefs. These are concepts, not client projects.</p>
         <div className="mt-14 grid gap-5 md:grid-cols-2">
@@ -48,11 +48,12 @@ export function FrameworkDetail() {
         <p className="eyebrow text-gold">The 5D framework, stage by stage</p>
         <ol className="mt-10 divide-y divide-ivory/15 border-y border-ivory/15">
           {stages.map((s, i) => (
-            <li key={s.name} className="grid gap-3 py-7 md:grid-cols-[4rem_12rem_1fr_1fr] md:gap-8">
+            <li key={s.name} className="grid gap-3 py-7 md:grid-cols-[3rem_10rem_1fr_1fr_1fr] md:gap-8">
               <span className="font-mono text-sm text-gold">0{i + 1}</span>
               <h3 className="display-caps text-2xl">{s.name}</h3>
               <p className="text-ivory/80"><span className="eyebrow block text-xs text-ivory/50">What happens</span>{s.text}</p>
               <p className="text-ivory/80"><span className="eyebrow block text-xs text-ivory/50">You receive</span>{s.get}</p>
+              <p className="text-ivory/80"><span className="eyebrow block text-xs text-ivory/50">Your part</span>{s.you}</p>
             </li>
           ))}
         </ol>
