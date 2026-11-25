@@ -188,7 +188,7 @@ function Index() {
           ].map(([name, role, url]) => (
             <a key={name} href={url} target="_blank" rel="noreferrer" className="group flex items-center gap-6 rounded-[var(--radius)] border-2 border-plum p-6 transition hover:bg-plum hover:text-ivory">
               <span className="grid size-24 shrink-0 place-items-center rounded-full bg-gold font-display text-3xl font-extrabold text-plum">
-                {name.split(" ").map((w) => w[0]).join("")}
+                {(name ?? "").split(" ").map((w) => w[0]).join("")}
               </span>
               <span>
                 <span className="block font-display text-3xl font-extrabold">{name}</span>
