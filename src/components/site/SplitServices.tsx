@@ -65,7 +65,7 @@ function Card({ i, slug, no, name, intro, tags }: { i: number; slug: string; no:
           onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5); }}
           onPointerLeave={() => { mx.set(0); my.set(0); }}>
           {pieces.map((pc, k) => <Piece key={pc.src} k={k} src={pc.src} alt={pc.alt} sx={sx} sy={sy} still={!!still} />)}
-          <span className="absolute bottom-5 left-6 font-mono text-xs uppercase tracking-widest text-ivory/60">Selected work · {pieces.length} pieces</span>
+          <span className="absolute bottom-5 left-6 font-mono text-xs uppercase tracking-widest text-ivory/60">Illustrative examples of the work</span>
         </div>
         <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-obsidian" />
       </motion.article>
