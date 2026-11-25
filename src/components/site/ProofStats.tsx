@@ -18,6 +18,11 @@ const fmt = { rating: (v: number) => v.toFixed(2), pct: (v: number) => `${v}%`, 
 export function ProofStats() {
   return (
     <div id="proof" data-phoenix="proof">
+      <section className="bg-plum px-5 py-24 text-center text-ivory md:px-10">
+        <p className="eyebrow text-gold">Diagnostic proof</p>
+        <h2 className="display-caps mx-auto mt-3 max-w-4xl text-[9vw] leading-[0.95] md:text-[4.5vw]">Every engagement starts <span className="accent text-gold">with evidence.</span></h2>
+        <p className="mx-auto mt-5 max-w-xl text-lg text-ivory/75">Real findings from a recent diagnostic — the same method we apply to brands, retailers, restaurants and enterprises.</p>
+      </section>
       {STORIES.map((s) => (
         <section key={s.client} className={`flex min-h-[100svh] items-center justify-center px-5 py-24 text-center text-plum md:px-10 ${s.bg}`}>
           <div className="w-full max-w-5xl">

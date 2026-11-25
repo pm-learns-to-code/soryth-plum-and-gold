@@ -9,12 +9,13 @@ import arteeImg from "@/assets/artee-makhija.png.asset.json";
 import pratikImg from "@/assets/pratik-mishra.jpg.asset.json";
 import { Link } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter } from "@/components/site/Shell";
-import { CONTACT, faqs as siteFaqs, plans as sitePlans, stages as siteStages, industries, services, letters } from "@/content/site";
+import { CONTACT, faqs as siteFaqs, plans as sitePlans, stages as siteStages, industries, letters } from "@/content/site";
 import { pageHead, orgLd, websiteLd, faqLd } from "@/lib/seo";
 import { ProofStats } from "@/components/site/ProofStats";
 import { SplitServices } from "@/components/site/SplitServices";
 import { Letters } from "@/components/site/Letters";
-import { Words, Fade, Trail, OrbitMark, Marquee, Choice, useSmoothScroll } from "@/components/scenes";
+import { Words, Fade, Trail, OrbitMark, useSmoothScroll } from "@/components/scenes";
+import { ConceptWork, FrameworkDetail } from "@/components/site/ConceptWork";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead({
@@ -29,12 +30,6 @@ export const Route = createFileRoute("/")({
 
 
 
-const findings: [string, string, string][] = [
-  ["~90%", "of a national brand's search decline sat in blog pages that sold nothing.", "Search"],
-  ["4×", "the search traffic a smaller rival had over the market leader — with half the clinics.", "Competition"],
-  ["1 form", "behind every homepage banner. No treatment, no clinic, no context captured.", "Conversion"],
-  ["10", "priorities, ranked by commercial impact, each with a KPI and an owner.", "Roadmap"],
-];
 
 
 
@@ -44,13 +39,10 @@ const big = "display-caps mx-auto max-w-6xl text-[11vw] md:text-[6.4vw]";
 function Index() {
   useSmoothScroll();
   const [faq, setFaq] = useState<number | null>(0);
-  const originRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const contactRef = useRef<HTMLElement>(null);
   const heroEmbers = useEmberScroll(heroRef, 0.12);
-  const originEmbers = useEmberScroll(originRef, 0.2);
   const contactEmbers = useEmberScroll(contactRef, 0.3);
-  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   return (
     <main className="overflow-x-clip bg-obsidian">
@@ -61,103 +53,28 @@ function Index() {
       {/* 1 · Hero */}
       <section data-phoenix="top" id="top" ref={heroRef} className={`${scene} bg-obsidian text-ivory`}>
         <Embers intensity={heroEmbers} className="absolute inset-0" />
-        <Keeper framing="hero" className="absolute inset-y-0 right-[-30vw] my-auto h-[70vh] w-[110vw] opacity-50 md:right-[-8vw] md:h-[90vh] md:w-[62vw] md:opacity-90" />
+        <Keeper framing="hero" className="absolute inset-x-0 top-14 h-[46svh] w-full opacity-90 md:inset-x-auto md:inset-y-0 md:top-auto md:right-[-8vw] md:my-auto md:h-[90vh] md:w-[62vw]" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_60%,var(--obsidian)_30%,transparent_75%)]" />
-        <div className="relative z-10 mt-24 w-full max-w-6xl text-left">
+        <div className="relative z-10 mt-[36svh] w-full max-w-6xl text-left md:mt-24">
           <Words as="h1" text="One origin. *Infinite directions.*"
             className="display-caps text-[12vw] md:text-[7vw]" accentClass="text-gold" />
           <Fade delay={0.7}><p className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/80 md:text-xl">We bring strategy, creativity, technology and business intelligence together to help organisations build, evolve and grow.</p></Fade>
           <Fade delay={0.9} className="mt-10 flex flex-wrap items-center gap-4">
             <a href={CONTACT} className="rounded-full bg-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-obsidian">Book a call →</a>
-            <button onClick={() => go("band")} className="eyebrow text-ivory/60">Scroll ↓</button>
+            <a href="#services" className="eyebrow text-ivory/70">See what we do ↓</a>
           </Fade>
         </div>
         <Trail d="M0 120 C 300 20, 600 200, 1200 60" className="bottom-6" />
       </section>
 
-      {/* 2 · Capability band */}
-      <section id="band" className="relative -rotate-2 scale-105 bg-gold py-6 text-obsidian">
-        <Marquee items={["Brand", "Growth", "Intelligence", "Ventures", "Technology", "People"]} />
-        <Marquee items={["Strategy", "Search", "AI", "CRM", "Content", "Go-to-market"]} reverse outline />
-      </section>
-
-      {/* 2b · The Infinite Origin — full reveal of the Keeper */}
-      <section data-phoenix="origin" id="origin" ref={originRef} className="relative h-[200svh] bg-obsidian text-ivory">
-        <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-end">
-          <Keeper framing="origin" mode="scroll" target={originRef} className="absolute inset-x-0 top-0 h-[78%]" />
-          <Embers intensity={originEmbers} className="absolute inset-0" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-obsidian to-transparent" />
-          <div className="relative z-10 mb-12 px-5 text-center">
-            <p className="eyebrow text-gold">The Eternal Phoenix</p>
-            <Words text="Every impact begins at an *origin*" className="display-caps mt-4 text-[8vw] md:text-[4vw]" accentClass="text-gold" />
-            <Fade delay={0.4}><p className="mx-auto mt-4 max-w-md text-ivory/75">Your idea sits at the centre. Our capabilities orbit it — endlessly — until it becomes impact.</p></Fade>
-          </div>
-        </div>
-      </section>
-
       {/* Positioning */}
       <section data-phoenix="positioning" className={`${scene} bg-plum text-ivory`}>
-        <Words text="Beyond the boundaries of *a single discipline.*" className={big} accentClass="text-gold" />
+        <Words text="One ecosystem. *Six disciplines.*" className={big} accentClass="text-gold" />
         <Fade delay={0.5}><p className="mx-auto mt-10 max-w-2xl text-lg leading-relaxed text-ivory/80 md:text-xl">SORYTH brings together specialist capabilities across brand, growth, intelligence, ventures, technology and people. We connect ideas with expertise and strategy with execution to solve complex business challenges.</p></Fade>
       </section>
 
       {/* Brand philosophy: the six letters */}
       <div data-phoenix="letters"><Letters letters={letters} /></div>
-
-      {/* 3 · The fork */}
-      <section data-phoenix="about" id="about" className={`${scene} bg-petal text-plum`}>
-        <Words text="Do you have an idea that *deserves to grow?*" className={big} accentClass="text-orchid-deep" />
-        <Choice onYes={() => go("hello")} />
-      </section>
-
-      {/* 4 · Hello */}
-      <section data-phoenix="hello" id="hello" className={`${scene} bg-plum text-ivory`}>
-        <Words as="p" text="Hi, we're *Artee & Pratik*" className="display-caps text-[9vw] md:text-[5vw]" accentClass="text-gold" />
-        <Fade delay={0.3}><p className="eyebrow mt-4 text-orchid">Co-founders · Strategy, brand, product & technology</p></Fade>
-        <div className="mt-14 flex flex-wrap justify-center gap-8">
-          {([["Artee Makhija", "Strategy & Brand", arteeImg.url, -5], ["Pratik Mishra", "Product & Technology", pratikImg.url, 4]] as [string, string, string, number][]).map(([n, r, img, rot], i) => (
-            <motion.figure key={n} initial={{ opacity: 0, y: 80, rotate: 0 }} whileInView={{ opacity: 1, y: 0, rotate: rot }} whileHover={{ rotate: 0, scale: 1.04 }}
-              viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.9, delay: 0.2 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="w-60 bg-ivory p-3 pb-5 text-left text-plum shadow-2xl md:w-72">
-              <img src={img} alt={`Portrait of ${n}`} loading="lazy" width={800} height={800} className="aspect-square w-full object-cover grayscale" />
-              <figcaption className="mt-4">
-                <span className="display-caps block text-lg">{n}</span>
-                <span className="accent text-xl text-orchid-deep">{r}</span>
-              </figcaption>
-            </motion.figure>
-          ))}
-        </div>
-        <Trail d="M0 40 C 400 180, 800 0, 1200 150" className="bottom-4" />
-      </section>
-
-      {/* 5 · What we do */}
-      <section data-phoenix="leaks" className={`${scene} bg-gold text-obsidian`}>
-        <Words text="We help growing businesses find exactly *where demand leaks.*" className={big} accentClass="text-plum" />
-        <Trail d="M1200 60 C 800 200, 400 0, 0 140" tone="plum" className="bottom-4" />
-      </section>
-      <section data-phoenix="fix" className={`${scene} bg-ivory text-plum`}>
-        <Words text="Then we fix it — brand, growth and tech — *as one team.*" className={big} accentClass="text-orchid-deep" />
-        <Fade delay={0.6}><p className="mx-auto mt-10 max-w-xl text-lg text-plum/75">No relay race between an agency, a developer and a consultant. One engagement lead, the divisions your problem needs, and one set of numbers.</p></Fade>
-      </section>
-
-      {/* 6 · Framework (pinned) */}
-      <div id="framework" data-phoenix="framework"><FlightJourney stages={siteStages.map((x) => [x.name, x.text] as [string, string])} /></div>
-
-      {/* 7 · Services — split screen */}
-      <div data-phoenix="divisions"><SplitServices /></div>
-
-      {/* 360° marketing */}
-      <section data-phoenix="m360" className={`${scene} bg-obsidian text-ivory`}>
-        <Words text="Every touchpoint. *One connected strategy.*" className={big} accentClass="text-gold" />
-        <Fade delay={0.4}><p className="mx-auto mt-8 max-w-2xl text-lg text-ivory/80">From the first brand impression to the final conversion, we connect brand, content, digital acquisition, PR, search and offline activations under one plan — and measure all of it.</p></Fade>
-        <div className="mx-auto mt-12 flex max-w-4xl flex-wrap justify-center gap-2">
-          {["Strategy", "Creative", "Social", "Performance", "SEO · AEO · GEO", "PR", "Influencers", "Events", "Offline", "Web & CRO", "Automation", "Analytics"].map((c, i) => (
-            <motion.span key={c} initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 + i * 0.05 }}
-              className="rounded-full border border-gold/40 px-4 py-2 font-mono text-xs uppercase tracking-wider text-gold">{c}</motion.span>
-          ))}
-        </div>
-        <Fade delay={0.9}><Link to="/services/$slug" params={{ slug: "360-marketing" }} className="mt-12 inline-block rounded-full bg-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-obsidian">Explore 360° marketing →</Link></Fade>
-      </section>
 
       {/* Industries */}
       <section data-phoenix="industries" className={`${scene} bg-ivory text-plum`}>
@@ -176,63 +93,35 @@ function Index() {
         </div>
       </section>
 
-      {/* 8 · Show 'em */}
-      <section data-phoenix="askproof" className={`${scene} bg-orchid text-obsidian`}>
-        <motion.div initial={{ scale: 0.6, opacity: 0, rotate: -6 }} whileInView={{ scale: 1, opacity: 1, rotate: -3 }} viewport={{ once: true, amount: 0.5 }}
-          transition={{ type: "spring", stiffness: 120, damping: 14 }}
-          className="relative rounded-[3rem] bg-ivory px-10 py-12 md:px-20 md:py-16">
-          <p className="display-caps text-[13vw] md:text-[7vw]">Show us<br />the <span className="accent text-orchid-deep">proof</span>!</p>
-          <span className="absolute -bottom-6 left-16 size-12 rotate-45 bg-ivory" />
-        </motion.div>
-      </section>
-      <section className={`${scene} bg-gold text-obsidian`}>
-        <motion.p initial={{ scale: 1.6, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="display-caps text-[26vw] leading-[0.8] md:text-[18vw]">Ok,<br />fine.</motion.p>
-        <Trail d="M0 100 C 300 0, 900 200, 1200 40" tone="plum" className="bottom-4" />
-      </section>
+      {/* 7 · Services — split screen */}
+      <div data-phoenix="divisions"><SplitServices /></div>
 
+      {/* Concept work */}
+      <ConceptWork />
       {/* 9 · Our work */}
       <ProofStats />
 
-      {/* 10 · Narrative run */}
-      <section data-phoenix="rupee" className={`${scene} bg-obsidian text-ivory`}>
-        <Words text="By finding the leaks *first,*" className={big} accentClass="text-gold" />
-        <Trail d="M0 20 C 300 200, 900 0, 1200 180" className="bottom-0" />
-      </section>
-      <section className={`${scene} bg-plum-2 text-ivory`}>
-        <Words text="every rupee you spend *works harder*" className={big} accentClass="text-gold" />
-      </section>
-      <section data-phoenix="measure" className={`${scene} bg-petal text-plum`}>
-        <Words text="and growth stops being a guess. It becomes *measurable.*" className={big} accentClass="text-orchid-deep" />
-        <Fade delay={0.8} className="mt-16">
-          <p className="accent text-3xl text-plum/70">Our work here is done.</p>
-          <button onClick={() => go("cards")} className="eyebrow mt-3 text-plum">See what we found ↓</button>
-        </Fade>
-      </section>
-
-      {/* 11 · Stacked findings */}
-      <section data-phoenix="cards" id="cards" className="relative bg-ivory px-5 pt-24 pb-[30vh] text-plum md:px-10">
-        <div className="mx-auto max-w-5xl">
-          <p className="display-caps text-center text-[18vw] leading-[0.8] text-orchid-deep md:text-[13vw]">Found</p>
-          <p className="accent mt-4 text-center text-2xl text-plum/70">in recent diagnostics — before anyone signed anything</p>
-          <div className="mt-16 space-y-6">
-            {findings.map(([n, t, tag], i) => (
-              <div key={n} className={`sticky rounded-3xl p-8 md:p-12 ${["bg-plum text-ivory", "bg-gold text-obsidian", "bg-petal text-plum", "bg-obsidian text-ivory"][i]}`}
-                style={{ top: `${90 + i * 28}px` }}>
-                <p className="font-mono text-xs opacity-60">0{i + 1} / 0{findings.length} · {tag}</p>
-                <div className="mt-4 grid items-end gap-6 md:grid-cols-[auto_1fr]">
-                  <p className="display-caps text-7xl md:text-9xl">{n}</p>
-                  <p className="text-xl md:text-2xl">{t}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+      {/* 6 · Framework (pinned) */}
+      <div id="framework" data-phoenix="framework"><FlightJourney stages={siteStages.map((x) => [x.name, x.text] as [string, string])} /></div>
+      <FrameworkDetail />
+      {/* 4 · Hello */}
+      <section data-phoenix="hello" id="hello" className={`${scene} bg-plum text-ivory`}>
+        <Words as="p" text="Hi, we're *Artee & Pratik*" className="display-caps text-[9vw] md:text-[5vw]" accentClass="text-gold" />
+        <Fade delay={0.3}><p className="eyebrow mt-4 text-orchid">Co-founders · Strategy, brand, product & technology</p></Fade>
+        <div className="mt-14 flex flex-wrap justify-center gap-8">
+          {([["Artee Makhija", "Strategy & Brand", arteeImg.url, -5], ["Pratik Mishra", "Product & Technology", pratikImg.url, 4]] as [string, string, string, number][]).map(([n, r, img, rot], i) => (
+            <motion.figure key={n} initial={{ opacity: 0, y: 80, rotate: 0 }} whileInView={{ opacity: 1, y: 0, rotate: rot }} whileHover={{ rotate: 0, scale: 1.04 }}
+              viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.9, delay: 0.2 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+              className="w-60 bg-ivory p-3 pb-5 text-left text-plum shadow-2xl md:w-72">
+              <img src={img} alt={`Portrait of ${n}`} loading="lazy" width={800} height={800} className="aspect-square w-full object-cover grayscale" />
+              <figcaption className="mt-4">
+                <span className="display-caps block text-lg">{n}</span>
+                <span className="accent text-xl text-orchid-deep">{r}</span>
+              </figcaption>
+            </motion.figure>
+          ))}
         </div>
-      </section>
-
-      {/* Values band */}
-      <section className="-rotate-1 scale-105 bg-gold py-3 text-obsidian">
-        <Marquee items={["Strategic", "Connected", "Evidence-led", "Transparent", "Measurable"]} />
+        <Trail d="M0 40 C 400 180, 800 0, 1200 150" className="bottom-4" />
       </section>
 
       {/* 12 · Pricing */}
