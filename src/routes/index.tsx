@@ -105,7 +105,7 @@ function Index() {
 
       {/* 1 · Hero */}
       <section id="top" className={`${scene} bg-obsidian text-ivory`}>
-        <Keeper framing="hero" className="absolute inset-y-0 right-[-20vw] w-[90vw] opacity-60 md:right-[-6vw] md:w-[55vw] md:opacity-100" />
+        <Keeper framing="hero" className="absolute inset-y-0 right-[-30vw] my-auto h-[70vh] w-[110vw] opacity-50 md:right-[-8vw] md:h-[90vh] md:w-[62vw] md:opacity-90" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_60%,var(--obsidian)_30%,transparent_75%)]" />
         <div className="relative z-10 mt-24 w-full max-w-6xl text-left">
           <Words as="h1" text="The business partner growing companies call when their ideas need to *turn into impact*"
