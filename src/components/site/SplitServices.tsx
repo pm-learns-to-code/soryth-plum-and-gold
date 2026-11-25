@@ -1,22 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import brand from "@/assets/service_brand.webp.asset.json";
-import growth from "@/assets/service_growth.webp.asset.json";
-import intelligence from "@/assets/service_intelligence.webp.asset.json";
-import ventures from "@/assets/service_ventures.webp.asset.json";
-import technology from "@/assets/service_technology.webp.asset.json";
-import people from "@/assets/service_people.webp.asset.json";
+import brand from "@/assets/work_brand.webp.asset.json";
+import growth from "@/assets/work_growth.webp.asset.json";
+import intelligence from "@/assets/work_intelligence.webp.asset.json";
+import ventures from "@/assets/work_ventures.webp.asset.json";
+import technology from "@/assets/work_technology.webp.asset.json";
+import people from "@/assets/work_people.webp.asset.json";
 import { divisions } from "@/content/site";
 
 /* Presentation layer for the six divisions: title + art direction per division; copy comes from site.ts. */
 const ART: Record<string, { title: string; img: string; alt: string }> = {
-  brand: { title: "Brand Strategy & Creative", img: brand.url, alt: "Gold-foiled brand identity stationery, packaging and type specimens on dark velvet" },
-  growth: { title: "360° Marketing & Growth", img: growth.url, alt: "Campaign panels for ads, social and video linked by gold lines like a constellation" },
-  intelligence: { title: "Intelligence & Strategy", img: intelligence.url, alt: "Gold holographic charts and maps floating above a dark analytics table" },
-  ventures: { title: "Ventures & Business Development", img: ventures.url, alt: "Monumental arches and bridges opening onto a gold horizon" },
-  technology: { title: "Technology & Digital Solutions", img: technology.url, alt: "Layered website and app interfaces floating in purple and gold light" },
-  people: { title: "People & Organisation", img: people.url, alt: "A team collaborating around a table under warm gold pendant lights" },
+  brand: { title: "Brand Strategy & Creative", img: brand.url, alt: "Brand identity for a coffee roaster: packaging, cups, cards and menu" },
+  growth: { title: "360° Marketing & Growth", img: growth.url, alt: "Sneaker campaign on a bus-stop billboard and a social ad on a phone" },
+  intelligence: { title: "Intelligence & Strategy", img: intelligence.url, alt: "Market research desk with an analytics dashboard and competitor reports" },
+  ventures: { title: "Ventures & Business Development", img: ventures.url, alt: "Opening day of a new skincare boutique with its first customers" },
+  technology: { title: "Technology & Digital Solutions", img: technology.url, alt: "Online store and app for a fashion label on a laptop and phone" },
+  people: { title: "People & Organisation", img: people.url, alt: "Leadership workshop mapping a team structure on a whiteboard" },
 };
 const ease = [0.22, 1, 0.36, 1] as const;
 
