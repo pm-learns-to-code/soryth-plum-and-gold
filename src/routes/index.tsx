@@ -11,7 +11,7 @@ import { Link } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter } from "@/components/site/Shell";
 import { CONTACT, faqs as siteFaqs, plans as sitePlans, stages as siteStages, industries, services, letters } from "@/content/site";
 import { pageHead, orgLd, websiteLd, faqLd } from "@/lib/seo";
-import { WorkShowcase } from "@/components/site/WorkShowcase";
+import { ProofStats } from "@/components/site/ProofStats";
 import { SplitServices } from "@/components/site/SplitServices";
 import { Letters } from "@/components/site/Letters";
 import { Words, Fade, Trail, OrbitMark, Marquee, Choice, useSmoothScroll } from "@/components/scenes";
@@ -192,7 +192,7 @@ function Index() {
       </section>
 
       {/* 9 · Our work */}
-      <WorkShowcase />
+      <ProofStats />
 
       {/* 10 · Narrative run */}
       <section data-phoenix="rupee" className={`${scene} bg-obsidian text-ivory`}>

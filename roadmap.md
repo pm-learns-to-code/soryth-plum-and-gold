@@ -13,3 +13,6 @@
 - [ ] Six-divisions orbit with phoenix as anchor; closing phoenix → particles leaving symbol lit
 - [ ] Real booking link (still hello@soryth.com)
 - [ ] GSAP/true 3D model: waiting on a GLB of the phoenix
+
+- [x] Work proof: statistics style (like old 48-clinics bars) with a mix of client types
+- [x] Services redesign per uploaded brief (stacked split cards with real-work collages)

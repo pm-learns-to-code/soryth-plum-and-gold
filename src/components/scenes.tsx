@@ -184,7 +184,7 @@ function ProgressDots({ p, n }: { p: MotionValue<number>; n: number }) {
 }
 
 /* Horizontal bars that grow when visible. */
-export function Bars({ rows, max, min }: { rows: [string, number, string][]; max: number; min: number }) {
+export function Bars({ rows, max, min, fmt = (v: number) => v.toFixed(2) }: { rows: [string, number, string][]; max: number; min: number; fmt?: (v: number) => string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   return (
@@ -192,7 +192,7 @@ export function Bars({ rows, max, min }: { rows: [string, number, string][]; max
       {rows.map(([label, v, note], i) => (
         <div key={label} className="flex h-full flex-col justify-end">
           <p className="eyebrow mb-auto text-plum">{label}</p>
-          <p className="accent text-4xl text-orchid-deep md:text-6xl">{v.toFixed(2)}</p>
+          <p className="accent text-4xl text-orchid-deep md:text-6xl">{fmt(v)}</p>
           <motion.div initial={{ height: 0 }} animate={{ height: inView ? `${((v - min) / (max - min)) * 70 + 10}%` : 0 }}
             transition={{ duration: 1.2, ease, delay: i * 0.12 }}
             className={`mt-2 rounded-t-lg ${["bg-plum", "bg-plum-2", "bg-orchid-deep", "bg-orchid", "bg-gold"][i]}`} />
