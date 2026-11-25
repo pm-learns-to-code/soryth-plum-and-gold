@@ -21,7 +21,7 @@ const JOURNEY: Record<string, Stop> = {
   framework: { x: 22, y: 80, w: 22, hidden: true },
   divisions: { x: 50, y: 110, w: 11, hidden: true },
   askproof:  { x: 86, y: 78, w: 12, perch: true, say: "Fair question…" },
-  proof:     { x: 93, y: 22, w: 9, perch: true },
+  proof:     { x: 50, y: 110, w: 9, hidden: true },
   rupee:     { x: 88, y: 80, w: 11, perch: true },
   measure:   { x: 88, y: 80, w: 11, perch: true, say: "Now it's measurable." },
   cards:     { x: 92, y: 80, w: 9, perch: true },

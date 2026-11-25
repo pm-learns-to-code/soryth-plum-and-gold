@@ -11,9 +11,10 @@ import { Link } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter } from "@/components/site/Shell";
 import { CONTACT, faqs as siteFaqs, plans as sitePlans, stages as siteStages, industries, services, letters } from "@/content/site";
 import { pageHead, orgLd, websiteLd, faqLd } from "@/lib/seo";
+import { WorkShowcase } from "@/components/site/WorkShowcase";
 import { SplitServices } from "@/components/site/SplitServices";
 import { Letters } from "@/components/site/Letters";
-import { Words, Fade, Trail, OrbitMark, Marquee, Choice, Bars, useSmoothScroll } from "@/components/scenes";
+import { Words, Fade, Trail, OrbitMark, Marquee, Choice, useSmoothScroll } from "@/components/scenes";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead({
@@ -190,18 +191,8 @@ function Index() {
         <Trail d="M0 100 C 300 0, 900 200, 1200 40" tone="plum" className="bottom-4" />
       </section>
 
-      {/* 9 · The stat */}
-      <section data-phoenix="proof" id="proof" className={`${scene} bg-ivory text-plum`}>
-        <div className="w-full max-w-5xl">
-          <p className="eyebrow text-orchid-deep">Before our first meeting, we audited</p>
-          <Words text="48 clinics of a *national chain*" className="display-caps mt-3 text-[10vw] md:text-[5.5vw]" accentClass="text-orchid-deep" />
-          <Fade delay={0.3}><p className="mx-auto mt-4 max-w-xl text-lg text-plum/75">Turns out the brand was strong everywhere — but not equally strong. Weighted Google rating by city, from public listings:</p></Fade>
-          <div className="mt-12 text-left">
-            <Bars min={4.6} max={4.95} rows={[["Surat", 4.9, "590 reviews/clinic"], ["Ahmedabad", 4.77, "981"], ["Delhi", 4.76, "896"], ["Pune", 4.73, "863"], ["Mumbai", 4.72, "—"]]} />
-          </div>
-          <p className="mt-4 text-left font-mono text-xs text-plum/60">Showing 5 of the cities sampled · public data, checked November 2026</p>
-        </div>
-      </section>
+      {/* 9 · Our work */}
+      <WorkShowcase />
 
       {/* 10 · Narrative run */}
       <section data-phoenix="rupee" className={`${scene} bg-obsidian text-ivory`}>
