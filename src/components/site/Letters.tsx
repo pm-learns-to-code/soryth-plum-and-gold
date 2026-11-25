@@ -9,7 +9,7 @@ export function Letters({ letters }: { letters: [string, string, string][] }) {
         <h2 id="philosophy-title" className="display-caps mt-4 max-w-4xl text-[10vw] leading-[0.9] md:text-[5vw]">
           The Infinite Origin. <span className="accent text-gold">Six letters, six principles.</span>
         </h2>
-        <p className="mt-6 max-w-2xl text-lg text-ivory/75">Every possibility begins somewhere. Every transformation creates another beginning — the idea behind our name and the phoenix that carries it.</p>
+        <p className="mt-6 max-w-2xl text-lg text-ivory/75">Every possibility begins somewhere. Every transformation creates another beginning. That is the idea behind our name and the phoenix that carries it.</p>
         <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-ivory/10 md:grid-cols-3">
           {letters.map(([l, w, t], i) => (
             <motion.li key={l} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }}

@@ -15,8 +15,8 @@ export function ConceptWork() {
   return (
     <section id="work" data-phoenix="concept" className="bg-ivory px-5 py-28 text-plum md:px-10">
       <div className="mx-auto max-w-6xl">
-        <p className="eyebrow text-orchid-deep">Concept projects — illustrative work, not client engagements</p>
-        <h2 className="display-caps mt-3 max-w-4xl text-[10vw] leading-[0.9] md:text-[5vw]">How we'd approach it — <span className="accent text-orchid-deep">across industries.</span></h2>
+        <p className="eyebrow text-orchid-deep">Concept projects · illustrative work, not client engagements</p>
+        <h2 className="display-caps mt-3 max-w-4xl text-[10vw] leading-[0.9] md:text-[5vw]">How we'd approach it <span className="accent text-orchid-deep">across industries.</span></h2>
         <p className="mt-5 max-w-2xl text-lg text-plum/75">Demonstrations of how our divisions combine on typical briefs. These are concepts, not client projects.</p>
         <div className="mt-14 grid gap-5 md:grid-cols-2">
           {CONCEPTS.map((c, i) => (

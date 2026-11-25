@@ -120,7 +120,7 @@ export function Choice({ onYes }: { onYes: () => void }) {
         <path d="M300 0 C300 40 120 30 60 70 M300 0 C300 40 480 30 540 70" className="stroke-plum" fill="none" strokeWidth="1.5" strokeDasharray="5 7" />
       </svg>
       <button onClick={() => setSaid("no")} className="group relative pt-16">
-        <span className="accent text-6xl text-plum/50 transition group-hover:text-plum md:text-8xl">No</span>
+        <span className="accent text-6xl text-plum/65 transition group-hover:text-plum md:text-8xl">No</span>
         <span className="eyebrow mt-3 block text-plum/60">Sorry, the orbit ends here</span>
       </button>
       <button onClick={() => { setSaid("yes"); onYes(); }} className="group relative pt-16">
@@ -131,7 +131,7 @@ export function Choice({ onYes }: { onYes: () => void }) {
         {said === "no" && (
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
             className="col-span-2 font-sans text-lg text-plum">
-            Fair enough. When one shows up, you know where to find us. (Psst — most founders say yes.)
+            Fair enough. When one shows up, you know where to find us. (Psst, most founders say yes.)
           </motion.p>
         )}
       </AnimatePresence>
@@ -164,7 +164,7 @@ export function FrameworkPinned({ stages }: { stages: [string, string][] }) {
           <AnimatePresence mode="wait">
             <motion.p key={active} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.4 }}
               className="text-lg text-ivory/80 md:text-xl">
-              <span className="font-mono text-sm text-gold">0{active + 1} — </span>{stages[active]?.[1]}
+              <span className="font-mono text-sm text-gold">0{active + 1} </span>{stages[active]?.[1]}
             </motion.p>
           </AnimatePresence>
         </div>

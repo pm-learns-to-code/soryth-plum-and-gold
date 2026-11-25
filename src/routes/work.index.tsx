@@ -8,7 +8,7 @@ import { bySlug, caseStudies, divisions, industries, projects } from "@/content/
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/work/")({
-  head: () => pageHead({ title: "Work & Case Studies — SORYTH", description: "SORYTH work: live projects (OnlyFounders, A&I), real deliverables, an anonymised diagnostic and clearly labelled concept work across six divisions.", path: "/work", crumbs: [["Work", "/work"]] }),
+  head: () => pageHead({ title: "Work & Case Studies | SORYTH", description: "SORYTH work: live projects (OnlyFounders, A&I), real deliverables, an anonymised diagnostic and clearly labelled concept work across six divisions.", path: "/work", crumbs: [["Work", "/work"]] }),
   component: Work,
 });
 
@@ -42,7 +42,7 @@ function Work() {
             {gallery.map((g) => (
               <Link key={g.src} to="/work/$slug" params={{ slug: g.slug }} className="group mb-5 block break-inside-avoid overflow-hidden rounded-2xl bg-obsidian">
                 <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" className="w-full transition-transform duration-500 group-hover:scale-[1.03]" />
-                <p className="flex justify-between gap-3 px-4 py-3 font-mono text-[11px] uppercase tracking-wider"><span className="text-gold">{g.kind}</span><span className="text-ivory/60">{g.project}</span></p>
+                <p className="flex justify-between gap-3 px-4 py-3 font-mono text-xs uppercase tracking-wider"><span className="text-gold">{g.kind}</span><span className="text-ivory/60">{g.project}</span></p>
               </Link>
             ))}
           </div>

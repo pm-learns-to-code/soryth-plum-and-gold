@@ -7,7 +7,7 @@ export const Route = createFileRoute("/industries/$slug")({
   loader: ({ params }) => { const d = bySlug(industries, params.slug); if (!d) throw notFound(); return d; },
   head: ({ loaderData: d }) => d
     ? pageHead({ title: d.seoTitle, description: d.seoDescription, path: `/industries/${d.slug}`, crumbs: [["Industries", "/industries"], [d.name, `/industries/${d.slug}`]], jsonLd: [serviceLd(`${d.name} marketing and strategy`, d.seoDescription, `/industries/${d.slug}`)] })
-    : { meta: [{ title: "Industry not found — SORYTH" }, { name: "robots", content: "noindex" }] },
+    : { meta: [{ title: "Industry not found | SORYTH" }, { name: "robots", content: "noindex" }] },
   component: IndustryPage,
 });
 

@@ -4,7 +4,7 @@ import { services } from "@/content/site";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/")({
-  head: () => pageHead({ title: "Services — 360° Marketing, Brand, Performance, SEO, PR & Technology | SORYTH",
+  head: () => pageHead({ title: "Services · 360° Marketing, Brand, Performance, SEO, PR & Technology | SORYTH",
     description: "SORYTH services: 360° marketing, brand strategy, performance marketing, SEO/AEO/GEO, public relations, websites and technology.", path: "/services", crumbs: [["Services", "/services"]] }),
   component: () => (
     <PageShell crumbs={[["Services", "/services"]]} eyebrow="Services" title={<>One strategy. <span className="accent text-gold">Every channel.</span></>}

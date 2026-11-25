@@ -8,7 +8,7 @@ export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => { const d = bySlug(services, params.slug); if (!d) throw notFound(); return d; },
   head: ({ loaderData: d }) => d
     ? pageHead({ title: d.seoTitle, description: d.seoDescription, path: `/services/${d.slug}`, crumbs: [["Services", "/services"], [d.name, `/services/${d.slug}`]], jsonLd: [serviceLd(d.name, d.answer, `/services/${d.slug}`)] })
-    : { meta: [{ title: "Service not found — SORYTH" }, { name: "robots", content: "noindex" }] },
+    : { meta: [{ title: "Service not found | SORYTH" }, { name: "robots", content: "noindex" }] },
   component: ServicePage,
 });
 
@@ -37,17 +37,17 @@ function ServicePage() {
             </motion.div>
           ))}
         </div>
-        <p className="mt-10 text-ivory/75">Delivered by our <Link to="/divisions/$slug" params={{ slug: div.slug }} className="text-gold hover:underline">{div.name} division</Link>, with others joining when the brief needs them. Scope always follows your objectives — not every channel is part of every engagement.</p>
+        <p className="mt-10 text-ivory/75">Delivered by our <Link to="/divisions/$slug" params={{ slug: div.slug }} className="text-gold hover:underline">{div.name} division</Link>, with others joining when the brief needs them. Scope always follows your objectives, not every channel is part of every engagement.</p>
       </Section>
       {x && <Section tone="plum" title="Process and methodology" kicker="How it runs">
         <ol className="flex flex-wrap gap-3">{x.process.map((p, i) => <li key={p} className="rounded-full border border-gold/40 px-4 py-2"><span className="font-mono text-xs text-gold">{String(i + 1).padStart(2, "0")}</span> {p}</li>)}</ol>
-        <p className="mt-8 max-w-3xl text-ivory/75">Each engagement follows our 5D framework — Discover, Define, Design, Deliver, Develop. <Link to="/about" hash="framework" className="text-gold hover:underline">See the methodology →</Link></p>
+        <p className="mt-8 max-w-3xl text-ivory/75">Each engagement follows our 5D framework: Discover, Define, Design, Deliver and Develop. <Link to="/about" hash="framework" className="text-gold hover:underline">See the methodology →</Link></p>
       </Section>}
       <Section title="Related services and industries" kicker="Connected">
         <div className="grid gap-5 md:grid-cols-3">{related.map((o) => <CardLink key={o.slug} to="/services/$slug" params={{ slug: o.slug }} title={o.name} text={o.headline} />)}</div>
         {inds.length > 0 && <p className="mt-8 text-ivory/75">Often applied in: {inds.map((i, k) => <span key={i.slug}>{k ? ", " : ""}<Link to="/industries/$slug" params={{ slug: i.slug }} className="text-gold hover:underline">{i.name}</Link></span>)}</p>}
       </Section>
-      {x && <Section tone="light" title={`${s.name} — questions`} kicker="FAQs">
+      {x && <Section tone="light" title={`${s.name} questions`} kicker="FAQs">
         <dl className="max-w-3xl space-y-6">{x.faqs.map(([q, a]) => <div key={q} className="border-b border-plum/15 pb-6"><dt className="display-caps text-xl">{q}</dt><dd className="mt-2 text-lg text-plum/80">{a}</dd></div>)}</dl>
       </Section>}
     </PageShell>

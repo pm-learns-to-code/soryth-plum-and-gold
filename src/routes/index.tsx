@@ -20,7 +20,7 @@ import { ConceptWork } from "@/components/site/ConceptWork";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead({
-    title: "SORYTH — One Origin. Infinite Directions. | Multidisciplinary Business Ecosystem",
+    title: "SORYTH | One Origin. Infinite Directions. | Multidisciplinary Business Ecosystem",
     description: "SORYTH is a business growth consultancy in Ahmedabad combining brand strategy, 360° marketing, market research, technology and people under one strategic direction.",
     path: "/", jsonLd: [orgLd, websiteLd, faqLd(siteFaqs)],
   }),
@@ -59,7 +59,7 @@ function Index() {
         <div className="relative z-10 mt-[36svh] w-full max-w-6xl text-left md:mt-[40svh] lg:mt-24">
           <Words as="h1" text="One origin. *Infinite directions.*"
             className="display-caps max-w-[11ch] text-[12vw] md:text-[7vw]" accentClass="text-gold" />
-          <Fade delay={0.7}><p className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/80 md:text-xl">One growth partner for strategy, brand, marketing and technology — turning complex business challenges into measurable progress.</p></Fade>
+          <Fade delay={0.7}><p className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/80 md:text-xl">One growth partner for strategy, brand, marketing and technology, turning complex business challenges into measurable progress.</p></Fade>
           <Fade delay={0.9} className="mt-10 flex flex-wrap items-center gap-4">
             <a href="#services" className="rounded-full bg-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-obsidian">Explore what we do →</a>
             <a href={CONTACT} className="rounded-full border border-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-gold">Start a conversation →</a>
@@ -86,7 +86,7 @@ function Index() {
                 <span className="font-mono text-xs text-gold">0{i + 1}</span>
                 <span className="display-caps mt-2 text-xl">{ind.name}</span>
                 <span className="accent mt-2 text-xl text-gold">{ind.tagline}</span>
-                <ul className="mt-4 space-y-1.5 text-sm text-ivory/75">{ind.challenges.slice(0, 2).map((c) => <li key={c}>— {c}</li>)}</ul>
+                <ul className="mt-4 space-y-1.5 text-sm text-ivory/75">{ind.challenges.slice(0, 2).map((c) => <li key={c}>· {c}</li>)}</ul>
                 <span className="mt-auto pt-6 font-mono text-xs uppercase text-ivory/70 group-hover:text-gold">Explore →</span>
               </Link>
             </motion.div>
@@ -94,7 +94,7 @@ function Index() {
         </div>
       </section>
 
-      {/* 7 · Services — split screen */}
+      {/* 7 · Services, split screen */}
       <div data-phoenix="divisions"><SplitServices /></div>
 
       {/* Selected work: real diagnostic first, then clearly labelled concepts */}
@@ -111,7 +111,7 @@ function Index() {
           <p className="eyebrow text-gold">Why SORYTH</p>
           <h2 className="display-caps mt-3 max-w-4xl text-4xl leading-tight md:text-5xl">More than services. <span className="accent text-gold">One connected approach.</span></h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {([["One strategic direction", "One engagement lead owns your objective, so every division works to the same plan."], ["Specialist expertise", "Each discipline is handled by people who focus on it, not generalists covering everything."], ["Flexible engagement", "Start with an audit, a sprint, a programme or a single service — and add only what you need."], ["Integrated execution", "Brand, marketing, technology and people work in sequence instead of handing off between vendors."], ["Shared objectives", "Every team is held to the same KPIs, agreed with you before work begins."], ["Measurable progress", "Tracking comes first; progress is reported against your own baseline, not borrowed benchmarks."]] as [string, string][]).map(([t, d], i) => (
+            {([["One strategic direction", "One engagement lead owns your objective, so every division works to the same plan."], ["Specialist expertise", "Each discipline is handled by people who focus on it, not generalists covering everything."], ["Flexible engagement", "Start with an audit, a sprint, a programme or a single service, and add only what you need."], ["Integrated execution", "Brand, marketing, technology and people work in sequence instead of handing off between vendors."], ["Shared objectives", "Every team is held to the same KPIs, agreed with you before work begins."], ["Measurable progress", "Tracking comes first; progress is reported against your own baseline, not borrowed benchmarks."]] as [string, string][]).map(([t, d], i) => (
               <Fade key={t} delay={i * 0.06} className="rounded-3xl border border-ivory/10 bg-plum/40 p-7">
                 <span className="font-mono text-xs text-gold">0{i + 1}</span>
                 <h3 className="display-caps mt-2 text-xl">{t}</h3>
@@ -146,7 +146,7 @@ function Index() {
       <section data-phoenix="pricing" id="pricing" className="relative bg-obsidian px-5 py-28 text-ivory md:px-10">
         <div className="mx-auto max-w-6xl">
           <Words text="Pricing" className="display-caps text-6xl leading-[0.8] text-gold md:text-8xl lg:text-9xl" />
-          <p className="accent mt-2 text-2xl text-ivory/70">every engagement is scoped and quoted at a fixed fee — published amounts are starting prices</p>
+          <p className="accent mt-2 text-2xl text-ivory/70">every engagement is scoped and quoted at a fixed fee. Published amounts are starting prices</p>
           <div className="mt-14 grid gap-5 lg:grid-cols-3">
             {sitePlans.map(({ name, price, who: text, includes: items, receive, next, duration, involvement }, i) => { const tone = ["bg-petal text-plum", "bg-gold text-obsidian", "bg-ivory text-plum"][i]; return (
               <Fade key={name} delay={i * 0.12} className={`flex flex-col rounded-3xl p-8 ${tone}`}>
@@ -164,7 +164,7 @@ function Index() {
               </Fade>
             ); })}
           </div>
-          <p className="mt-6 text-sm text-ivory/50">INR, ex-GST. {planExclusions} Individual services (a website, a campaign, a research study) can be engaged on their own and are quoted separately.</p>
+          <p className="mt-6 text-sm text-ivory/65">INR, ex-GST. {planExclusions} Individual services (a website, a campaign, a research study) can be engaged on their own and are quoted separately.</p>
         </div>
       </section>
 

@@ -5,7 +5,7 @@ import { CONTACT, enquiry, industries, plans, planExclusions, SITE, divisions } 
 import { pageHead, orgLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => pageHead({ title: "Contact SORYTH — Start a Conversation | Business Consultancy, Ahmedabad", description: "Contact SORYTH in Ahmedabad: email hello@soryth.com about brand, growth, research, technology, people or a new venture. We reply within two working days.", path: "/contact", crumbs: [["Contact", "/contact"]], jsonLd: [orgLd] }),
+  head: () => pageHead({ title: "Contact SORYTH · Start a Conversation | Business Consultancy, Ahmedabad", description: "Contact SORYTH in Ahmedabad: email hello@soryth.com about brand, growth, research, technology, people or a new venture. We reply within two working days.", path: "/contact", crumbs: [["Contact", "/contact"]], jsonLd: [orgLd] }),
   component: Contact,
 });
 
@@ -25,7 +25,7 @@ function Contact() {
               <h3 className="display-caps text-2xl">{p.name}</h3><p className="mt-2 text-gold">From {p.price} + GST</p>
               <p className="mt-3 text-ivory/75">{p.purpose}</p>
               <dl className="mt-6 space-y-3 text-sm">
-                {rows.slice(1).map(([k, f]) => <div key={k}><dt className="eyebrow text-ivory/50">{k}</dt><dd className="mt-1 text-ivory/85">{f(p)}</dd></div>)}
+                {rows.slice(1).map(([k, f]) => <div key={k}><dt className="eyebrow text-ivory/65">{k}</dt><dd className="mt-1 text-ivory/85">{f(p)}</dd></div>)}
               </dl>
               <a href={enquiry(p.name)} className="mt-auto self-start rounded-full border border-gold px-5 py-2.5 pt-2.5 font-display text-xs font-extrabold uppercase text-gold transition hover:bg-gold hover:text-obsidian [margin-top:2rem]">Ask about the {p.name.toLowerCase()} →</a>
             </article>
@@ -39,7 +39,7 @@ function Contact() {
       <Section title="Or ask about a specific need" kicker="Enquiry paths">
         <div className="grid gap-10 md:grid-cols-2">
           <div><p className="eyebrow text-gold">By division</p>
-            <ul className="mt-4 space-y-2 text-lg">{divisions.map((d) => <li key={d.slug}><a href={enquiry(`${d.full}`)} className="hover:text-gold">✦ {d.name} — {d.short}</a></li>)}</ul></div>
+            <ul className="mt-4 space-y-2 text-lg">{divisions.map((d) => <li key={d.slug}><a href={enquiry(`${d.full}`)} className="hover:text-gold">✦ {d.name}: {d.short}</a></li>)}</ul></div>
           <div><p className="eyebrow text-gold">By industry</p>
             <ul className="mt-4 space-y-2 text-lg">{industries.map((d) => <li key={d.slug}><a href={enquiry(d.name)} className="hover:text-gold">✦ {d.name}</a></li>)}</ul>
             <p className="mt-6 text-base text-ivory/70">Want to see the approach first? Explore <Link to="/work" className="text-gold underline">our work</Link> or <Link to="/about" hash="framework" className="text-gold underline">how we work</Link>.</p></div>
@@ -92,7 +92,7 @@ function EnquiryForm() {
       <div className="md:col-span-2"><L id="message" label="Brief description of the challenge *"><textarea {...aria("message")} rows={5} className={field} /></L></div>
       <div className="md:col-span-2">
         <button type="submit" className="rounded-full bg-plum px-6 py-3 font-display text-sm font-extrabold uppercase text-ivory transition hover:scale-105">Prepare my email →</button>
-        <p className="mt-4 max-w-2xl text-sm text-plum/70">This opens your email app with your enquiry filled in — nothing is sent until you press send there, and we don't store anything on this site. Your details are used only to reply to you.</p>
+        <p className="mt-4 max-w-2xl text-sm text-plum/70">This opens your email app with your enquiry filled in. Nothing is sent until you press send there, and we don't store anything on this site. Your details are used only to reply to you.</p>
         {sent && <p role="status" className="mt-3 text-sm text-plum">Your email app should now be open. If it didn't open, write to <a href={CONTACT} className="underline">{SITE.email}</a>.</p>}
       </div>
     </form>

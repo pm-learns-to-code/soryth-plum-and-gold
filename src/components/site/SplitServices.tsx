@@ -51,7 +51,7 @@ function Card({ i, slug, no, name, intro, tags }: { i: number; slug: string; no:
     <div ref={ref} className="lg:sticky lg:h-[100svh]" style={{ top: 0, zIndex: i + 1 }}>
       <motion.article style={{ scale }} className="relative mb-6 flex origin-top flex-col overflow-hidden rounded-[2.5rem] bg-ivory text-plum shadow-2xl lg:absolute lg:inset-x-0 lg:top-[11svh] lg:mb-0 lg:h-[80svh] lg:flex-row">
         <div className="flex flex-col justify-center p-8 md:p-14 lg:w-[45%]">
-          <span className="font-mono text-sm text-orchid-deep">{no} —</span>
+          <span className="font-mono text-sm text-orchid-deep">{no}</span>
           <h3 className="display-caps mt-4 text-3xl leading-[0.95] md:text-5xl lg:text-3xl xl:text-4xl 2xl:text-5xl [overflow-wrap:anywhere]">{TITLE[slug]}</h3>
           <ul className="mt-6 flex flex-wrap gap-2">
             {tags.map((t) => <li key={t} className="rounded-full border border-plum/20 px-3 py-1 text-sm text-plum/80">{t}</li>)}

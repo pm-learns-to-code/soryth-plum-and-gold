@@ -65,7 +65,7 @@ export function SiteFooter() {
         <div className={col}><p className={head}>Services</p>{services.map((d) => <Link key={d.slug} to="/services/$slug" params={{ slug: d.slug }} className="hover:text-gold">{d.name}</Link>)}
           <Link to="/about" className="mt-3 hover:text-gold">About</Link><Link to="/work" className="hover:text-gold">Work</Link><Link to="/contact" className="hover:text-gold">Contact</Link></div>
       </div>
-      <div className="mx-auto mt-14 flex max-w-6xl justify-between border-t border-ivory/10 pt-6 text-xs text-ivory/50"><span>© 2026 SORYTH</span><span className="accent text-base">The Infinite Origin</span></div>
+      <div className="mx-auto mt-14 flex max-w-6xl justify-between border-t border-ivory/10 pt-6 text-xs text-ivory/65"><span>© 2026 SORYTH</span><span className="accent text-base">The Infinite Origin</span></div>
     </footer>
   );
 }

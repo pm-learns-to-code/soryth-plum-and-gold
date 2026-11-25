@@ -5,7 +5,7 @@ import { LivePhoenix } from "./LivePhoenix";
 import { birdSize, journeyFrame, type Frame, type JourneySection } from "./journey";
 
 /** The guide: it rises out of the hero phoenix, then the scroll itself flies it from one resting
-    place to the next — wings beating while the page moves, perched and facing left when it stops. */
+    place to the next, wings beating while the page moves, perched and facing left when it stops. */
 export function PhoenixCompanion() {
   const [base, setBase] = useState(100);
   const [frame, setFrame] = useState<Pick<Frame, "key" | "travelling" | "facing" | "label" | "tone">>({ key: "top", travelling: false, facing: -1, label: "", tone: "dark" });

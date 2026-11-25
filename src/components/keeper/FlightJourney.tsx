@@ -91,11 +91,11 @@ function Panel({ i, total, name, text, on }: { i: number; total: number; name: s
           className="display-caps origin-bottom-left text-[30vw] leading-[0.75] text-gold md:text-[15vw]">D</motion.span>
         <div className="max-w-xl">
             <motion.p animate={{ opacity: on ? 1 : 0 }} transition={{ duration: 0.4 }} className="eyebrow text-gold">Stage {String(i + 1).padStart(2, "0")} of {String(total).padStart(2, "0")}</motion.p>
-          <div className="overflow-hidden">
+          <div className="overflow-hidden pb-[0.18em]">
             <motion.h3 animate={{ y: on ? "0%" : "110%" }} transition={{ duration: 0.7, delay: 0.1, ease }}
               className="accent mt-2 text-6xl leading-[1.05] md:text-8xl">{name}</motion.h3>
           </div>
-          <motion.p animate={{ opacity: on ? 1 : 0, y: on ? 0 : 20 }} transition={{ duration: 0.6, delay: 0.3, ease }}
+          <motion.p animate={{ opacity: on ? 1 : 0, y: on ? 0 : 20 }} transition={{ duration: 0.5, delay: 0.15, ease }}
             className="mt-5 text-xl leading-relaxed text-ivory/85 md:text-2xl">{text}</motion.p>
         </div>
         <svg viewBox="0 0 150 150" className="hidden h-48 w-48 md:block lg:h-60 lg:w-60" aria-hidden>

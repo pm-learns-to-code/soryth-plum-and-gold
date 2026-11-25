@@ -8,12 +8,12 @@ import arteeImg from "@/assets/artee-makhija.webp.asset.json";
 import pratikImg from "@/assets/pratik-mishra.jpg.asset.json";
 
 const founders = [
-  { name: "Artee Makhija", role: "Co-founder · Strategy & Brand", img: arteeImg.url, linkedin: "https://www.linkedin.com/in/artee-makhija-36316083/", bio: "Founder's office, brand positioning and strategic operations. Six years across growth, marketing, sales and procurement — working beside founders to connect strategy with execution." },
-  { name: "Pratik Mishra", role: "Co-founder · Product & Technology", img: pratikImg.url, linkedin: "https://www.linkedin.com/in/pm1946/", bio: "Engineer turned product manager. Builds products, systems and AI-led workflows — from product strategy and UX to go-to-market." },
+  { name: "Artee Makhija", role: "Co-founder · Strategy & Brand", img: arteeImg.url, linkedin: "https://www.linkedin.com/in/artee-makhija-36316083/", bio: "Founder's office, brand positioning and strategic operations. Six years across growth, marketing, sales and procurement, working beside founders to connect strategy with execution." },
+  { name: "Pratik Mishra", role: "Co-founder · Product & Technology", img: pratikImg.url, linkedin: "https://www.linkedin.com/in/pm1946/", bio: "Engineer turned product manager. Builds products, systems and AI-led workflows, from product strategy and UX to go-to-market." },
 ];
 
 export const Route = createFileRoute("/about")({
-  head: () => pageHead({ title: "About SORYTH — The Infinite Origin | Multidisciplinary Business Ecosystem",
+  head: () => pageHead({ title: "About SORYTH · The Infinite Origin | Multidisciplinary Business Ecosystem",
     description: "SORYTH is a multidisciplinary business ecosystem based in Ahmedabad. Meet the founders, the meaning behind the name and the 5D framework.",
     path: "/about", crumbs: [["About", "/about"]],
     jsonLd: [orgLd, ...founders.map((f) => ({ "@context": "https://schema.org", "@type": "Person", name: f.name, jobTitle: f.role.replace(" · ", ", "), worksFor: { "@type": "Organization", name: SITE.name }, sameAs: [f.linkedin] }))] }),
@@ -25,7 +25,7 @@ function About() {
     <PageShell crumbs={[["About", "/about"]]} eyebrow="About SORYTH" title={<>Built around <span className="accent text-gold">one origin.</span></>}
       lead={`SORYTH brings together strategy, creativity, technology and business intelligence under one connected approach to building and growing businesses. We are based in ${SITE.base} and work with ${SITE.serves}.`}>
       <Section title="The Infinite Origin" kicker="What SORYTH stands for">
-        <p className="max-w-3xl text-xl text-ivory/80">Every possibility begins somewhere. Every transformation creates another beginning. The six letters of our name are the principles we work by — our philosophy, not a translation.</p>
+        <p className="max-w-3xl text-xl text-ivory/80">Every possibility begins somewhere. Every transformation creates another beginning. The six letters of our name are the principles we work by: our philosophy, not a translation.</p>
         <ol className="mt-12 grid gap-4 md:grid-cols-3">
           {letters.map(([l, w, t], i) => (
             <motion.li key={l} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}

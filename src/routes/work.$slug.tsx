@@ -7,8 +7,8 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => { const p = bySlug(projects, params.slug); if (!p) throw notFound(); return p; },
   head: ({ loaderData: p }) => p
-    ? pageHead({ title: `${p.name} — ${p.type} | SORYTH Work`, description: `${p.intro} ${p.relation}.`.slice(0, 158), path: `/work/${p.slug}`, crumbs: [["Work", "/work"], [p.name, `/work/${p.slug}`]] })
-    : { meta: [{ title: "Project not found — SORYTH" }, { name: "robots", content: "noindex" }] },
+    ? pageHead({ title: `${p.name} · ${p.type} | SORYTH Work`, description: `${p.intro} ${p.relation}.`.slice(0, 158), path: `/work/${p.slug}`, crumbs: [["Work", "/work"], [p.name, `/work/${p.slug}`]] })
+    : { meta: [{ title: "Project not found | SORYTH" }, { name: "robots", content: "noindex" }] },
   component: ProjectPage,
 });
 
@@ -18,7 +18,7 @@ function ProjectPage() {
   const [cover, ...rest] = shots;
   return (
     <PageShell crumbs={[["Work", "/work"], [p.name, `/work/${p.slug}`]]} eyebrow={`${p.category} · ${p.relation}`}
-      title={<>{p.name} <span className="accent text-gold">— {p.type.toLowerCase()}</span></>} lead={p.intro}
+      title={<>{p.name} <span className="accent text-gold">{p.type.toLowerCase()}</span></>} lead={p.intro}
       cta={{ label: "Start a conversation", href: enquiry(`Work like ${p.name}`) }}>
       {cover && <section className="bg-obsidian px-5 pb-16 md:px-10"><div className="mx-auto max-w-7xl">
         <img src={cover.src} alt={cover.alt} width={cover.w} height={cover.h} className="w-full rounded-[1.75rem] border border-ivory/10 shadow-2xl" />

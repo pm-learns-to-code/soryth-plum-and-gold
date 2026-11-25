@@ -4,8 +4,8 @@ import { industries } from "@/content/site";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/industries/")({
-  head: () => pageHead({ title: "Industries We Serve — Food, Fashion, Healthcare, Enterprise | SORYTH",
-    description: "SORYTH works with food and hospitality, fashion and lifestyle, healthcare and enterprise businesses — and other sectors where our capabilities fit.", path: "/industries", crumbs: [["Industries", "/industries"]] }),
+  head: () => pageHead({ title: "Industries We Serve · Food, Fashion, Healthcare, Enterprise | SORYTH",
+    description: "SORYTH works with food and hospitality, fashion and lifestyle, healthcare and enterprise businesses, and other sectors where our capabilities fit.", path: "/industries", crumbs: [["Industries", "/industries"]] }),
   component: () => (
     <PageShell crumbs={[["Industries", "/industries"]]} eyebrow="Industries" title={<>Different industries. <span className="accent text-gold">Connected thinking.</span></>}
       lead="Every industry has its own customers, competitive pressures and operating realities. We adapt our capabilities to the way each business actually works.">

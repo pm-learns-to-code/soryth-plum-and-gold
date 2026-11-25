@@ -7,7 +7,7 @@ export const Route = createFileRoute("/divisions/$slug")({
   loader: ({ params }) => { const d = bySlug(divisions, params.slug); if (!d) throw notFound(); return d; },
   head: ({ loaderData: d }) => d
     ? pageHead({ title: d.seoTitle, description: d.seoDescription, path: `/divisions/${d.slug}`, crumbs: [["Divisions", "/divisions"], [d.name, `/divisions/${d.slug}`]], jsonLd: [serviceLd(`${d.name} division`, d.seoDescription, `/divisions/${d.slug}`)] })
-    : { meta: [{ title: "Division not found — SORYTH" }, { name: "robots", content: "noindex" }] },
+    : { meta: [{ title: "Division not found | SORYTH" }, { name: "robots", content: "noindex" }] },
   component: DivisionPage,
 });
 
