@@ -8,20 +8,21 @@ type Stop = { x: number; y: number; w: number; perch?: boolean; hidden?: boolean
 const OFF_LEFT: Stop = { x: -20, y: 45, w: 18, hidden: true };
 const JOURNEY: Record<string, Stop> = {
   top: OFF_LEFT, origin: OFF_LEFT,
-  about:     { x: 84, y: 72, w: 15, perch: true, say: "Every flight starts with one question." },
-  hello:     { x: 13, y: 64, w: 20, say: "Meet the two behind the fire." },
-  leaks:     { x: 80, y: 74, w: 20, say: "First, we hunt the leaks." },
-  fix:       { x: 13, y: 72, w: 14, perch: true, say: "Then we fix them — together." },
+  // every stop sits in empty space at the edge of its screen, never over words
+  about:     { x: 88, y: 76, w: 12, perch: true, say: "Every flight starts with one question." },
+  hello:     { x: 10, y: 50, w: 12, perch: true, say: "Meet the two behind the fire." },
+  leaks:     { x: 88, y: 78, w: 12, perch: true, say: "First, we hunt the leaks." },
+  fix:       { x: 10, y: 78, w: 12, perch: true, say: "Then we fix them — together." },
   // hand-off: it lands where the sideways chapter's phoenix starts, then that one takes over
-  framework: { x: 22, y: 74, w: 22, hidden: true },
-  divisions: { x: 88, y: 58, w: 18, say: "Six divisions. One wingspan." },
-  askproof:  { x: 14, y: 74, w: 14, perch: true, say: "Fair question…" },
-  proof:     { x: 89, y: 80, w: 16, say: "Here's what we found." },
-  rupee:     { x: 50, y: 22, w: 20 },
-  measure:   { x: 86, y: 72, w: 13, perch: true, say: "Now it's measurable." },
-  cards:     { x: 90, y: 76, w: 11, perch: true },
-  pricing:   { x: 93, y: 24, w: 11, perch: true, say: "Choose your flight." },
-  faqs:      { x: 88, y: 74, w: 12, perch: true, say: "Ask me anything." },
+  framework: { x: 22, y: 80, w: 22, hidden: true },
+  divisions: { x: 10, y: 82, w: 11, perch: true, say: "Six divisions. One wingspan." },
+  askproof:  { x: 86, y: 78, w: 12, perch: true, say: "Fair question…" },
+  proof:     { x: 93, y: 22, w: 9, perch: true },
+  rupee:     { x: 88, y: 80, w: 11, perch: true },
+  measure:   { x: 88, y: 80, w: 11, perch: true, say: "Now it's measurable." },
+  cards:     { x: 92, y: 80, w: 9, perch: true },
+  pricing:   { x: 93, y: 20, w: 9, perch: true, say: "Choose your flight." },
+  faqs:      { x: 90, y: 80, w: 10, perch: true, say: "Ask me anything." },
   contact:   { x: 120, y: 8, w: 16, hidden: true },
 };
 
@@ -53,7 +54,7 @@ export function PhoenixCompanion() {
     const peak = Math.min(from.y, to.y) - (still ? 0 : 12);
     const ax = animate(x, to.x, spring);
     const ay = animate(y, [from.y, peak, to.y], still ? { duration: 0 } : { duration: 1.6, ease: "easeInOut" });
-    const aw = animate(w, to.perch ? to.w : Math.max(to.w, 16), spring);
+    const aw = animate(w, to.w, spring);
     const t = setTimeout(() => setFlying(false), still ? 0 : 1700);
     return () => { ax.stop(); ay.stop(); aw.stop(); clearTimeout(t); };
   }, [key, still, x, y, w]);
@@ -65,10 +66,10 @@ export function PhoenixCompanion() {
   const width = useTransform(w, (v) => `${v}vw`);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-40 hidden overflow-hidden md:block" aria-hidden>
+    <div className="pointer-events-none fixed inset-0 z-30 hidden overflow-hidden md:block" aria-hidden>
       {!still && [0.06, 0.1, 0.15, 0.22, 0.3].map((k, i) => <Spark key={i} x={x} y={y} k={k} i={i} on={flying && !stop.hidden} />)}
       <motion.div className="absolute" style={{ left, top, width, x: "-50%", y: "-50%" }}
-        animate={{ opacity: stop.hidden && !flying ? 0 : 1 }} transition={{ duration: 0.5 }}>
+        animate={{ opacity: stop.hidden ? 0 : 1 }} transition={{ duration: 0.7 }}>
         <AnimatePresence mode="popLayout" initial={false}>
           {showPerch ? (
             <motion.div key="perch" initial={{ opacity: 0, scale: 0.8, y: -20 }} animate={{ opacity: 1, scale: 1, y: 0 }}

@@ -67,7 +67,7 @@ const faqs: [string, string][] = [
   ["What does SORYTH mean?", "The Orbit Origin: your idea sits at the centre, and our capabilities orbit it until it becomes impact."],
 ];
 
-const scene = "relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-24 text-center md:px-10";
+const scene = "scene-card relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-24 text-center md:px-10";
 const big = "display-caps mx-auto max-w-6xl text-[11vw] md:text-[6.4vw]";
 
 function Index() {
@@ -144,7 +144,7 @@ function Index() {
           <div className="relative z-10 mb-12 px-5 text-center">
             <p className="eyebrow text-gold">The Eternal Phoenix</p>
             <Words text="Every impact begins at an *origin*" className="display-caps mt-4 text-[8vw] md:text-[4vw]" accentClass="text-gold" />
-            <Fade delay={0.4}><p className="mx-auto mt-4 max-w-md text-ivory/60">Your idea sits at the centre. Our capabilities orbit it — endlessly — until it becomes impact.</p></Fade>
+            <Fade delay={0.4}><p className="mx-auto mt-4 max-w-md text-ivory/75">Your idea sits at the centre. Our capabilities orbit it — endlessly — until it becomes impact.</p></Fade>
           </div>
         </div>
       </section>
