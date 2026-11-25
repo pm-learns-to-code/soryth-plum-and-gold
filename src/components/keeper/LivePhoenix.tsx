@@ -1,20 +1,22 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import fly from "@/assets/phoenix_fly_alpha.webm.asset.json";
+import flyAnim from "@/assets/phoenix_fly_anim.webp.asset.json";
 import glide from "@/assets/phoenix_glide.webp.asset.json";
 
-/** The phoenix in flight: a transparent wing-beat loop. Falls back to the still glide pose where
- *  transparent video isn't supported (Safari) or motion is reduced. Faces right; pass flip to face left. */
+/** The phoenix in flight: a transparent wing-beat loop, slowed for a graceful rhythm. Chrome/Firefox
+ *  play a transparent video; Safari (no transparent video) gets the same loop as an animated image. */
 export function LivePhoenix({ flip = false, className = "" }: { flip?: boolean; className?: string }) {
   const still = useReducedMotion();
-  const [alphaOk, setAlphaOk] = useState(false);
+  const [safari, setSafari] = useState<boolean | null>(null);
   useEffect(() => {
     const ua = navigator.userAgent;
-    setAlphaOk(!(/Safari/.test(ua) && !/Chrome|Chromium|Android/.test(ua)));
+    setSafari(/Safari/.test(ua) && !/Chrome|Chromium|CriOS|Android/.test(ua));
   }, []);
   const style = { transform: flip ? "scaleX(-1)" : undefined };
-  if (still || !alphaOk)
-    return <img src={glide.url} alt="" draggable={false} style={style}
-      className={`${className} ${still ? "" : "animate-[phoenix-flap_0.9s_ease-in-out_infinite]"}`} />;
-  return <video src={fly.url} poster={glide.url} autoPlay muted loop playsInline style={style} className={className} />;
+  if (still) return <img src={glide.url} alt="" draggable={false} style={style} className={className} />;
+  if (safari !== false)
+    return <img src={safari ? flyAnim.url : glide.url} alt="" draggable={false} style={style} className={className} />;
+  return <video src={fly.url} poster={glide.url} autoPlay muted loop playsInline style={style} className={className}
+    ref={(v) => { if (v) v.playbackRate = 0.75; }} />;
 }

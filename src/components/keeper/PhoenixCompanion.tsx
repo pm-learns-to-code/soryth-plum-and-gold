@@ -49,13 +49,13 @@ export function PhoenixCompanion() {
     prev.current = to;
     setFacingLeft(to.x < from.x);
     setFlying(true);
-    const spring = still ? { duration: 0 } : { type: "spring" as const, stiffness: 30, damping: 13, mass: 1.3 };
+    const spring = still ? { duration: 0 } : { type: "spring" as const, stiffness: 16, damping: 11, mass: 1.6 };
     // arc: rise above the straight line on the way, then settle
     const peak = Math.min(from.y, to.y) - (still ? 0 : 12);
     const ax = animate(x, to.x, spring);
-    const ay = animate(y, [from.y, peak, to.y], still ? { duration: 0 } : { duration: 1.6, ease: "easeInOut" });
+    const ay = animate(y, [from.y, peak, to.y], still ? { duration: 0 } : { duration: 2.6, ease: "easeInOut" });
     const aw = animate(w, to.w, spring);
-    const t = setTimeout(() => setFlying(false), still ? 0 : 1700);
+    const t = setTimeout(() => setFlying(false), still ? 0 : 2700);
     return () => { ax.stop(); ay.stop(); aw.stop(); clearTimeout(t); };
   }, [key, still, x, y, w]);
 
@@ -81,7 +81,7 @@ export function PhoenixCompanion() {
             </motion.div>
           ) : (
             <motion.div key="fly" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}
-              className="animate-[phoenix-float_3s_ease-in-out_infinite]">
+              className="animate-[phoenix-float_4.5s_ease-in-out_infinite]">
               <LivePhoenix flip={facingLeft} className="w-full drop-shadow-[0_0_30px_color-mix(in_oklab,var(--gold)_45%,transparent)]" />
             </motion.div>
           )}
