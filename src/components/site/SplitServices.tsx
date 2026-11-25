@@ -1,116 +1,89 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import brand from "@/assets/work_brand.webp.asset.json";
-import growth from "@/assets/work_growth.webp.asset.json";
-import intelligence from "@/assets/work_intelligence.webp.asset.json";
-import ventures from "@/assets/work_ventures.webp.asset.json";
-import technology from "@/assets/work_technology.webp.asset.json";
-import people from "@/assets/work_people.webp.asset.json";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { divisions } from "@/content/site";
+import { PROOF } from "@/components/site/proof";
 
-/* Presentation layer for the six divisions: title + art direction per division; copy comes from site.ts. */
-const ART: Record<string, { title: string; img: string; alt: string }> = {
-  brand: { title: "Brand Strategy & Creative", img: brand.url, alt: "Brand identity for a coffee roaster: packaging, cups, cards and menu" },
-  growth: { title: "360° Marketing & Growth", img: growth.url, alt: "Sneaker campaign on a bus-stop billboard and a social ad on a phone" },
-  intelligence: { title: "Intelligence & Strategy", img: intelligence.url, alt: "Market research desk with an analytics dashboard and competitor reports" },
-  ventures: { title: "Ventures & Business Development", img: ventures.url, alt: "Opening day of a new skincare boutique with its first customers" },
-  technology: { title: "Technology & Digital Solutions", img: technology.url, alt: "Online store and app for a fashion label on a laptop and phone" },
-  people: { title: "People & Organisation", img: people.url, alt: "Leadership workshop mapping a team structure on a whiteboard" },
+const TITLE: Record<string, string> = {
+  brand: "Brand Strategy & Creative", growth: "360° Marketing & Growth", intelligence: "Intelligence & Strategy",
+  ventures: "Ventures & Business Development", technology: "Technology & Digital Solutions", people: "People & Organisation",
 };
 const ease = [0.22, 1, 0.36, 1] as const;
+/* collage slots: left%, top%, width%, rotate, parallax depth */
+const SLOTS = [
+  { l: 6, t: 8, w: 56, r: -3, d: 10 },
+  { l: 46, t: 4, w: 46, r: 4, d: 22 },
+  { l: 10, t: 50, w: 42, r: 3, d: 30 },
+  { l: 50, t: 46, w: 42, r: -4, d: 16 },
+];
 
+/* KOTA-style services: full-width cards that stack as you scroll, each with a collage of real work pieces. */
 export function SplitServices() {
-  const [active, setActive] = useState(0);
-  const items = useRef<(HTMLElement | null)[]>([]);
-  const still = useReducedMotion();
-  useEffect(() => {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset["i"]));
-    }), { rootMargin: "-50% 0px -50% 0px" });
-    items.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, []);
-
-  // cursor-responsive parallax on the visual
-  const mx = useMotionValue(0), my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 50, damping: 20 }), sy = useSpring(my, { stiffness: 50, damping: 20 });
-  const tx = useTransform(sx, (v) => `${v * -14}px`), ty = useTransform(sy, (v) => `${v * -14}px`);
-  const glowX = useTransform(sx, (v) => `${50 + v * 40}%`), glowY = useTransform(sy, (v) => `${40 + v * 40}%`);
-  const d = divisions[active]!;
-  const art = ART[d.slug]!;
-
   return (
     <section id="services" className="relative bg-obsidian text-ivory" aria-labelledby="services-title">
-      <div className="mx-auto max-w-[96rem] px-5 pt-28 md:px-10">
-        <p className="eyebrow text-gold">Our services · six divisions, one origin</p>
-        <h2 id="services-title" className="display-caps mt-4 max-w-4xl text-[10vw] leading-[0.95] md:text-[4.6vw]">What we <span className="accent text-gold">build with you</span></h2>
+      <div className="mx-auto max-w-[96rem] px-5 pt-28 pb-12 md:px-10">
+        <p className="eyebrow tracking-[0.6em] text-gold">Our services</p>
+        <h2 id="services-title" className="display-caps mt-4 max-w-5xl text-[11vw] leading-[0.9] md:text-[6vw]">
+          Six divisions. <span className="accent text-gold">One team on your side.</span>
+        </h2>
       </div>
-      <div className="mx-auto grid max-w-[96rem] lg:grid-cols-2">
-        {/* LEFT — the services */}
-        <div className="px-5 md:px-10">
-          {divisions.map((div, i) => {
-            const a = ART[div.slug]!;
-            const on = i === active;
-            return (
-              <article key={div.slug} ref={(el) => { items.current[i] = el; }} data-i={i}
-                className="flex flex-col justify-center border-b border-ivory/10 py-16 lg:min-h-[100svh] lg:py-0">
-                <img src={a.img} alt={a.alt} loading="lazy" width={900} height={1350} className="mb-8 aspect-[4/5] w-full rounded-3xl object-cover lg:hidden" />
-                <motion.span animate={{ color: on ? "var(--gold)" : "var(--orchid)" }} className="font-mono text-sm">{div.no} / 06</motion.span>
-                <motion.h3 animate={{ opacity: on || still ? 1 : 0.35, x: on ? 0 : -6 }} transition={{ duration: 0.7, ease }}
-                  className="display-caps mt-4 text-5xl leading-[0.95] md:text-6xl xl:text-7xl">{a.title}</motion.h3>
-                <motion.div animate={{ opacity: on || still ? 1 : 0.4 }} transition={{ duration: 0.7 }}>
-                  <p className="mt-6 max-w-lg text-lg leading-relaxed text-ivory/85">{div.intro.split(". ").slice(0, 2).join(". ").replace(/\.?$/, ".")}</p>
-                  <ul className="mt-8 flex max-w-lg flex-wrap gap-2">
-                    {div.services.map((s, k) => (
-                      <motion.li key={s} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 + k * 0.04 }}
-                        className="rounded-full border border-ivory/20 px-3 py-1.5 text-sm text-ivory/85">{s}</motion.li>
-                    ))}
-                  </ul>
-                  <Link to="/divisions/$slug" params={{ slug: div.slug }}
-                    className="group mt-10 inline-flex items-center gap-3 font-display text-sm font-extrabold uppercase tracking-wider text-gold">
-                    Explore {div.name}
-                    <span className="inline-block h-px w-10 bg-gold transition-all group-hover:w-16" aria-hidden /> →
-                  </Link>
-                </motion.div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* RIGHT — sticky visual, desktop only */}
-        <div className="hidden lg:block">
-          <div className="sticky top-0 flex h-[100svh] items-center p-10"
-            onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5); }}
-            onPointerLeave={() => { mx.set(0); my.set(0); }}>
-            <div className="relative h-[82svh] w-full overflow-hidden rounded-[2rem] bg-plum">
-              <AnimatePresence initial={false}>
-                <motion.div key={d.slug} className="absolute inset-0"
-                  initial={still ? { opacity: 0, zIndex: 2 } : { clipPath: "inset(100% 0% 0% 0%)", opacity: 1, zIndex: 2 }}
-                  animate={still ? { opacity: 1, zIndex: 2 } : { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, zIndex: 2 }}
-                  exit={{ opacity: 0, zIndex: 1, transition: { duration: 0.6, delay: 0.9 } }}
-                  transition={{ duration: 1.1, ease }}>
-                  <motion.img src={art.img} alt={art.alt} width={900} height={1350} style={{ x: tx, y: ty }}
-                    initial={{ scale: still ? 1.06 : 1.18 }} animate={{ scale: 1.06 }} transition={{ duration: 1.6, ease }}
-                    className="absolute -inset-4 h-[calc(100%+2rem)] w-[calc(100%+2rem)] object-cover" />
-                </motion.div>
-              </AnimatePresence>
-              <motion.div className="pointer-events-none absolute inset-0 mix-blend-screen"
-                style={{ background: useTransform([glowX, glowY] as never, ([x, y]: string[]) => `radial-gradient(circle at ${x} ${y}, color-mix(in oklab, var(--gold) 22%, transparent), transparent 45%)`) }} />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
-              <div className="absolute inset-x-8 bottom-8 flex items-end justify-between">
-                <AnimatePresence mode="wait">
-                  <motion.p key={d.slug} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.5, delay: 0.3 }}
-                    className="accent text-3xl text-gold">{d.name}</motion.p>
-                </AnimatePresence>
-                <div className="flex gap-1.5" aria-hidden>
-                  {divisions.map((x, i) => <span key={x.slug} className={`h-1 rounded-full transition-all duration-700 ${i === active ? "w-8 bg-gold" : "w-3 bg-ivory/30"}`} />)}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="mx-auto max-w-[96rem] px-3 pb-[20vh] md:px-8">
+        {divisions.map((d, i) => <Card key={d.slug} i={i} slug={d.slug} no={d.no} name={d.name} intro={d.intro} tags={d.services.slice(0, 4)} />)}
       </div>
     </section>
+  );
+}
+
+function Card({ i, slug, no, name, intro, tags }: { i: number; slug: string; no: string; name: string; intro: string; tags: readonly string[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const still = useReducedMotion();
+  // as the next card slides over, this one sinks back
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [1, still ? 1 : 0.92]);
+  const dim = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : 0.55]);
+  const mx = useMotionValue(0), my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 60, damping: 18 }), sy = useSpring(my, { stiffness: 60, damping: 18 });
+  const pieces = PROOF[slug] ?? [];
+  const lead = intro.split(". ").slice(0, 2).join(". ").replace(/\.?$/, ".");
+
+  return (
+    <div ref={ref} className="lg:sticky lg:h-[100svh]" style={{ top: 0, zIndex: i + 1 }}>
+      <motion.article style={{ scale }} className="relative mb-6 flex origin-top flex-col overflow-hidden rounded-[2.5rem] bg-ivory text-plum shadow-2xl lg:absolute lg:inset-x-0 lg:top-[11svh] lg:mb-0 lg:h-[80svh] lg:flex-row">
+        <div className="flex flex-col justify-center p-8 md:p-14 lg:w-[45%]">
+          <span className="font-mono text-sm text-orchid-deep">{no} —</span>
+          <h3 className="display-caps mt-4 text-4xl leading-[0.95] md:text-6xl">{TITLE[slug]}</h3>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {tags.map((t) => <li key={t} className="rounded-full border border-plum/20 px-3 py-1 text-sm text-plum/80">{t}</li>)}
+          </ul>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-plum/80">{lead}</p>
+          <Link to="/divisions/$slug" params={{ slug }}
+            className="group mt-8 inline-flex w-fit items-center gap-3 rounded-full border border-plum px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-plum hover:text-ivory">
+            Explore {name} <span className="transition-transform group-hover:translate-x-1" aria-hidden>→</span>
+          </Link>
+        </div>
+        <div className="relative m-3 h-[70vw] max-h-[520px] overflow-hidden rounded-[2rem] rounded-tr-[7rem] bg-obsidian md:h-[60vw] lg:m-5 lg:ml-0 lg:h-auto lg:max-h-none lg:flex-1"
+          onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5); }}
+          onPointerLeave={() => { mx.set(0); my.set(0); }}>
+          {pieces.map((pc, k) => <Piece key={pc.src} k={k} src={pc.src} alt={pc.alt} sx={sx} sy={sy} still={!!still} />)}
+          <span className="absolute bottom-5 left-6 font-mono text-xs uppercase tracking-widest text-ivory/60">Selected work · {pieces.length} pieces</span>
+        </div>
+        <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-obsidian" />
+      </motion.article>
+    </div>
+  );
+}
+
+function Piece({ k, src, alt, sx, sy, still }: { k: number; src: string; alt: string; sx: MotionValue<number>; sy: MotionValue<number>; still: boolean }) {
+  const s = SLOTS[k % SLOTS.length]!;
+  const x = useTransform(sx, (v) => v * -s.d), y = useTransform(sy, (v) => v * -s.d);
+  return (
+    <motion.div className="absolute" style={{ left: `${s.l}%`, top: `${s.t}%`, width: `${s.w}%`, x, y, zIndex: k + 1 }}>
+      <motion.img src={src} alt={alt} loading="lazy" width={1000} height={750}
+        initial={still ? false : { opacity: 0, y: 80, rotate: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, y: 0, rotate: s.r, scale: 1 }} viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 1, delay: 0.15 + k * 0.12, ease }}
+        whileHover={{ scale: 1.04, rotate: 0, zIndex: 10 }}
+        className="w-full rounded-xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)]" />
+    </motion.div>
   );
 }

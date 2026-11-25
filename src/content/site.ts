@@ -268,10 +268,10 @@ export const bySlug = <T extends { slug: string }>(list: T[], slug: string) => l
 
 /** Selected work shown on the homepage — anonymised by sector, no client names. Image keys map to art in WorkShowcase. */
 export const projects = [
-  { key: "brand", client: "Artisanal coffee roaster", year: "2026", line: "A warm, crafted identity carried from packaging to the café counter.", tags: ["Brand strategy", "Identity", "Packaging"] },
-  { key: "growth", client: "Streetwear footwear label", year: "2026", line: "One campaign idea run across outdoor, social and launch-day retail.", tags: ["360° campaign", "Social", "Performance"] },
-  { key: "intelligence", client: "Multi-city retail chain", year: "2025", line: "Market and competitor research that showed where the next store should open.", tags: ["Market research", "Dashboards"] },
-  { key: "ventures", client: "D2C skincare brand", year: "2025", line: "From online-only to its first physical boutique — plan, partners and launch.", tags: ["Market entry", "Retail launch"] },
-  { key: "technology", client: "Contemporary fashion label", year: "2026", line: "A fast online store and app built around how its customers actually shop.", tags: ["E-commerce", "App", "CRM"] },
-  { key: "people", client: "Growing services company", year: "2025", line: "Clear roles, a leadership rhythm and the hiring plan for its next stage.", tags: ["Org design", "Leadership"] },
+  { key: "brand", client: "Premium tea company", year: "2026", line: "A heritage-feeling identity carried across tins, boxes and stationery.", tags: ["Brand strategy", "Identity", "Packaging"] },
+  { key: "growth", client: "Consumer electronics launch", year: "2026", line: "One campaign idea run across outdoor, social reels and launch emails.", tags: ["360° campaign", "Social", "Performance"] },
+  { key: "intelligence", client: "Multi-city retail chain", year: "2025", line: "A live dashboard and competitor study showing where to open next.", tags: ["Market research", "Dashboards"] },
+  { key: "ventures", client: "D2C home décor brand", year: "2025", line: "From online-only to its first mall store — plan, partners and launch.", tags: ["Market entry", "Retail launch"] },
+  { key: "technology", client: "Ethnic wear label", year: "2026", line: "An online store, ordering app and CRM built around how customers shop.", tags: ["E-commerce", "App", "CRM"] },
+  { key: "people", client: "Growing services company", year: "2025", line: "Clear roles, a leadership rhythm and onboarding for its next stage.", tags: ["Org design", "Leadership"] },
 ] as const;

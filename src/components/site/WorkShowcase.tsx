@@ -1,13 +1,7 @@
 import { motion } from "motion/react";
-import brand from "@/assets/work_brand.webp.asset.json";
-import growth from "@/assets/work_growth.webp.asset.json";
-import intelligence from "@/assets/work_intelligence.webp.asset.json";
-import ventures from "@/assets/work_ventures.webp.asset.json";
-import technology from "@/assets/work_technology.webp.asset.json";
-import people from "@/assets/work_people.webp.asset.json";
+import { PROOF } from "@/components/site/proof";
 import { projects } from "@/content/site";
 
-const IMG: Record<string, string> = { brand: brand.url, growth: growth.url, intelligence: intelligence.url, ventures: ventures.url, technology: technology.url, people: people.url };
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /* KOTA-style "Our work": spaced eyebrow, headline, staggered two-column project cards. */
@@ -24,10 +18,19 @@ export function WorkShowcase() {
           {projects.map((p, i) => (
             <motion.article key={p.key} initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.9, ease }} className={`group ${i % 2 ? "md:mt-32" : ""}`}>
-              <div className="overflow-hidden rounded-[2rem] bg-petal">
-                <motion.img initial={{ scale: 1.15 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease }}
-                  src={IMG[p.key]} alt={`${p.client} — ${p.line}`} loading="lazy" width={900} height={1125}
-                  className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className="relative">
+                <div className="overflow-hidden rounded-[2rem] bg-petal">
+                  <motion.img initial={{ scale: 1.15 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease }}
+                    src={PROOF[p.key]![0]!.src} alt={PROOF[p.key]![0]!.alt} loading="lazy" width={1000} height={750}
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                </div>
+                <div className="mt-3 grid grid-cols-3 gap-3">
+                  {PROOF[p.key]!.slice(1).map((pc, k) => (
+                    <motion.img key={pc.src} src={pc.src} alt={pc.alt} loading="lazy" width={400} height={300}
+                      initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 + k * 0.1, duration: 0.7, ease }}
+                      className="aspect-square w-full rounded-2xl object-cover" />
+                  ))}
+                </div>
               </div>
               <div className="mt-6 flex items-baseline justify-between gap-4">
                 <h3 className="display-caps text-2xl md:text-3xl">{p.client}</h3>
