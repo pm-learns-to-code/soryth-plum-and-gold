@@ -183,9 +183,9 @@ function Index() {
       <Section n="05" id="founders" title="The people behind the orbit.">
         <div className="grid gap-6 md:grid-cols-2">
           {[
-            ["Artee Makhija", "Co-founder", "https://www.linkedin.com/in/artee-makhija-36316083/"],
-            ["Pratik M", "Co-founder", "https://www.linkedin.com/in/pm1946/"],
-          ].map(([name, role, url]) => (
+            ["Artee Makhija", "Co-founder · Strategy & Brand", "https://www.linkedin.com/in/artee-makhija-36316083/", "Founder's office, brand positioning and strategic operations. Six years across growth, marketing, sales and procurement — working beside founders to connect strategy with execution."],
+            ["Pratik Mishra", "Co-founder · Product & Technology", "https://www.linkedin.com/in/pm1946/", "Engineer turned product manager. Builds products, systems and AI-led workflows — from product strategy and UX to go-to-market — with a gamer's eye for what keeps people engaged."],
+          ].map(([name, role, url, bio]) => (
             <a key={name} href={url} target="_blank" rel="noreferrer" className="group flex items-center gap-6 rounded-[var(--radius)] border-2 border-plum p-6 transition hover:bg-plum hover:text-ivory">
               <span className="grid size-24 shrink-0 place-items-center rounded-full bg-gold font-display text-3xl font-extrabold text-plum">
                 {(name ?? "").split(" ").map((w) => w[0]).join("")}
@@ -193,6 +193,7 @@ function Index() {
               <span>
                 <span className="block font-display text-3xl font-extrabold">{name}</span>
                 <span className="eyebrow mt-1 block">{role}</span>
+                <span className="mt-3 block text-sm opacity-80">{bio}</span>
                 <span className="mt-3 block text-sm underline underline-offset-4">LinkedIn →</span>
               </span>
             </a>

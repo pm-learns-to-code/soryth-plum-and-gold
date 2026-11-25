@@ -2,5 +2,5 @@
 
 - [x] Build SORYTH site (P.O.R.T. style, brand palette)
 - [x] Pricing: "starting from" prices (confirmed)
-- [ ] Founder titles, bios and photos — waiting on profiles from user
+- [x] Founder titles and bios (photos still welcome)
 - [ ] Real booking link / email — waiting on user
