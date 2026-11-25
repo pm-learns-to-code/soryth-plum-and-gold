@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { Keeper } from "@/components/keeper/Keeper";
+import { Embers, useEmberScroll } from "@/components/keeper/Embers";
 import { motion, AnimatePresence } from "motion/react";
 import arteeImg from "@/assets/artee-makhija.png.asset.json";
 import pratikImg from "@/assets/pratik-mishra.jpg.asset.json";
@@ -72,6 +73,11 @@ function Index() {
   const [menu, setMenu] = useState(false);
   const [faq, setFaq] = useState<number | null>(0);
   const originRef = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const contactRef = useRef<HTMLElement>(null);
+  const heroEmbers = useEmberScroll(heroRef, 0.12);
+  const originEmbers = useEmberScroll(originRef, 0.2);
+  const contactEmbers = useEmberScroll(contactRef, 0.3);
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   return (
@@ -104,7 +110,8 @@ function Index() {
       </AnimatePresence>
 
       {/* 1 · Hero */}
-      <section id="top" className={`${scene} bg-obsidian text-ivory`}>
+      <section id="top" ref={heroRef} className={`${scene} bg-obsidian text-ivory`}>
+        <Embers intensity={heroEmbers} className="absolute inset-0" />
         <Keeper framing="hero" className="absolute inset-y-0 right-[-30vw] my-auto h-[70vh] w-[110vw] opacity-50 md:right-[-8vw] md:h-[90vh] md:w-[62vw] md:opacity-90" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_60%,var(--obsidian)_30%,transparent_75%)]" />
         <div className="relative z-10 mt-24 w-full max-w-6xl text-left">
@@ -128,6 +135,7 @@ function Index() {
       <section id="origin" ref={originRef} className="relative h-[200svh] bg-obsidian text-ivory">
         <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-end">
           <Keeper framing="origin" mode="scroll" target={originRef} className="absolute inset-x-0 top-0 h-[78%]" />
+          <Embers intensity={originEmbers} className="absolute inset-0" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-obsidian to-transparent" />
           <div className="relative z-10 mb-12 px-5 text-center">
             <p className="eyebrow text-gold">The Eternal Phoenix</p>
@@ -313,8 +321,10 @@ function Index() {
       </section>
 
       {/* 14 · Finale */}
-      <section id="contact" className={`${scene} bg-plum text-ivory`}>
+      <section id="contact" ref={contactRef} className={`${scene} bg-plum text-ivory`}>
+        <Keeper framing="origin" mode="retreat" target={contactRef} className="absolute inset-0 opacity-50" />
         <OrbitMark className="absolute -bottom-[20vw] left-1/2 w-[70vw] -translate-x-1/2 opacity-40 md:w-[40vw]" />
+        <Embers intensity={contactEmbers} className="absolute inset-0" />
         <div className="relative z-10">
           <Words text="Let's take your next chapter from ideas *to impact.*" className={big} accentClass="text-gold" />
           <Fade delay={0.6}><a href={CONTACT} className="mt-12 inline-block rounded-full bg-gold px-8 py-4 font-display text-base font-extrabold uppercase text-obsidian transition hover:scale-105">Book a call →</a></Fade>

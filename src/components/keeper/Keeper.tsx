@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion, useScroll, useMotionValue, useMotionValueEvent, useSpring, useTransform, useMotionTemplate, animate, useReducedMotion } from "motion/react";
 import phoenix from "@/assets/golden_phoenix.png.asset.json";
+import flight from "@/assets/phoenix_flight_720.mp4.asset.json";
 
 /**
  * The Eternal Phoenix — Soryth's signature character, rendered from the master artwork.
@@ -27,7 +28,7 @@ export function Keeper({ framing = "hero", mode = "intro", target, className = "
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     if (still) return;
     if (mode === "scroll") reveal.set(Math.min(1, Math.max(0, (p - 0.1) / 0.35)));
-    if (mode === "retreat") reveal.set(1 - Math.min(1, Math.max(0, (p - 0.3) / 0.4)));
+    if (mode === "retreat") reveal.set(Math.min(1, Math.max(0, (p - 0.05) / 0.25)) - Math.min(1, Math.max(0, (p - 0.38) / 0.12)));
   });
   useEffect(() => {
     if (still) return;
@@ -59,7 +60,9 @@ export function Keeper({ framing = "hero", mode = "intro", target, className = "
       <motion.div className="relative flex h-full w-full items-center justify-center" style={{ opacity, rotateX: rotX, rotateY: rotY, y: lift }}>
         <motion.div className={`relative aspect-[1672/941] max-h-full w-full ${still ? "" : "animate-[phoenix-float_7s_ease-in-out_infinite]"}`}
           style={{ scaleX: wings, filter, WebkitMaskImage: mask, maskImage: mask }}>
-          <img src={phoenix.url} alt="" className="h-full w-full object-cover" draggable={false} />
+          {still
+            ? <img src={phoenix.url} alt="" className="h-full w-full object-cover" draggable={false} />
+            : <video src={flight.url} poster={phoenix.url} autoPlay muted loop playsInline preload="auto" className="h-full w-full object-cover" />}
           <motion.div className="absolute inset-0 mix-blend-overlay" style={{ backgroundImage: light }} />
           {!still && <div className="absolute inset-0 animate-[phoenix-sheen_9s_ease-in-out_infinite] bg-[linear-gradient(110deg,transparent_40%,color-mix(in_oklab,var(--ivory)_18%,transparent)_50%,transparent_60%)] bg-[length:250%_100%] mix-blend-overlay" />}
         </motion.div>
