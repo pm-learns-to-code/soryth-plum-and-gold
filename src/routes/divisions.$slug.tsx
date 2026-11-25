@@ -15,11 +15,13 @@ function DivisionPage() {
   const d = Route.useLoaderData();
   const related = services.filter((s) => s.division === d.slug);
   return (
-    <PageShell crumbs={[["Divisions", "/divisions"], [d.name, `/divisions/${d.slug}`]]} eyebrow={`Division ${d.no}`}
-      title={<>{d.name} <span className="accent text-gold">— {d.short.toLowerCase()}</span></>} lead={d.intro} cta={{ label: `Talk to ${d.name}`, href: enquiry(`${d.name} division`) }}>
+    <PageShell crumbs={[["Divisions", "/divisions"], [d.full, `/divisions/${d.slug}`]]} eyebrow={`Division ${d.no}`}
+      title={d.full} lead={`${d.summary} ${d.intro}`} cta={{ label: `Talk to ${d.name}`, href: enquiry(`${d.name} division`) }}>
       <Section title="What we do" kicker="Services"><List items={d.services} /></Section>
       <Section tone="light" title="Problems we solve" kicker="When to call us"><List light items={d.problems} /></Section>
-      <Section tone="plum" title="What you receive" kicker="Deliverables"><List items={d.deliverables} /></Section>
+      <Section tone="plum" title="What you receive" kicker="Typical deliverables"><List items={d.deliverables} />
+        <p className="mt-10 max-w-3xl text-xl text-ivory/85"><span className="eyebrow block text-gold">Business value</span>{d.value}</p>
+        <p className="mt-6 max-w-3xl text-ivory/70">Divisions rarely work alone: this team joins others under one engagement lead when your objective crosses disciplines. <Link to="/divisions" className="text-gold hover:underline">See how the divisions collaborate →</Link></p></Section>
       <Section title="Where we apply it" kicker="Industries">
         <div className="grid gap-5 md:grid-cols-2">
           {d.industries.map((s) => { const i = bySlug(industries, s)!; return <CardLink key={s} to="/industries/$slug" params={{ slug: s }} title={i.name} text={i.tagline} />; })}

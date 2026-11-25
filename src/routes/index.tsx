@@ -9,7 +9,7 @@ import arteeImg from "@/assets/artee-makhija.webp.asset.json";
 import pratikImg from "@/assets/pratik-mishra.jpg.asset.json";
 import { Link } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter } from "@/components/site/Shell";
-import { CONTACT, faqs as siteFaqs, plans as sitePlans, stages as siteStages, industries, letters } from "@/content/site";
+import { CONTACT, faqs as siteFaqs, plans as sitePlans, stages as siteStages, industries, letters, divisions, planExclusions } from "@/content/site";
 import { pageHead, orgLd, websiteLd, faqLd } from "@/lib/seo";
 import { FeaturedWork } from "@/components/site/FeaturedWork";
 import { ProofStats } from "@/components/site/ProofStats";
@@ -21,7 +21,7 @@ import { ConceptWork } from "@/components/site/ConceptWork";
 export const Route = createFileRoute("/")({
   head: () => pageHead({
     title: "SORYTH — One Origin. Infinite Directions. | Multidisciplinary Business Ecosystem",
-    description: "SORYTH brings strategy, creativity, technology and business intelligence together — brand, 360° marketing, research, ventures, technology and people — to help organisations build, evolve and grow.",
+    description: "SORYTH is a business growth consultancy in Ahmedabad combining brand strategy, 360° marketing, market research, technology and people under one strategic direction.",
     path: "/", jsonLd: [orgLd, websiteLd, faqLd(siteFaqs)],
   }),
   component: Index,
@@ -59,10 +59,10 @@ function Index() {
         <div className="relative z-10 mt-[36svh] w-full max-w-6xl text-left md:mt-[40svh] lg:mt-24">
           <Words as="h1" text="One origin. *Infinite directions.*"
             className="display-caps text-[12vw] md:text-[7vw]" accentClass="text-gold" />
-          <Fade delay={0.7}><p className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/80 md:text-xl">We bring strategy, creativity, technology and business intelligence together to help organisations build, evolve and grow.</p></Fade>
+          <Fade delay={0.7}><p className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/80 md:text-xl">An integrated business growth partner combining strategy, brand, marketing, technology and intelligence to help organisations turn complex challenges into measurable progress.</p></Fade>
           <Fade delay={0.9} className="mt-10 flex flex-wrap items-center gap-4">
-            <a href={CONTACT} className="rounded-full bg-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-obsidian">Start a conversation →</a>
-            <a href="#services" className="eyebrow text-ivory/70">See what we do ↓</a>
+            <a href="#services" className="rounded-full bg-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-obsidian">Explore what we do →</a>
+            <a href={CONTACT} className="rounded-full border border-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-gold">Start a conversation →</a>
           </Fade>
         </div>
         <Trail d="M0 120 C 300 20, 600 200, 1200 60" className="bottom-6" />
@@ -71,9 +71,11 @@ function Index() {
       {/* Positioning */}
       <section data-phoenix="positioning" className={`${scene} bg-plum text-ivory`}>
         <Words text="One ecosystem. *Six disciplines.*" className={big} accentClass="text-gold" />
-        <Fade delay={0.5}><p className="mx-auto mt-10 max-w-2xl text-lg leading-relaxed text-ivory/80 md:text-xl">SORYTH brings together specialist capabilities across brand, growth, intelligence, ventures, technology and people. The six divisions work under one strategic direction — and you engage only the capabilities your business needs.</p></Fade>
+        <Fade delay={0.5}><p className="mx-auto mt-10 max-w-2xl text-lg leading-relaxed text-ivory/80 md:text-xl">Business challenges rarely exist in isolation. A growth problem can involve positioning, customer acquisition, technology, operations and people. SORYTH brings the right specialist capabilities together under one strategic direction.</p></Fade>
+        <Fade delay={0.7}><ul className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-2">
+          {divisions.map((d) => <li key={d.slug}><Link to="/divisions/$slug" params={{ slug: d.slug }} className="inline-block rounded-full border border-ivory/20 px-4 py-2 text-sm text-ivory/85 transition hover:border-gold hover:text-gold"><span className="font-mono text-gold">{d.no}</span> {d.full}</Link></li>)}
+        </ul></Fade>
       </section>
-
 
       {/* Industries */}
       <section data-phoenix="industries" className={`${scene} bg-ivory text-plum`}>
@@ -103,9 +105,22 @@ function Index() {
 
       {/* 6 · Framework (pinned) */}
       <div id="framework" data-phoenix="framework"><FlightJourney stages={siteStages.map((x) => [x.name, x.text] as [string, string])} /></div>
-      <section data-phoenix="fwdetail" className="bg-obsidian px-5 pb-20 text-center text-ivory md:px-10">
+      <section data-phoenix="fwdetail" className="bg-obsidian px-5 pb-24 text-center text-ivory md:px-10">
         <p className="mx-auto max-w-2xl text-lg text-ivory/75">Start with a 30-day diagnostic sprint, continue into a 90-day programme, or engage a single service on its own.</p>
         <Link to="/about" hash="framework" className="mt-6 inline-block rounded-full border border-gold px-5 py-2.5 font-display text-xs font-extrabold uppercase text-gold">See the full methodology →</Link>
+        <div className="mx-auto mt-24 max-w-6xl text-left">
+          <p className="eyebrow text-gold">Why SORYTH</p>
+          <h2 className="display-caps mt-3 max-w-4xl text-4xl leading-tight md:text-5xl">More than services. <span className="accent text-gold">One connected approach.</span></h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {([["One strategic direction", "One engagement lead owns your objective, so every division works to the same plan."], ["Specialist expertise", "Each discipline is handled by people who focus on it, not generalists covering everything."], ["Flexible engagement", "Start with an audit, a sprint, a programme or a single service — and add only what you need."], ["Integrated execution", "Brand, marketing, technology and people work in sequence instead of handing off between vendors."], ["Shared objectives", "Every team is held to the same KPIs, agreed with you before work begins."], ["Measurable progress", "Tracking comes first; progress is reported against your own baseline, not borrowed benchmarks."]] as [string, string][]).map(([t, d], i) => (
+              <Fade key={t} delay={i * 0.06} className="rounded-3xl border border-ivory/10 bg-plum/40 p-7">
+                <span className="font-mono text-xs text-gold">0{i + 1}</span>
+                <h3 className="display-caps mt-2 text-xl">{t}</h3>
+                <p className="mt-3 text-ivory/75">{d}</p>
+              </Fade>
+            ))}
+          </div>
+        </div>
       </section>
       {/* Philosophy: the six letters */}
       <div data-phoenix="letters"><Letters letters={letters} /></div>
@@ -151,7 +166,7 @@ function Index() {
               </Fade>
             ); })}
           </div>
-          <p className="mt-6 text-sm text-ivory/50">INR, ex-GST, from the SORYTH 2026 rate card. Not included: ad spend, media buying, shoots and third-party tools — billed separately at cost. Individual services (a website, a campaign, a research study) can be engaged on their own and are quoted separately.</p>
+          <p className="mt-6 text-sm text-ivory/50">INR, ex-GST. {planExclusions} Individual services (a website, a campaign, a research study) can be engaged on their own and are quoted separately.</p>
         </div>
       </section>
 
@@ -188,7 +203,8 @@ function Index() {
         <OrbitMark className="absolute -bottom-[20vw] left-1/2 w-[70vw] -translate-x-1/2 opacity-40 md:w-[40vw]" />
         <Embers intensity={contactEmbers} className="absolute inset-0" />
         <div className="relative z-10">
-          <Words text="Let's take your next chapter from ideas *to impact.*" className={big} accentClass="text-gold" />
+          <Words text="Every possibility *begins somewhere.*" className={big} accentClass="text-gold" />
+          <Fade delay={0.4}><p className="mx-auto mt-8 max-w-xl text-lg text-ivory/80 md:text-xl">Bring us the challenge. Together, we will find the direction and build the way forward.</p></Fade>
           <Fade delay={0.6}><a href={CONTACT} className="mt-12 inline-block rounded-full bg-gold px-8 py-4 font-display text-base font-extrabold uppercase text-obsidian transition hover:scale-105">Start a conversation →</a></Fade>
         </div>
       </section>

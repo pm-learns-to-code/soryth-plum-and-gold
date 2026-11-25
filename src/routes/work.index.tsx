@@ -18,7 +18,7 @@ function Work() {
   const gallery = shown.flatMap((p) => (SHOTS[p.slug] ?? []).map((s) => ({ ...s, project: p.name, slug: p.slug })));
   return (
     <PageShell crumbs={[["Work", "/work"]]} eyebrow="Work" title={<>Evidence <span className="accent text-gold">before promises.</span></>}
-      lead="We publish what we can verify. Where a client hasn't given permission, the work is anonymised, and diagnostics are labelled as diagnostics — never dressed up as results.">
+      lead="We believe credibility comes from showing the thinking, work and evidence behind every engagement. Explore live projects, an independent diagnostic and clearly labelled concept demonstrations.">
       <section className="bg-obsidian px-5 py-20 text-ivory md:px-10" aria-labelledby="featured-title">
         <div className="mx-auto max-w-7xl">
           <p className="eyebrow text-gold">Featured projects · live</p>

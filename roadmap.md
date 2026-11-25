@@ -19,6 +19,7 @@
 - [x] Services brief part 4–7: label mockups as illustrative, no invented results, no office stock photos
 - [x] Refinement brief: homepage reorder, remove fork/tickers/repeats, concept work, 5D detail + sprint vs programme, mobile hero phoenix
 - [x] Final refinement brief: homepage journey order, compact philosophy, pricing clarity, 5D client role
-- [ ] Refinement brief: enquiry form with validation (needs Lovable Cloud), genuine Selected Work (needs real projects)
+- [x] Enquiry form with validation (opens email; saving enquiries needs Lovable Cloud)
+- [x] Master refinement brief: canonical division names, 17 FAQs, service page structure, contact comparison, Why SORYTH
 
 - [x] Real portfolio: OnlyFounders + A&I featured, case-study pages, capability filter, deliverables gallery
