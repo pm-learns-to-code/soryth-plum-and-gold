@@ -15,7 +15,7 @@ import { FeaturedWork } from "@/components/site/FeaturedWork";
 import { ProofStats } from "@/components/site/ProofStats";
 import { SplitServices } from "@/components/site/SplitServices";
 import { Letters } from "@/components/site/Letters";
-import { Words, Fade, Trail, OrbitMark, useSmoothScroll } from "@/components/scenes";
+import { Words, Fade, OrbitMark, useSmoothScroll } from "@/components/scenes";
 import { ConceptWork } from "@/components/site/ConceptWork";
 
 export const Route = createFileRoute("/")({
@@ -65,7 +65,6 @@ function Index() {
             <a href={CONTACT} className="rounded-full border border-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-gold">Start a conversation →</a>
           </Fade>
         </div>
-        <Trail d="M0 120 C 300 20, 600 200, 1200 60" className="bottom-6" />
       </section>
 
       {/* Positioning */}
@@ -141,7 +140,6 @@ function Index() {
             </motion.figure>
           ))}
         </div>
-        <Trail d="M0 40 C 400 180, 800 0, 1200 150" className="bottom-4" />
       </section>
 
       {/* 12 · Pricing */}

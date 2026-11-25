@@ -1,35 +1,51 @@
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useMotionValue, useSpring } from "motion/react";
 import perched from "@/assets/phoenix_perched.webp.asset.json";
 import { LivePhoenix } from "./LivePhoenix";
-import { journeyFrame, type JourneySection } from "./journey";
+import { birdSize, journeyFrame, type Frame, type JourneySection } from "./journey";
 
-/** The guide lives on a perch in the bottom-right corner. While the reader scrolls it takes off
-    out of frame; when they pause it flies back and settles on its perch, facing left. */
+/** The guide: it rises out of the hero phoenix, then the scroll itself flies it from one resting
+    place to the next — wings beating while the page moves, perched and facing left when it stops. */
 export function PhoenixCompanion() {
-  const reduced = useReducedMotion();
-  const [away, setAway] = useState(false);
-  const [frame, setFrame] = useState({ key: "top", x: 0, y: 0, size: 140, opacity: 0 });
+  const [base, setBase] = useState(100);
+  const [frame, setFrame] = useState<Pick<Frame, "key" | "travelling" | "facing" | "label" | "tone">>({ key: "top", travelling: false, facing: -1, label: "", tone: "dark" });
+  const [moving, setMoving] = useState(false);
+  const spring = { stiffness: 90, damping: 22, mass: 0.9 };
+  const x = useSpring(useMotionValue(0), spring);
+  const y = useSpring(useMotionValue(0), spring);
+  const scale = useSpring(useMotionValue(1), spring);
+  const opacity = useSpring(useMotionValue(0), { stiffness: 120, damping: 26 });
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     let raf = 0;
-    let settle: ReturnType<typeof setTimeout> | undefined;
+    let idle: ReturnType<typeof setTimeout> | undefined;
     let sections: JourneySection[] = [];
-    let last = window.scrollY;
+    let first = true;
     const measure = () => {
       sections = Array.from(document.querySelectorAll<HTMLElement>("[data-phoenix]")).map((el) => {
         const r = el.getBoundingClientRect();
-        return { key: el.dataset["phoenix"] ?? "top", top: r.top + window.scrollY, bottom: r.bottom + window.scrollY };
+        return { key: el.dataset["phoenix"] ?? "", top: r.top + window.scrollY, bottom: r.bottom + window.scrollY };
       });
     };
-    const update = () => { raf = 0; setFrame(journeyFrame(sections, window.scrollY, window.innerWidth, window.innerHeight)); };
+    const update = () => {
+      raf = 0;
+      measure(); // cheap while scrolling, and never stale after images or fonts load
+      const w = window.innerWidth, h = window.innerHeight;
+      const f = journeyFrame(sections, window.scrollY, w, h);
+      const b = birdSize(w);
+      setBase(b);
+      const targets: [typeof x, number][] = [[x, f.x], [y, f.y], [scale, f.size / b], [opacity, f.opacity]];
+      for (const [mv, v] of targets) { if (first) mv.jump(v); else mv.set(v); }
+      first = false;
+      setVisible(f.opacity > 0.05);
+      setFrame((p) => (p.key === f.key && p.travelling === f.travelling && p.facing === f.facing ? p
+        : { key: f.key, travelling: f.travelling, facing: f.facing, label: f.label, tone: f.tone }));
+    };
     const onScroll = () => {
-      if (Math.abs(window.scrollY - last) > 4) {
-        setAway(true);
-        clearTimeout(settle);
-        settle = setTimeout(() => setAway(false), 650);
-      }
-      last = window.scrollY;
+      setMoving(true);
+      clearTimeout(idle);
+      idle = setTimeout(() => setMoving(false), 450);
       if (!raf) raf = requestAnimationFrame(update);
     };
     const onResize = () => { measure(); update(); };
@@ -39,31 +55,24 @@ export function PhoenixCompanion() {
     measure(); update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
-    return () => { observer.disconnect(); cancelAnimationFrame(raf); clearTimeout(settle); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); };
-  }, []);
+    return () => { observer.disconnect(); cancelAnimationFrame(raf); clearTimeout(idle); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); };
+  }, [x, y, scale, opacity]);
 
-  const { size } = frame;
-  const gone = away && !reduced;
+  const flying = frame.travelling || moving;
+  // the art faces right: flip it to face left at rest, and whenever it flies leftwards
+  const flip = !flying || frame.facing < 0;
   return (
-    <div className="phoenix-companion pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden data-journey-beat={frame.key} data-phoenix-state={gone ? "away" : "perched"}>
-      <motion.div className="absolute" style={{ left: frame.x - size / 2 - 8, top: 0, bottom: 0, width: size }}
-        animate={{ opacity: frame.opacity }} transition={{ duration: 0.4 }}>
-        {/* the perch: a slim gold pole with a cross-bar the bird returns to */}
-        <div className="absolute bottom-0 left-1/2 w-[3px] -translate-x-1/2 rounded-full bg-gradient-to-t from-gold/10 via-gold/70 to-gold"
-          style={{ height: 24 + size * 0.22 }} />
-        <div className="absolute left-1/2 h-[3px] -translate-x-1/2 rounded-full bg-gold shadow-[0_0_12px_var(--gold)]"
-          style={{ bottom: 24 + size * 0.22, width: size * 0.55 }} />
-        <motion.div className="absolute left-1/2 aspect-square will-change-transform" data-phoenix-guide
-          style={{ width: size, bottom: 18 + size * 0.1, translateX: "-50%" }}
-          animate={gone ? { x: size * 1.6, y: "-55vh", rotate: -18, scale: 0.8 } : { x: 0, y: "0vh", rotate: 0, scale: 1 }}
-          transition={gone ? { duration: 0.7, ease: [0.55, 0, 0.8, 0.4] } : { duration: 1.3, ease: [0.16, 1, 0.3, 1] }}>
-          <motion.div className="absolute inset-0" animate={{ opacity: gone ? 1 : 0 }} transition={{ duration: gone ? 0.15 : 0.5, delay: gone ? 0 : 0.8 }}>
-            <LivePhoenix className="w-full" />
-          </motion.div>
-          <motion.div className="absolute inset-0" animate={{ opacity: gone ? 0 : 1 }} transition={{ duration: gone ? 0.15 : 0.5, delay: gone ? 0 : 0.8 }}>
-            <img src={perched.url} alt="" draggable={false} className="h-full w-full object-contain" />
-          </motion.div>
-        </motion.div>
+    <div className="phoenix-companion pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden
+      data-journey-beat={frame.key} data-phoenix-state={!visible ? "merged" : flying ? "flying" : "perched"}>
+      <motion.div className="absolute left-0 top-0 will-change-transform" data-phoenix-guide
+        style={{ x, y, scale, opacity, width: base, height: base, marginLeft: -base / 2, marginTop: -base / 2 }}>
+        <div className={`absolute inset-0 transition-transform duration-500 ${flying ? "animate-[phoenix-hover_2.4s_ease-in-out_infinite]" : ""}`}>
+          <div className="absolute inset-0 flex items-center transition-opacity duration-300" style={{ opacity: flying ? 1 : 0 }}>
+            <LivePhoenix flip={flip} className="w-[150%] max-w-none -translate-x-[16%] drop-shadow-[0_0_18px_color-mix(in_oklab,var(--gold)_45%,transparent)]" />
+          </div>
+          <img src={perched.url} alt="" draggable={false} className="absolute inset-0 h-full w-full object-contain transition-opacity duration-500 drop-shadow-[0_0_14px_color-mix(in_oklab,var(--gold)_35%,transparent)]"
+            style={{ opacity: flying ? 0 : 1, transform: "scaleX(-1)" }} />
+        </div>
       </motion.div>
     </div>
   );

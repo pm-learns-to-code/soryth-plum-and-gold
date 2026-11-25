@@ -1,34 +1,51 @@
 import { describe, expect, it } from "vitest";
-import { journeyFrame } from "./journey";
+import { journeyFrame, birdSize } from "./journey";
 
+const H = 800;
 const sections = [
   { key: "top", top: 0, bottom: 800 },
   { key: "positioning", top: 800, bottom: 1600 },
-  { key: "pricing", top: 1600, bottom: 3200 },
-  { key: "framework", top: 3200, bottom: 7200 },
-  { key: "contact", top: 7200, bottom: 8000 },
-  { key: "footer", top: 8000, bottom: 8600 },
+  { key: "industries", top: 1600, bottom: 2400 },
+  { key: "unknown-section", top: 2400, bottom: 2600 },
+  { key: "divisions", top: 2600, bottom: 6000 },
+  { key: "framework", top: 6000, bottom: 10000 },
+  { key: "pricing", top: 10000, bottom: 11600 },
+  { key: "contact", top: 11600, bottom: 12400 },
+  { key: "footer", top: 12400, bottom: 13000 },
 ];
-describe("Phoenix journey", () => {
-  it("keeps the entire bird inside the reserved margin at phone, tablet and desktop sizes", () => {
-    for (const [width, height, rail] of [[390, 844, 76], [820, 1180, 116], [1198, 780, 160]]) {
-      if (width === undefined || height === undefined || rail === undefined) continue;
-      const frame = journeyFrame(sections, 1600, width, height);
-      expect(frame.x - frame.size / 2).toBeGreaterThanOrEqual(width - rail);
-      expect(frame.x + frame.size / 2).toBeLessThanOrEqual(width);
-      expect(frame.y - frame.size / 2).toBeGreaterThanOrEqual(120);
-      expect(frame.y + frame.size / 2).toBeLessThanOrEqual(height - 24);
+
+describe("Phoenix guide journey", () => {
+  it("is visible and fully on screen while the reader is between the hero and the 5D chapter", () => {
+    for (const width of [390, 820, 1308]) {
+      for (let scroll = 900; scroll <= 5000; scroll += 50) {
+        const f = journeyFrame(sections, scroll, width, H);
+        expect(f.opacity).toBeGreaterThan(0.99);
+        // the bird itself spans the middle half of its square artwork
+        expect(f.x - birdSize(width) / 4).toBeGreaterThanOrEqual(0);
+        expect(f.x + birdSize(width) / 4).toBeLessThanOrEqual(width);
+        expect(f.y - f.size / 2).toBeGreaterThanOrEqual(0);
+        expect(f.y + f.size / 2).toBeLessThanOrEqual(H);
+      }
     }
   });
-  it("hands the stage to the dedicated hero, methodology and closing bird and clears the footer", () => {
-    for (const scroll of [0, 3400, 7300, 8000]) {
-      expect(journeyFrame(sections, scroll, 1198, 800).opacity).toBe(0);
+  it("moves with every bit of scroll between sections instead of jumping", () => {
+    let last = journeyFrame(sections, 0, 1308, H);
+    for (let scroll = 10; scroll <= 12000; scroll += 10) {
+      const f = journeyFrame(sections, scroll, 1308, H);
+      expect(Math.hypot(f.x - last.x, f.y - last.y)).toBeLessThan(60);
+      last = f;
     }
   });
-  it("resolves the same beat when revisited in either scroll direction", () => {
-    const first = journeyFrame(sections, 1800, 1198, 800);
-    journeyFrame(sections, 3000, 1198, 800);
-    expect(journeyFrame(sections, 1800, 1198, 800)).toEqual(first);
-    expect(first.key).toBe("pricing");
+  it("rests facing left and only faces right while flying rightwards", () => {
+    const resting = journeyFrame(sections, 1200 - H / 2, 1308, H);
+    expect(resting.travelling).toBe(false);
+    expect(resting.facing).toBe(-1);
+    // positioning (right edge) -> industries (left edge): flying left
+    expect(journeyFrame(sections, 1600 - H / 2, 1308, H).facing).toBe(-1);
+    // industries (left) -> divisions (right): flying right
+    expect(journeyFrame(sections, 2600 - H / 2, 1308, H).facing).toBe(1);
+  });
+  it("hands over to the full-size phoenix in the hero, 5D chapter and closing", () => {
+    for (const scroll of [0, 7500, 11800, 12600]) expect(journeyFrame(sections, scroll, 1308, H).opacity).toBe(0);
   });
 });

@@ -1,6 +1,8 @@
 # Roadmap — Master Website Evolution
 
 ## Current phoenix review
+- [x] Phoenix flies with the scroll between edge resting places (faces left at rest), merges into hero/5D/closing birds
+- [x] Remove the right-hand reading margin that pushed homepage content left; remove dot-only trails
 - [x] Inspect the complete homepage and prior refinements
 - [x] Build a consistent left-facing phoenix journey with safe placements and deliberate hand-offs
 - [x] Verify forward/reverse scrolling, desktop, phone and tablet media (browser emulation; real-device Safari remains manual)
