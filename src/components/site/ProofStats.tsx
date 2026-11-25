@@ -5,7 +5,7 @@ type Story = { client: string; eyebrow: string; head: string; body: string; rows
 /* Work proof as statistics. Real diagnostic findings only, framed by service; clients stay anonymous. */
 const STORIES: Story[] = [
   { client: "Reputation · Multi-city brand", eyebrow: "Before our first meeting, we audited", head: "48 locations across *India*", body: "The brand was strong everywhere — but not equally strong. Weighted Google rating by city, from public listings:",
-    rows: [["Surat", 4.9, "590 reviews/site"], ["Ahmedabad", 4.77, "981"], ["Delhi", 4.76, "896"], ["Pune", 4.73, "863"], ["Mumbai", 4.72, "—"]], min: 4.6, max: 4.95, unit: "rating", note: "Showing 5 of the cities sampled · public data", bg: "bg-ivory" },
+    rows: [["Surat", 4.9, "590 avg. reviews per location"], ["Ahmedabad", 4.77, "981 avg. reviews per location"], ["Delhi", 4.76, "896 avg. reviews per location"], ["Pune", 4.73, "863 avg. reviews per location"], ["Mumbai", 4.72, "review count not captured"]], min: 4.6, max: 4.95, unit: "rating", note: "Method: Google rating per city, weighted by review count, from public listings at the time of the audit · 5 of the cities sampled shown", bg: "bg-ivory" },
   { client: "SEO · Content audit", eyebrow: "We found demand leaking from", head: "Pages that *stopped* working", body: "Old blog pages had lost most of their search visits — traffic nobody was watching:",
     rows: [["At peak", 100, "search visits"], ["Today", 10, "~90% lower"]], min: 0, max: 100, unit: "pct", note: "Indexed to peak = 100%", bg: "bg-petal" },
   { client: "Intelligence · Competitor study", eyebrow: "Then we looked at the competition", head: "Rivals pulling *4×* the traffic", body: "The nearest rival drew around four times the organic visits:",

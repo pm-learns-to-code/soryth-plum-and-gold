@@ -15,7 +15,7 @@ import { ProofStats } from "@/components/site/ProofStats";
 import { SplitServices } from "@/components/site/SplitServices";
 import { Letters } from "@/components/site/Letters";
 import { Words, Fade, Trail, OrbitMark, useSmoothScroll } from "@/components/scenes";
-import { ConceptWork, FrameworkDetail } from "@/components/site/ConceptWork";
+import { ConceptWork } from "@/components/site/ConceptWork";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead({
@@ -60,7 +60,7 @@ function Index() {
             className="display-caps text-[12vw] md:text-[7vw]" accentClass="text-gold" />
           <Fade delay={0.7}><p className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/80 md:text-xl">We bring strategy, creativity, technology and business intelligence together to help organisations build, evolve and grow.</p></Fade>
           <Fade delay={0.9} className="mt-10 flex flex-wrap items-center gap-4">
-            <a href={CONTACT} className="rounded-full bg-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-obsidian">Book a call →</a>
+            <a href={CONTACT} className="rounded-full bg-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-obsidian">Start a conversation →</a>
             <a href="#services" className="eyebrow text-ivory/70">See what we do ↓</a>
           </Fade>
         </div>
@@ -101,7 +101,10 @@ function Index() {
 
       {/* 6 · Framework (pinned) */}
       <div id="framework" data-phoenix="framework"><FlightJourney stages={siteStages.map((x) => [x.name, x.text] as [string, string])} /></div>
-      <FrameworkDetail />
+      <section className="bg-obsidian px-5 pb-20 text-center text-ivory md:px-10">
+        <p className="mx-auto max-w-2xl text-lg text-ivory/75">Start with a 30-day diagnostic sprint, continue into a 90-day programme, or engage a single service on its own.</p>
+        <Link to="/about" hash="framework" className="mt-6 inline-block rounded-full border border-gold px-5 py-2.5 font-display text-xs font-extrabold uppercase text-gold">See the full methodology →</Link>
+      </section>
       {/* Philosophy: the six letters */}
       <div data-phoenix="letters"><Letters letters={letters} /></div>
       {/* 4 · Hello */}
@@ -142,7 +145,7 @@ function Index() {
                 <p className="mt-3 text-sm"><span className="eyebrow block opacity-60">Duration</span>{duration}</p>
                 <p className="mt-3 text-sm"><span className="eyebrow block opacity-60">Your involvement</span>{involvement}</p>
                 <p className="mt-3 text-sm"><span className="eyebrow block opacity-60">What happens next</span>{next}</p>
-                <a href={CONTACT} className="mt-auto inline-block self-start rounded-full bg-obsidian px-5 py-2.5 pt-2.5 font-display text-xs font-extrabold uppercase text-ivory [margin-top:2rem]">Book a call →</a>
+                <a href={CONTACT} className="mt-auto inline-block self-start rounded-full bg-obsidian px-5 py-2.5 pt-2.5 font-display text-xs font-extrabold uppercase text-ivory [margin-top:2rem]">Start a conversation →</a>
               </Fade>
             ); })}
           </div>
@@ -184,7 +187,7 @@ function Index() {
         <Embers intensity={contactEmbers} className="absolute inset-0" />
         <div className="relative z-10">
           <Words text="Let's take your next chapter from ideas *to impact.*" className={big} accentClass="text-gold" />
-          <Fade delay={0.6}><a href={CONTACT} className="mt-12 inline-block rounded-full bg-gold px-8 py-4 font-display text-base font-extrabold uppercase text-obsidian transition hover:scale-105">Book a call →</a></Fade>
+          <Fade delay={0.6}><a href={CONTACT} className="mt-12 inline-block rounded-full bg-gold px-8 py-4 font-display text-base font-extrabold uppercase text-obsidian transition hover:scale-105">Start a conversation →</a></Fade>
         </div>
       </section>
       <SiteFooter />

@@ -52,11 +52,11 @@ export function FlightJourney({ stages }: { stages: [string, string][] }) {
             </svg>
           </motion.div>
           <div className="flex h-full w-screen shrink-0 flex-col justify-start px-6 pt-[18vh] md:px-16">
-            <p className="eyebrow text-gold">Chapter two · the flight path</p>
+            <p className="eyebrow text-gold">Our approach · the 5D Impact Framework</p>
             <h2 className="display-caps mt-6 text-[11vw] leading-[0.9] md:text-[6.5vw]">
               Using our <span className="accent text-gold">5D impact</span><br />framework
             </h2>
-            <p className="mt-6 max-w-md text-lg text-ivory/75">Five stages, one route. Keep scrolling — the phoenix leads the way →</p>
+            <p className="mt-6 max-w-md text-lg text-ivory/75">Five structured stages, from understanding the business to scaling what works.</p>
           </div>
           {stages.map(([name, text], i) => (
             <Panel key={name} i={i} name={name} text={text} on={active >= i} />

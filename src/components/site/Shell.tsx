@@ -22,7 +22,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex gap-2">
-          <a href={CONTACT} className="hidden rounded-full border border-gold bg-obsidian px-4 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-gold transition hover:bg-gold hover:text-obsidian md:block">Book a call →</a>
+          <a href={CONTACT} className="hidden rounded-full border border-gold bg-obsidian px-4 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-gold transition hover:bg-gold hover:text-obsidian md:block">Start a conversation →</a>
           <button onClick={() => setOpen(true)} className="rounded-full bg-gold px-4 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-obsidian lg:hidden">☰ Menu</button>
         </div>
       </header>

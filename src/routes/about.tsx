@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
+import { FrameworkDetail } from "@/components/site/ConceptWork";
 import { PageShell, Section } from "@/components/site/Shell";
 import { letters, stages, SITE } from "@/content/site";
 import { pageHead, orgLd } from "@/lib/seo";
@@ -45,6 +46,7 @@ function About() {
           ))}
         </div>
       </Section>
+      <div id="framework" />
       <Section tone="plum" title="How we work: the 5D framework" kicker="Methodology">
         <ol className="space-y-4">
           {stages.map((s, i) => (
@@ -57,6 +59,7 @@ function About() {
           ))}
         </ol>
       </Section>
+      <FrameworkDetail />
     </PageShell>
   );
 }
