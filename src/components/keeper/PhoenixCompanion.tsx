@@ -1,35 +1,38 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
 import perched from "@/assets/phoenix_perched.webp.asset.json";
-import glide from "@/assets/phoenix_glide.webp.asset.json";
-import rise from "@/assets/phoenix_rise.webp.asset.json";
-import dive from "@/assets/phoenix_dive.webp.asset.json";
+import { LivePhoenix } from "./LivePhoenix";
 
-type Pose = "perched" | "glide" | "rise" | "dive";
-const POSES: Record<Pose, string> = { perched: perched.url, glide: glide.url, rise: rise.url, dive: dive.url };
-
-/** One stop of the phoenix's journey: where it sits, how it poses and what it says. x/y are viewport %. */
-type Stop = { pose: Pose; x: number; y: number; w: number; flip?: boolean; tilt?: number; say: string; side?: "l" | "r" };
-const JOURNEY: Record<string, Stop | null> = {
-  top: null, origin: null, contact: null,
-  about:     { pose: "perched", x: 84, y: 70, w: 16, say: "Every flight starts with one question.", side: "l" },
-  hello:     { pose: "glide",   x: 12, y: 62, w: 20, say: "Meet the two behind the fire.", side: "r" },
-  leaks:     { pose: "dive",    x: 82, y: 72, w: 24, say: "First, we hunt the leaks.", side: "l" },
-  fix:       { pose: "perched", x: 12, y: 70, w: 15, flip: true, say: "Then we fix them — together.", side: "r" },
-  framework: { pose: "glide",   x: 84, y: 22, w: 20, say: "Five stages. One flight path.", side: "l" },
-  divisions: { pose: "rise",    x: 88, y: 55, w: 18, say: "Six divisions. One wingspan.", side: "l" },
-  askproof:  { pose: "perched", x: 14, y: 72, w: 15, flip: true, say: "Fair question…", side: "r" },
-  proof:     { pose: "dive",    x: 90, y: 80, w: 16, say: "Here's what we found.", side: "l" },
-  rupee:     { pose: "glide",   x: 50, y: 20, w: 22, say: "", side: "r" },
-  measure:   { pose: "perched", x: 86, y: 70, w: 14, say: "Now it's measurable.", side: "l" },
-  cards:     { pose: "perched", x: 90, y: 74, w: 12, say: "", side: "l" },
-  pricing:   { pose: "rise",    x: 93, y: 24, w: 11, say: "Choose your flight.", side: "l" },
-  faqs:      { pose: "perched", x: 88, y: 72, w: 13, say: "Ask me anything.", side: "l" },
+/** One stop of the phoenix's journey through the page. x/y are viewport % (centre of the bird). */
+type Stop = { x: number; y: number; w: number; perch?: boolean; hidden?: boolean; say?: string };
+const OFF_LEFT: Stop = { x: -20, y: 45, w: 18, hidden: true };
+const JOURNEY: Record<string, Stop> = {
+  top: OFF_LEFT, origin: OFF_LEFT,
+  about:     { x: 84, y: 72, w: 15, perch: true, say: "Every flight starts with one question." },
+  hello:     { x: 13, y: 64, w: 20, say: "Meet the two behind the fire." },
+  leaks:     { x: 80, y: 74, w: 20, say: "First, we hunt the leaks." },
+  fix:       { x: 13, y: 72, w: 14, perch: true, say: "Then we fix them — together." },
+  // hand-off: it lands where the sideways chapter's phoenix starts, then that one takes over
+  framework: { x: 22, y: 74, w: 22, hidden: true },
+  divisions: { x: 88, y: 58, w: 18, say: "Six divisions. One wingspan." },
+  askproof:  { x: 14, y: 74, w: 14, perch: true, say: "Fair question…" },
+  proof:     { x: 89, y: 80, w: 16, say: "Here's what we found." },
+  rupee:     { x: 50, y: 22, w: 20 },
+  measure:   { x: 86, y: 72, w: 13, perch: true, say: "Now it's measurable." },
+  cards:     { x: 90, y: 76, w: 11, perch: true },
+  pricing:   { x: 93, y: 24, w: 11, perch: true, say: "Choose your flight." },
+  faqs:      { x: 88, y: 74, w: 12, perch: true, say: "Ask me anything." },
+  contact:   { x: 120, y: 8, w: 16, hidden: true },
 };
 
 export function PhoenixCompanion() {
   const still = useReducedMotion();
-  const [key, setKey] = useState<string>("top");
+  const [key, setKey] = useState("top");
+  const [flying, setFlying] = useState(false);
+  const [facingLeft, setFacingLeft] = useState(false);
+  const x = useMotionValue(OFF_LEFT.x), y = useMotionValue(OFF_LEFT.y), w = useMotionValue(OFF_LEFT.w);
+  const prev = useRef<Stop>(OFF_LEFT);
+
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-phoenix]"));
     const io = new IntersectionObserver((entries) => {
@@ -38,44 +41,72 @@ export function PhoenixCompanion() {
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
-  const stop = JOURNEY[key] ?? null;
-  const fly = still ? { duration: 0 } : { type: "spring" as const, stiffness: 38, damping: 14, mass: 1.2 };
+
+  useEffect(() => {
+    const to = JOURNEY[key] ?? OFF_LEFT;
+    const from = prev.current;
+    prev.current = to;
+    setFacingLeft(to.x < from.x);
+    setFlying(true);
+    const spring = still ? { duration: 0 } : { type: "spring" as const, stiffness: 30, damping: 13, mass: 1.3 };
+    // arc: rise above the straight line on the way, then settle
+    const peak = Math.min(from.y, to.y) - (still ? 0 : 12);
+    const ax = animate(x, to.x, spring);
+    const ay = animate(y, [from.y, peak, to.y], still ? { duration: 0 } : { duration: 1.6, ease: "easeInOut" });
+    const aw = animate(w, to.perch ? to.w : Math.max(to.w, 16), spring);
+    const t = setTimeout(() => setFlying(false), still ? 0 : 1700);
+    return () => { ax.stop(); ay.stop(); aw.stop(); clearTimeout(t); };
+  }, [key, still, x, y, w]);
+
+  const stop = JOURNEY[key] ?? OFF_LEFT;
+  const showPerch = !!stop.perch && !flying;
+  const left = useTransform(x, (v) => `${v}vw`);
+  const top = useTransform(y, (v) => `${v}vh`);
+  const width = useTransform(w, (v) => `${v}vw`);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-40 hidden md:block" aria-hidden>
-      <motion.div
-        className="absolute"
-        initial={false}
-        animate={stop
-          ? { left: `${stop.x}%`, top: `${stop.y}%`, width: `${stop.w}vw`, opacity: 1, rotate: stop.tilt ?? 0 }
-          : { left: "50%", top: "-30%", width: "18vw", opacity: 0, rotate: -10 }}
-        transition={fly}
-        style={{ x: "-50%", y: "-50%" }}
-      >
-        <div className={still ? "" : "animate-[phoenix-float_5s_ease-in-out_infinite]"}>
-          <AnimatePresence mode="popLayout" initial={false}>
-            {stop && (
-              <motion.img key={stop.pose + (stop.flip ? "f" : "")} src={POSES[stop.pose]} alt=""
-                initial={{ opacity: 0, scale: 0.85, filter: "blur(6px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, scale: 1.1, filter: "blur(8px)" }}
-                transition={{ duration: 0.6 }}
-                className="w-full drop-shadow-[0_10px_30px_color-mix(in_oklab,var(--gold)_35%,transparent)]"
-                style={{ scaleX: stop.flip ? -1 : 1 }} draggable={false} />
-            )}
-          </AnimatePresence>
-        </div>
+    <div className="pointer-events-none fixed inset-0 z-40 hidden overflow-hidden md:block" aria-hidden>
+      {!still && [0.06, 0.1, 0.15, 0.22, 0.3].map((k, i) => <Spark key={i} x={x} y={y} k={k} i={i} on={flying && !stop.hidden} />)}
+      <motion.div className="absolute" style={{ left, top, width, x: "-50%", y: "-50%" }}
+        animate={{ opacity: stop.hidden && !flying ? 0 : 1 }} transition={{ duration: 0.5 }}>
+        <AnimatePresence mode="popLayout" initial={false}>
+          {showPerch ? (
+            <motion.div key="perch" initial={{ opacity: 0, scale: 0.8, y: -20 }} animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 1.1 }} transition={{ duration: 0.5 }} className="relative">
+              <div className="absolute inset-[15%] animate-pulse rounded-full bg-gold/30 blur-2xl" />
+              <div className="relative origin-bottom animate-[phoenix-breathe_3.2s_ease-in-out_infinite]">
+                <img src={perched.url} alt="" draggable={false} className={`w-full ${facingLeft ? "" : "-scale-x-100"}`} />
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div key="fly" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}
+              className="animate-[phoenix-float_3s_ease-in-out_infinite]">
+              <LivePhoenix flip={facingLeft} className="w-full drop-shadow-[0_0_30px_color-mix(in_oklab,var(--gold)_45%,transparent)]" />
+            </motion.div>
+          )}
+        </AnimatePresence>
         <AnimatePresence mode="wait">
-          {stop?.say && (
-            <motion.p key={key}
-              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
-              transition={{ delay: 0.5, duration: 0.4 }}
-              className={`absolute -bottom-2 left-1/2 -translate-x-1/2 translate-y-full whitespace-nowrap rounded-full border border-current bg-obsidian px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-gold`}>
+          {stop.say && !flying && (
+            <motion.p key={key} initial={{ opacity: 0, y: 8, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.35 }}
+              className="absolute -bottom-2 left-1/2 -translate-x-1/2 translate-y-full whitespace-nowrap rounded-full border border-current bg-obsidian px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-gold">
               {stop.say}
             </motion.p>
           )}
         </AnimatePresence>
       </motion.div>
     </div>
+  );
+}
+
+/** A glowing ember that trails the phoenix while it flies. */
+function Spark({ x, y, k, i, on }: { x: MotionValue<number>; y: MotionValue<number>; k: number; i: number; on: boolean }) {
+  const sx = useSpring(x, { stiffness: 120 * (1 - k * 2), damping: 18 + i * 4 });
+  const sy = useSpring(y, { stiffness: 120 * (1 - k * 2), damping: 18 + i * 4 });
+  const left = useTransform(sx, (v) => `${v}vw`);
+  const top = useTransform(sy, (v) => `${v + 3}vh`);
+  return (
+    <motion.span className="absolute block rounded-full bg-gold" animate={{ opacity: on ? 0.9 - i * 0.15 : 0 }}
+      style={{ left, top, width: 10 - i * 1.5, height: 10 - i * 1.5, boxShadow: "0 0 14px 4px color-mix(in oklab, var(--gold) 60%, transparent)" }} />
   );
 }

@@ -105,3 +105,13 @@
 
 @keyframes phoenix-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
 @keyframes phoenix-sheen { 0% { background-position: 150% 0 } 60%,100% { background-position: -100% 0 } }
+
+/* Still-image fallback of the flying phoenix: a gentle wing-beat squash. */
+@keyframes phoenix-flap {
+  0%, 100% { transform: scaleY(1) translateY(0); }
+  50% { transform: scaleY(0.9) translateY(6px); }
+}
+@keyframes phoenix-breathe {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.035) rotate(-1.5deg); }
+}

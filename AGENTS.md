@@ -28,4 +28,4 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
-- The signature character (Eternal Phoenix) is one reusable <Keeper> component (src/components/keeper) animating the master artwork; KeeperScene.tsx keeps an R3F placeholder for a future GLB — one master character for every appearance.
+- The signature character (Eternal Phoenix) is one master artwork: <Keeper> (hero/origin/closing), <PhoenixCompanion> (travels between data-phoenix sections) and <FlightJourney> (sideways 5D chapter) all live in src/components/keeper and share LivePhoenix (transparent wing-beat video, still fallback for Safari/reduced motion) — one character for every appearance.

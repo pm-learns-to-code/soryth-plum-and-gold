@@ -2,11 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { Keeper } from "@/components/keeper/Keeper";
 import { Embers, useEmberScroll } from "@/components/keeper/Embers";
+import { FlightJourney } from "@/components/keeper/FlightJourney";
 import { PhoenixCompanion } from "@/components/keeper/PhoenixCompanion";
 import { motion, AnimatePresence } from "motion/react";
 import arteeImg from "@/assets/artee-makhija.png.asset.json";
 import pratikImg from "@/assets/pratik-mishra.jpg.asset.json";
-import { Words, Fade, Trail, OrbitMark, Marquee, Choice, FrameworkPinned, Bars, useSmoothScroll } from "@/components/scenes";
+import { Words, Fade, Trail, OrbitMark, Marquee, Choice, Bars, useSmoothScroll } from "@/components/scenes";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -185,7 +186,7 @@ function Index() {
       </section>
 
       {/* 6 · Framework (pinned) */}
-      <div id="framework" data-phoenix="framework"><FrameworkPinned stages={stages} /></div>
+      <div id="framework" data-phoenix="framework"><FlightJourney stages={stages} /></div>
 
       {/* 7 · Divisions */}
       <section data-phoenix="divisions" className={`${scene} bg-plum text-ivory`}>
