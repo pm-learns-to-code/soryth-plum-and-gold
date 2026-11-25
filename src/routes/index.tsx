@@ -53,9 +53,9 @@ function Index() {
       {/* 1 · Hero */}
       <section data-phoenix="top" id="top" ref={heroRef} className={`${scene} bg-obsidian text-ivory`}>
         <Embers intensity={heroEmbers} className="absolute inset-0" />
-        <Keeper framing="hero" className="absolute inset-x-0 top-14 h-[46svh] w-full opacity-90 md:inset-x-auto md:inset-y-0 md:top-auto md:right-[-8vw] md:my-auto md:h-[90vh] md:w-[62vw]" />
+        <Keeper framing="hero" className="absolute inset-x-0 top-14 h-[46svh] w-full opacity-90 md:h-[44svh] lg:inset-x-auto lg:inset-y-0 lg:top-auto lg:right-[-8vw] lg:my-auto lg:h-[90vh] lg:w-[62vw]" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_60%,var(--obsidian)_30%,transparent_75%)]" />
-        <div className="relative z-10 mt-[36svh] w-full max-w-6xl text-left md:mt-24">
+        <div className="relative z-10 mt-[36svh] w-full max-w-6xl text-left md:mt-[40svh] lg:mt-24">
           <Words as="h1" text="One origin. *Infinite directions.*"
             className="display-caps text-[12vw] md:text-[7vw]" accentClass="text-gold" />
           <Fade delay={0.7}><p className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/80 md:text-xl">We bring strategy, creativity, technology and business intelligence together to help organisations build, evolve and grow.</p></Fade>

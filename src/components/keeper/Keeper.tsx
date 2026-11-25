@@ -1,3 +1,4 @@
+import { autoplayRef } from "@/lib/autoplay";
 import { useEffect, useRef } from "react";
 import { motion, useScroll, useMotionValue, useMotionValueEvent, useSpring, useTransform, useMotionTemplate, animate, useReducedMotion } from "motion/react";
 import phoenix from "@/assets/golden_phoenix.png.asset.json";
@@ -62,7 +63,7 @@ export function Keeper({ framing = "hero", mode = "intro", target, className = "
           style={{ scaleX: wings, filter, WebkitMaskImage: mask, maskImage: mask }}>
           {still
             ? <img src={phoenix.url} alt="" className="h-full w-full object-cover" draggable={false} />
-            : <video src={flight.url} poster={phoenix.url} autoPlay muted loop playsInline preload="auto" className="h-full w-full object-cover" />}
+            : <video src={flight.url} poster={phoenix.url} autoPlay muted loop playsInline preload={mode === "intro" ? "auto" : "metadata"} ref={autoplayRef()} className="h-full w-full object-cover" />}
           <motion.div className="absolute inset-0 mix-blend-overlay" style={{ backgroundImage: light }} />
           {!still && <div className="absolute inset-0 animate-[phoenix-sheen_9s_ease-in-out_infinite] bg-[linear-gradient(110deg,transparent_40%,color-mix(in_oklab,var(--ivory)_18%,transparent)_50%,transparent_60%)] bg-[length:250%_100%] mix-blend-overlay" />}
         </motion.div>
