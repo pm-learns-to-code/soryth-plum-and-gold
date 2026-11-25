@@ -11,6 +11,7 @@ import { Link } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter } from "@/components/site/Shell";
 import { CONTACT, faqs as siteFaqs, plans as sitePlans, stages as siteStages, industries, letters } from "@/content/site";
 import { pageHead, orgLd, websiteLd, faqLd } from "@/lib/seo";
+import { FeaturedWork } from "@/components/site/FeaturedWork";
 import { ProofStats } from "@/components/site/ProofStats";
 import { SplitServices } from "@/components/site/SplitServices";
 import { Letters } from "@/components/site/Letters";
@@ -96,6 +97,7 @@ function Index() {
       <div data-phoenix="divisions"><SplitServices /></div>
 
       {/* Selected work: real diagnostic first, then clearly labelled concepts */}
+      <FeaturedWork />
       <ProofStats />
       <ConceptWork />
 

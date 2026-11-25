@@ -20,3 +20,5 @@
 - [x] Refinement brief: homepage reorder, remove fork/tickers/repeats, concept work, 5D detail + sprint vs programme, mobile hero phoenix
 - [x] Final refinement brief: homepage journey order, compact philosophy, pricing clarity, 5D client role
 - [ ] Refinement brief: enquiry form with validation (needs Lovable Cloud), genuine Selected Work (needs real projects)
+
+- [x] Real portfolio: OnlyFounders + A&I featured, case-study pages, capability filter, deliverables gallery

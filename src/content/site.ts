@@ -267,3 +267,38 @@ export const faqs: [string, string][] = [
 export const bySlug = <T extends { slug: string }>(list: T[], slug: string) => list.find((x) => x.slug === slug);
 
 /** Selected work shown on the homepage — anonymised by sector, no client names. Image keys map to art in WorkShowcase. */
+
+/* Real projects. Only work the SORYTH team actually did; no invented results. */
+export type Project = {
+  slug: string; name: string; url: string; category: string; type: string; relation: string; year?: string;
+  intro: string; divisions: string[]; context: string; challenge: string; scope: string[];
+  strategy: string; execution: string; deliverables: string[]; note: string;
+};
+export const projects: Project[] = [
+  {
+    slug: "onlyfounders", name: "OnlyFounders", url: "https://onlyfounders.io/", category: "Technology · Digital product",
+    type: "Website, product platform & go-to-market", relation: "Live project · private beta",
+    intro: "An AI-native startup incubator for first-time founders — AI agents doing the work, with a human expert checking every outcome.",
+    divisions: ["technology", "brand", "growth"],
+    context: "OnlyFounders helps first-time founders go from idea to company: incorporation, grants, pitch decks, investor fit and launch — delivered by a team of AI agents (\"AG-Hi\") with a human always in the loop.",
+    challenge: "AI startup tools are everywhere, and most look the same. The product had to explain an unfamiliar model — outcomes, not software; AI plus human — and make it feel trustworthy to someone starting their first company.",
+    scope: ["Positioning and messaging", "Website design and build", "Product and platform design", "Go-to-market for the private beta"],
+    strategy: "We positioned OnlyFounders as a pit crew rather than a tool: \"Not a tool. An AI-native startup incubator. Outcomes, not software.\" Every agent is introduced as a named crew member with one job, and every result carries a \"human checked\" signal, so the human-in-the-loop promise is visible, not just stated.",
+    execution: "A dark, playful website with a scroll-driven founder journey (idea → MVP → raise → IPO), a crew of illustrated agent characters, real app screens shown with a test founder, and a waitlist-led private beta. The app itself tracks each service step by step, shows what is waiting on the founder and what is with their expert, and asks the founder to approve a plan once before work begins.",
+    deliverables: ["Positioning & brand voice", "Marketing website", "Founder journey storytelling", "AI agent (AG-Hi) presentation", "App: services dashboard & progress tracking", "Plan-approval flow", "Private-beta waitlist launch"],
+    note: "Screens are from the live website and app, shown with a test founder account. No usage or business results are claimed here.",
+  },
+  {
+    slug: "artee-and-i", name: "A&I — Artee & I", url: "https://www.arteeandi.com/", category: "Brand · Fashion & lifestyle",
+    type: "Brand, ecommerce & product storytelling", relation: "Founder-led venture · built in-house",
+    intro: "A contemporary womenswear label built on considered design, Indian craft and small-run production — created in-house by SORYTH's co-founder.",
+    divisions: ["brand", "technology"],
+    context: "A&I is a founder-led brand from SORYTH co-founder Artee Makhija. It is not an external client engagement — it is where we test our own brand and commerce thinking on a business we run.",
+    challenge: "Craft-led fashion is easy to describe and hard to make feel premium online. The brand needed a clear point of view, a storefront that sells, and a way to show the idea, material and craft behind every piece — while being honest that many pieces are made in small runs or on pre-order.",
+    scope: ["Brand identity and storytelling", "Ecommerce storefront design and build", "Collection architecture and product storytelling", "Lookbook, craft and journal experience"],
+    strategy: "The brand line \"Where an idea becomes a piece\" sets up a four-step story told on every page — idea, form, material, craft — so customers see why a piece costs what it does. Collections are organised as capsules (such as Architecture in Linen) with a clear design reference behind each.",
+    execution: "An editorial homepage, collection and product pages with sketches, fabric close-ups and making shots, size and fit guidance, a lookbook, a craft page, a journal and a bespoke enquiry route. Product pages state plainly when a piece is on pre-order and not yet in production.",
+    deliverables: ["Brand identity & voice", "Editorial homepage", "Ecommerce storefront", "Collection architecture", "Product detail pages", "Lookbook & journal", "Craft storytelling", "Pre-order journey"],
+    note: "Founder-led, in-house project. Pieces marked pre-order on the live site are not yet in production; no sales figures are claimed here.",
+  },
+];
