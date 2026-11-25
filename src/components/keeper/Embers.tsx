@@ -8,14 +8,19 @@ export function Embers({ intensity, className = "" }: { intensity: { current: nu
     const c = ref.current!; const ctx = c.getContext("2d")!;
     let raf = 0, w = 0, h = 0;
     const dpr = Math.min(window.devicePixelRatio, 1.5);
-    const resize = () => { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    let lastW = -1;
+    // phones fire resize on every scroll (address bar); only rebuild when the width really changes
+    const resize = () => { if (c.clientWidth === lastW && h) return; lastW = c.clientWidth; w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     resize(); window.addEventListener("resize", resize);
     type P = { x: number; y: number; vx: number; vy: number; life: number; max: number; r: number };
     const ps: P[] = [];
+    let idle = false;
     const tick = () => {
       const k = intensity.current;
+      if (k <= 0 && ps.length === 0) { if (!idle) { ctx.clearRect(0, 0, w, h); idle = true; } raf = requestAnimationFrame(tick); return; }
+      idle = false;
       const spawn = Math.floor(k * 6);
-      for (let i = 0; i < spawn && ps.length < 500; i++)
+      for (let i = 0; i < spawn && ps.length < (w < 768 ? 160 : 500); i++)
         ps.push({ x: Math.random() * w, y: h + 10, vx: (Math.random() - 0.5) * 0.6, vy: -(1 + Math.random() * 2.5) * (0.6 + k), life: 0, max: 120 + Math.random() * 160, r: 0.6 + Math.random() * 2.2 });
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = "lighter";

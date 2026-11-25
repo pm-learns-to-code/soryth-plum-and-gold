@@ -25,6 +25,8 @@ const JOURNEY: Record<string, Stop> = {
   rupee:     { x: 88, y: 80, w: 11, perch: true },
   measure:   { x: 88, y: 80, w: 11, perch: true, say: "Now it's measurable." },
   cards:     { x: 92, y: 80, w: 9, perch: true },
+  concept:   { x: 92, y: 10, w: 9, perch: true, say: "Every industry, one method." },
+  fwdetail:  { x: 92, y: 10, w: 9, perch: true },
   pricing:   { x: 93, y: 20, w: 9, perch: true, say: "Choose your flight." },
   faqs:      { x: 90, y: 80, w: 10, perch: true, say: "Ask me anything." },
   contact:   { x: 120, y: 8, w: 16, hidden: true },
@@ -47,8 +49,13 @@ export function PhoenixCompanion() {
     return () => io.disconnect();
   }, []);
 
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => { const m = window.matchMedia("(max-width: 767px)"); const f = () => setNarrow(m.matches); f(); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
+
   useEffect(() => {
-    const to = JOURNEY[key] ?? OFF_LEFT;
+    const raw = JOURNEY[key] ?? OFF_LEFT;
+    // phones: perch along the bottom edge, a little larger, clear of the text column
+    const to = narrow && raw.perch ? { ...raw, y: 93, x: raw.x > 50 ? 84 : 16, w: 20 } : raw;
     const from = prev.current;
     prev.current = to;
     setFacingLeft(to.x < from.x);
@@ -61,7 +68,7 @@ export function PhoenixCompanion() {
     const aw = animate(w, to.w, spring);
     const t = setTimeout(() => setFlying(false), still ? 0 : 2700);
     return () => { ax.stop(); ay.stop(); aw.stop(); clearTimeout(t); };
-  }, [key, still, x, y, w]);
+  }, [key, still, narrow, x, y, w]);
 
   const stop = JOURNEY[key] ?? OFF_LEFT;
   const showPerch = !!stop.perch && !flying;
@@ -70,7 +77,7 @@ export function PhoenixCompanion() {
   const width = useTransform(w, (v) => `${v}vw`);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-30 hidden overflow-hidden md:block" aria-hidden>
+    <div className="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden>
       {!still && [0.06, 0.1, 0.15, 0.22, 0.3].map((k, i) => <Spark key={i} x={x} y={y} k={k} i={i} on={flying && !stop.hidden} />)}
       <motion.div className="absolute" style={{ left, top, width, x: "-50%", y: "-50%" }}
         animate={{ opacity: stop.hidden ? 0 : 1 }} transition={{ duration: 0.7 }}>
@@ -94,7 +101,7 @@ export function PhoenixCompanion() {
           {stop.say && !flying && (
             <motion.p key={key} initial={{ opacity: 0, y: 8, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.35 }}
-              className="absolute -bottom-2 left-1/2 -translate-x-1/2 translate-y-full whitespace-nowrap rounded-full border border-current bg-obsidian px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-gold">
+              className="absolute -bottom-2 left-1/2 hidden -translate-x-1/2 translate-y-full whitespace-nowrap md:block rounded-full border border-current bg-obsidian px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-gold">
               {stop.say}
             </motion.p>
           )}
