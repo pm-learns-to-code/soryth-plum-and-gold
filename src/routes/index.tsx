@@ -1,10 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import hero from "@/assets/hero-stage.jpg";
-import owl from "@/assets/owl-report.jpg";
+import { motion, AnimatePresence } from "motion/react";
 import arteeImg from "@/assets/artee-makhija.png.asset.json";
 import pratikImg from "@/assets/pratik-mishra.jpg.asset.json";
-import { CurtainHero, OriginStory, DivisionOrbit, ProcessTrack, CountUp, Reveal } from "@/components/story";
+import { Words, Fade, Trail, OrbitMark, Marquee, Choice, FrameworkPinned, Bars, useSmoothScroll } from "@/components/scenes";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,192 +19,296 @@ export const Route = createFileRoute("/")({
 
 const CONTACT = "mailto:hello@soryth.com";
 
-const nav = [
-  ["About", "about"], ["Divisions", "divisions"], ["Process", "process"],
-  ["Pricing", "pricing"], ["Founders", "founders"], ["FAQs", "faqs"], ["Contact", "contact"],
-] as const;
+const nav: [string, string][] = [
+  ["About", "about"], ["Framework", "framework"], ["Proof", "proof"],
+  ["Pricing", "pricing"], ["FAQs", "faqs"], ["Contact", "contact"],
+];
 
 const divisions: [string, string][] = [
-  ["Brand", "Positioning, identity, content and search visibility that make you the obvious choice."],
-  ["Growth", "Go-to-market, sales systems, CRM and conversion — demand turned into revenue."],
-  ["Intelligence", "AI, analytics and attribution so every decision comes with evidence."],
-  ["Ventures", "Market entry, new business lines and partnerships, built from zero to launch."],
-  ["Technology", "Websites, platforms and automations that make the plan actually run."],
-  ["People", "Teams, roles and culture that keep the transformation going after we leave."],
+  ["Brand", "Positioning, identity, content"],
+  ["Growth", "GTM, sales systems, CRM"],
+  ["Intelligence", "AI, analytics, attribution"],
+  ["Ventures", "Market entry, new lines"],
+  ["Technology", "Websites, platforms, automation"],
+  ["People", "Teams, roles, culture"],
 ];
 
-const stages: [string, string, string][] = [
-  ["Discover", "Days 1–30", "Audit your business, search, funnel and reputation using public data first."],
-  ["Define", "Day 30 gate", "Agree priorities, metrics and budget from your own baseline. No guessed targets."],
-  ["Design", "Days 31–60", "Build the pilot: pages, booking paths, CRM workflows, content."],
-  ["Deliver", "Days 61–90", "Run it in a pilot market, report weekly, fix what leaks."],
-  ["Develop", "Day 90+", "Scale what worked. Drop what didn't. Decide with evidence."],
+const stages: [string, string][] = [
+  ["Discover", "We audit your business, search, funnel and reputation — from public data, before you pay us a rupee."],
+  ["Define", "At the Day-30 gate we agree priorities, metrics and budget from your own baseline. No invented targets."],
+  ["Design", "We build the pilot: pages, booking paths, CRM workflows and content, planned as one system."],
+  ["Deliver", "We run it in a pilot market, report every week and fix whatever leaks."],
+  ["Develop", "We scale what worked and drop what didn't. Every decision, with evidence."],
 ];
 
-const findings: [string, string][] = [
-  ["~90%", "of a prospect's search decline traced to blog pages that sold nothing"],
-  ["4×", "search traffic a smaller rival had over a market leader — the story gap, quantified"],
-  ["48", "clinic listings rated and benchmarked city-by-city before our first meeting"],
-  ["10", "priorities ranked by commercial impact, with a KPI for each"],
+const findings: [string, string, string][] = [
+  ["~90%", "of a national brand's search decline sat in blog pages that sold nothing.", "Search"],
+  ["4×", "the search traffic a smaller rival had over the market leader — with half the clinics.", "Competition"],
+  ["1 form", "behind every homepage banner. No treatment, no clinic, no context captured.", "Conversion"],
+  ["10", "priorities, ranked by commercial impact, each with a KPI and an owner.", "Roadmap"],
 ];
 
-const plans = [
-  ["Brand audit", "from ₹25,000", "A diagnosis of your brand, marketing and growth gaps, with a ranked fix list.", ["Business and search audit", "Competitor benchmark", "Priority roadmap"]],
-  ["Diagnostic sprint", "from ₹2,20,000", "30 days to find where demand leaks and set up the measurement to prove the fix.", ["Funnel diagnostics", "Attribution and reporting set-up", "Day-30 decision gate"]],
-  ["90-day programme", "from ₹3,00,000", "Diagnose, pilot and run — multiple divisions under one engagement lead.", ["Everything in the sprint", "Pilot build and CRO", "Monthly content and growth partnership"]],
-] as const;
+const plans: [string, string, string, string[], string][] = [
+  ["Brand audit", "₹25,000", "Best for teams who want an honest outside read before committing to anything bigger.", ["Business and search audit", "Competitor benchmark", "Ranked fix list"], "bg-petal text-plum"],
+  ["Diagnostic sprint", "₹2,20,000", "Best for businesses that know demand is leaking but not where — 30 days to find it and measure it.", ["Funnel diagnostics", "Attribution and reporting set-up", "Day-30 decision gate"], "bg-gold text-obsidian"],
+  ["90-day programme", "₹3,00,000", "Best for leaders ready to diagnose, pilot and run — multiple divisions under one engagement lead.", ["Everything in the sprint", "Pilot build and conversion fixes", "Monthly growth and content partnership"], "bg-ivory text-plum"],
+];
 
-const faqs = [
+const faqs: [string, string][] = [
   ["Is SORYTH an agency?", "No. We're a multidisciplinary business transformation partner — six divisions under one leadership, so strategy and execution never get lost between vendors."],
   ["Do you guarantee results?", "We don't promise numbers we haven't measured. Targets are set from your own baseline at the Day-30 gate, then tracked every week."],
   ["Do I need all six divisions?", "Rarely. Every engagement starts with your origin — the problem you bring — and we bring only the divisions it needs."],
-  ["What does it cost?", "Prices are in INR, ex-GST, from our own 2026 rate card. Ad spend and shoots are billed separately."],
-  ["How fast can we start?", "A discovery call this week, a diagnostic sprint the week after."],
+  ["How does pricing work?", "Fixed fees in INR, ex-GST, from our own 2026 rate card. Ad spend and shoots are billed at cost, separately."],
+  ["How fast can we start?", "A discovery call this week. A diagnostic sprint the week after."],
+  ["What does SORYTH mean?", "The Orbit Origin: your idea sits at the centre, and our capabilities orbit it until it becomes impact."],
 ];
 
+const scene = "relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-24 text-center md:px-10";
+const big = "display-caps mx-auto max-w-6xl text-[11vw] md:text-[6.4vw]";
+
 function Index() {
-  const [open, setOpen] = useState(false);
+  useSmoothScroll();
+  const [menu, setMenu] = useState(false);
+  const [faq, setFaq] = useState<number | null>(0);
+  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
   return (
-    <main className="overflow-x-clip">
-      {/* Header */}
-      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-4 md:px-10">
-        <a href="#top" className="rounded-full bg-plum px-5 py-2 font-display text-xl font-extrabold tracking-[0.2em] text-ivory">SORYTH</a>
-        <div className="flex items-center gap-3">
-          <a href={CONTACT} className="pill hidden text-sm md:inline-flex">Book a call →</a>
-          <button onClick={() => setOpen(true)} className="pill bg-ivory text-sm">Menu</button>
+    <main className="overflow-x-clip bg-obsidian">
+      {/* Chrome */}
+      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-4 md:px-8">
+        <a href="#top" className="display-caps rounded-full bg-obsidian px-4 py-2 text-sm tracking-[0.3em] text-ivory">Soryth</a>
+        <div className="flex gap-2">
+          <a href={CONTACT} className="hidden rounded-full border border-gold bg-obsidian px-4 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-gold transition hover:bg-gold hover:text-obsidian md:block">Book a call →</a>
+          <button onClick={() => setMenu(true)} className="rounded-full bg-gold px-4 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-obsidian">☰ Menu</button>
         </div>
       </header>
-      {open && (
-        <div className="fixed inset-0 z-[60] flex flex-col bg-plum p-6 text-ivory md:p-12">
-          <button onClick={() => setOpen(false)} className="pill self-end text-sm">× Close</button>
-          <nav className="mt-10 flex flex-col gap-2">
-            {nav.map(([label, id], i) => (
-              <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className="group flex items-baseline gap-4 font-display text-5xl font-extrabold hover:text-gold md:text-7xl">
-                {label}<span className="font-mono text-base text-gold">{String(i + 1).padStart(2, "0")}</span>
-              </a>
+      <AnimatePresence>
+        {menu && (
+          <motion.div initial={{ clipPath: "circle(0% at 95% 4%)" }} animate={{ clipPath: "circle(150% at 95% 4%)" }} exit={{ clipPath: "circle(0% at 95% 4%)" }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="fixed inset-0 z-[60] flex flex-col bg-plum p-6 text-ivory md:p-12">
+            <button onClick={() => setMenu(false)} className="self-end rounded-full bg-gold px-4 py-2 font-display text-xs font-extrabold uppercase text-obsidian">× Close</button>
+            <nav className="mt-8 flex flex-col">
+              {nav.map(([label, id], i) => (
+                <button key={id} onClick={() => { setMenu(false); setTimeout(() => go(id), 400); }}
+                  className="group flex items-baseline gap-4 border-b border-ivory/10 py-3 text-left">
+                  <span className="display-caps text-5xl transition group-hover:translate-x-3 group-hover:text-gold md:text-7xl">{label}</span>
+                  <span className="font-mono text-sm text-gold">0{i + 1}</span>
+                </button>
+              ))}
+            </nav>
+            <p className="eyebrow mt-auto text-orchid">Strategic · Connected · Evidence-led · Transparent</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* 1 · Hero */}
+      <section id="top" className={`${scene} bg-obsidian text-ivory`}>
+        <OrbitMark className="absolute -top-[10vw] -right-[12vw] w-[60vw] opacity-90 md:w-[42vw]" />
+        <div className="relative z-10 mt-24 w-full max-w-6xl text-left">
+          <Words as="h1" text="The business partner growing companies call when their ideas need to *turn into impact*"
+            className="display-caps text-[10vw] md:text-[5.6vw]" accentClass="text-gold" />
+          <Fade delay={0.9} className="mt-10 flex flex-wrap items-center gap-4">
+            <a href={CONTACT} className="rounded-full bg-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-obsidian">Book a call →</a>
+            <button onClick={() => go("band")} className="eyebrow text-ivory/60">Scroll ↓</button>
+          </Fade>
+        </div>
+        <Trail d="M0 120 C 300 20, 600 200, 1200 60" className="bottom-6" />
+      </section>
+
+      {/* 2 · Capability band */}
+      <section id="band" className="relative -rotate-2 scale-105 bg-gold py-6 text-obsidian">
+        <Marquee items={["Brand", "Growth", "Intelligence", "Ventures", "Technology", "People"]} />
+        <Marquee items={["Strategy", "Search", "AI", "CRM", "Content", "Go-to-market"]} reverse outline />
+      </section>
+
+      {/* 3 · The fork */}
+      <section id="about" className={`${scene} bg-petal text-plum`}>
+        <Words text="Do you have an idea that *deserves to grow?*" className={big} accentClass="text-orchid-deep" />
+        <Choice onYes={() => go("hello")} />
+      </section>
+
+      {/* 4 · Hello */}
+      <section id="hello" className={`${scene} bg-plum text-ivory`}>
+        <Words as="p" text="Hi, we're *Artee & Pratik*" className="display-caps text-[9vw] md:text-[5vw]" accentClass="text-gold" />
+        <Fade delay={0.3}><p className="eyebrow mt-4 text-orchid">Co-founders · Strategy, brand, product & technology</p></Fade>
+        <div className="mt-14 flex flex-wrap justify-center gap-8">
+          {([["Artee Makhija", "Strategy & Brand", arteeImg.url, -5], ["Pratik Mishra", "Product & Technology", pratikImg.url, 4]] as [string, string, string, number][]).map(([n, r, img, rot], i) => (
+            <motion.figure key={n} initial={{ opacity: 0, y: 80, rotate: 0 }} whileInView={{ opacity: 1, y: 0, rotate: rot }} whileHover={{ rotate: 0, scale: 1.04 }}
+              viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.9, delay: 0.2 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+              className="w-60 bg-ivory p-3 pb-5 text-left text-plum shadow-2xl md:w-72">
+              <img src={img} alt={`Portrait of ${n}`} loading="lazy" width={800} height={800} className="aspect-square w-full object-cover grayscale" />
+              <figcaption className="mt-4">
+                <span className="display-caps block text-lg">{n}</span>
+                <span className="accent text-xl text-orchid-deep">{r}</span>
+              </figcaption>
+            </motion.figure>
+          ))}
+        </div>
+        <Trail d="M0 40 C 400 180, 800 0, 1200 150" className="bottom-4" />
+      </section>
+
+      {/* 5 · What we do */}
+      <section className={`${scene} bg-gold text-obsidian`}>
+        <Words text="We help growing businesses find exactly *where demand leaks.*" className={big} accentClass="text-plum" />
+        <Trail d="M1200 60 C 800 200, 400 0, 0 140" tone="plum" className="bottom-4" />
+      </section>
+      <section className={`${scene} bg-ivory text-plum`}>
+        <Words text="Then we fix it — brand, growth and tech — *as one team.*" className={big} accentClass="text-orchid-deep" />
+        <Fade delay={0.6}><p className="mx-auto mt-10 max-w-xl text-lg text-plum/75">No relay race between an agency, a developer and a consultant. One engagement lead, the divisions your problem needs, and one set of numbers.</p></Fade>
+      </section>
+
+      {/* 6 · Framework (pinned) */}
+      <div id="framework"><FrameworkPinned stages={stages} /></div>
+
+      {/* 7 · Divisions */}
+      <section className={`${scene} bg-plum text-ivory`}>
+        <div className="grid w-full max-w-6xl items-center gap-12 text-left md:grid-cols-2">
+          <Words text="Across six divisions that orbit *your origin*" className="display-caps text-[10vw] md:text-[4.6vw]" accentClass="text-gold" />
+          <div className="rounded-3xl bg-petal p-4 text-plum md:p-6">
+            {divisions.map(([d, t], i) => (
+              <motion.div key={d} initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+                transition={{ delay: i * 0.08, duration: 0.6 }}
+                className="group flex items-baseline justify-between gap-4 border-b border-plum/15 py-3 last:border-0">
+                <span className="font-mono text-xs text-plum/50">0{i + 1}</span>
+                <span className="display-caps flex-1 text-2xl transition group-hover:translate-x-2 group-hover:text-orchid-deep md:text-3xl">{d}</span>
+                <span className="accent text-right text-lg text-plum/70">{t}</span>
+              </motion.div>
             ))}
-          </nav>
-          <p className="eyebrow mt-auto text-orchid">Strategy · Brand · Growth · AI · Technology · People</p>
+          </div>
         </div>
-      )}
+      </section>
 
-      {/* Hero */}
-      <CurtainHero image={hero}>
-        <p className="eyebrow text-gold">The Orbit Origin</p>
-        <h1 className="mt-4 text-4xl font-extrabold uppercase leading-[0.95] md:text-7xl">
-          The business ecosystem companies call when they need ideas to turn into <span className="italic text-gold normal-case">impact</span>
-        </h1>
-        <div className="mt-8 flex gap-3">
-          <a href={CONTACT} className="pill">Book a call →</a>
-          <a href="#about" className="pill bg-ivory">Keep scrolling ↓</a>
+      {/* 8 · Show 'em */}
+      <section className={`${scene} bg-orchid text-obsidian`}>
+        <motion.div initial={{ scale: 0.6, opacity: 0, rotate: -6 }} whileInView={{ scale: 1, opacity: 1, rotate: -3 }} viewport={{ once: true, amount: 0.5 }}
+          transition={{ type: "spring", stiffness: 120, damping: 14 }}
+          className="relative rounded-[3rem] bg-ivory px-10 py-12 md:px-20 md:py-16">
+          <p className="display-caps text-[13vw] md:text-[7vw]">Show us<br />the <span className="accent text-orchid-deep">proof</span>!</p>
+          <span className="absolute -bottom-6 left-16 size-12 rotate-45 bg-ivory" />
+        </motion.div>
+      </section>
+      <section className={`${scene} bg-gold text-obsidian`}>
+        <motion.p initial={{ scale: 1.6, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="display-caps text-[26vw] leading-[0.8] md:text-[18vw]">Ok,<br />fine.</motion.p>
+        <Trail d="M0 100 C 300 0, 900 200, 1200 40" tone="plum" className="bottom-4" />
+      </section>
+
+      {/* 9 · The stat */}
+      <section id="proof" className={`${scene} bg-ivory text-plum`}>
+        <div className="w-full max-w-5xl">
+          <p className="eyebrow text-orchid-deep">Before our first meeting, we audited</p>
+          <Words text="48 clinics of a *national chain*" className="display-caps mt-3 text-[10vw] md:text-[5.5vw]" accentClass="text-orchid-deep" />
+          <Fade delay={0.3}><p className="mx-auto mt-4 max-w-xl text-lg text-plum/75">Turns out the brand was strong everywhere — but not equally strong. Weighted Google rating by city, from public listings:</p></Fade>
+          <div className="mt-12 text-left">
+            <Bars min={4.6} max={4.95} rows={[["Surat", 4.9, "590 reviews/clinic"], ["Ahmedabad", 4.77, "981"], ["Delhi", 4.76, "896"], ["Pune", 4.73, "863"], ["Mumbai", 4.72, "—"]]} />
+          </div>
+          <p className="mt-4 text-left font-mono text-xs text-plum/60">Showing 5 of the cities sampled · public data, checked November 2026</p>
         </div>
-      </CurtainHero>
+      </section>
 
-      {/* Marquee */}
-      <div className="overflow-hidden border-y-2 border-plum bg-gold py-4">
-        <div className="marquee flex w-max gap-10 whitespace-nowrap font-display text-2xl font-extrabold uppercase text-plum">
-          {Array.from({ length: 2 }).flatMap((_, k) =>
-            ["Strategic", "Connected", "Evidence-led", "Transparent", "Measurable"].map((w) => <span key={k + w}>{w} ✦</span>))}
+      {/* 10 · Narrative run */}
+      <section className={`${scene} bg-obsidian text-ivory`}>
+        <Words text="By finding the leaks *first,*" className={big} accentClass="text-gold" />
+        <Trail d="M0 20 C 300 200, 900 0, 1200 180" className="bottom-0" />
+      </section>
+      <section className={`${scene} bg-plum-2 text-ivory`}>
+        <Words text="every rupee you spend *works harder*" className={big} accentClass="text-gold" />
+      </section>
+      <section className={`${scene} bg-petal text-plum`}>
+        <Words text="and growth stops being a guess. It becomes *measurable.*" className={big} accentClass="text-orchid-deep" />
+        <Fade delay={0.8} className="mt-16">
+          <p className="accent text-3xl text-plum/70">Our work here is done.</p>
+          <button onClick={() => go("cards")} className="eyebrow mt-3 text-plum">See what we found ↓</button>
+        </Fade>
+      </section>
+
+      {/* 11 · Stacked findings */}
+      <section id="cards" className="relative bg-ivory px-5 pt-24 pb-[30vh] text-plum md:px-10">
+        <div className="mx-auto max-w-5xl">
+          <p className="display-caps text-center text-[18vw] leading-[0.8] text-orchid-deep md:text-[13vw]">Found</p>
+          <p className="accent mt-4 text-center text-2xl text-plum/70">in recent diagnostics — before anyone signed anything</p>
+          <div className="mt-16 space-y-6">
+            {findings.map(([n, t, tag], i) => (
+              <div key={n} className={`sticky rounded-3xl p-8 md:p-12 ${["bg-plum text-ivory", "bg-gold text-obsidian", "bg-petal text-plum", "bg-obsidian text-ivory"][i]}`}
+                style={{ top: `${90 + i * 28}px` }}>
+                <p className="font-mono text-xs opacity-60">0{i + 1} / 0{findings.length} · {tag}</p>
+                <div className="mt-4 grid items-end gap-6 md:grid-cols-[auto_1fr]">
+                  <p className="display-caps text-7xl md:text-9xl">{n}</p>
+                  <p className="text-xl md:text-2xl">{t}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* 01 About */}
-      <div id="about"><OriginStory owl={owl} /></div>
+      {/* Values band */}
+      <section className="-rotate-1 scale-105 bg-gold py-3 text-obsidian">
+        <Marquee items={["Strategic", "Connected", "Evidence-led", "Transparent", "Measurable"]} />
+      </section>
 
-      {/* 02 Divisions */}
-      <DivisionOrbit divisions={divisions} />
+      {/* 12 · Pricing */}
+      <section id="pricing" className="relative bg-obsidian px-5 py-28 text-ivory md:px-10">
+        <div className="mx-auto max-w-6xl">
+          <Words text="Pricing" className="display-caps text-[22vw] leading-[0.8] text-gold md:text-[14vw]" />
+          <p className="accent mt-2 text-2xl text-ivory/70">fixed fees, no surprise retainers</p>
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
+            {plans.map(([name, price, text, items, tone], i) => (
+              <Fade key={name} delay={i * 0.12} className={`flex flex-col rounded-3xl p-8 ${tone}`}>
+                <h3 className="display-caps text-2xl">{name}</h3>
+                <p className="eyebrow mt-6 opacity-60">Starts at</p>
+                <p className="display-caps text-5xl">{price}</p>
+                <p className="mt-1 text-sm opacity-70">+ GST</p>
+                <p className="mt-6 text-base">{text}</p>
+                <ul className="mt-6 space-y-2 text-sm">{items.map((x) => <li key={x}>✦ {x}</li>)}</ul>
+                <a href={CONTACT} className="mt-auto inline-block self-start rounded-full bg-obsidian px-5 py-2.5 pt-2.5 font-display text-xs font-extrabold uppercase text-ivory [margin-top:2rem]">Book a call →</a>
+              </Fade>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-ivory/50">INR, ex-GST, from the SORYTH 2026 rate card. Ad spend and shoots billed separately.</p>
+        </div>
+      </section>
 
-      {/* 03 Proof / Process */}
-      <Section n="03" id="process" title="We do the homework before the first meeting.">
-        <p className="max-w-2xl text-lg">Our proposals are built from public evidence — search data, reviews, competitors, pricing — so you see the problem before you pay for the solution. A taste of what recent diagnostics surfaced:</p>
-        <div className="mt-10 grid gap-4 md:grid-cols-4">
-          {findings.map(([big, text], i) => (
-            <Reveal key={big} delay={i * 0.12} className="rounded-[var(--radius)] bg-card p-6 shadow-[0_6px_0_var(--plum)]">
-              <p className="font-display text-5xl font-extrabold text-plum-2"><CountUp value={big} /></p>
-              <p className="mt-3 text-sm">{text}</p>
-            </Reveal>
+      {/* 13 · FAQs */}
+      <section id="faqs" className="bg-gold px-5 pt-24 text-obsidian md:px-10">
+        <div className="mx-auto flex max-w-6xl items-end justify-between">
+          <Words text="FAQs" className="display-caps text-[22vw] leading-[0.8] md:text-[14vw]" />
+          <span className="accent mb-4 rotate-6 rounded-full bg-obsidian px-5 py-3 text-xl text-gold">{faqs.length} honest answers</span>
+        </div>
+      </section>
+      <section className="bg-ivory px-5 py-16 text-plum md:px-10">
+        <div className="mx-auto max-w-4xl">
+          {faqs.map(([q, a], i) => (
+            <div key={q} className="border-b border-plum/15">
+              <button onClick={() => setFaq(faq === i ? null : i)} className="flex w-full items-center gap-6 py-6 text-left">
+                <span className="accent text-2xl text-orchid-deep">{i + 1}</span>
+                <span className="display-caps flex-1 text-xl md:text-2xl">{q}</span>
+                <motion.span animate={{ rotate: faq === i ? 45 : 0 }} className="text-2xl">+</motion.span>
+              </button>
+              <AnimatePresence initial={false}>
+                {faq === i && (
+                  <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
+                    className="overflow-hidden pl-12 text-lg text-plum/80"><span className="block pb-6">{a}</span></motion.p>
+                )}
+              </AnimatePresence>
+            </div>
           ))}
         </div>
-      </Section>
+      </section>
 
-      <ProcessTrack stages={stages} />
-
-      {/* 04 Pricing */}
-      <Section n="04" id="pricing" title="Clear prices. No surprise retainers." tint>
-        <div className="grid gap-5 md:grid-cols-3">
-          {plans.map(([name, price, text, items], i) => (
-            <Reveal key={name} delay={i * 0.12} className={`flex flex-col rounded-[var(--radius)] p-8 ${i === 2 ? "bg-plum text-ivory" : "bg-ivory"} shadow-[0_6px_0_var(--plum)]`}>
-              <p className="eyebrow text-orchid">{i === 2 ? "Most chosen" : "Engagement"}</p>
-              <h3 className="mt-3 text-3xl font-extrabold">{name}</h3>
-              <p className={`mt-2 font-display text-2xl font-extrabold ${i === 2 ? "text-gold" : "text-plum-2"}`}>{price}<span className="text-sm font-normal"> + GST</span></p>
-              <p className="mt-4 opacity-80">{text}</p>
-              <ul className="mt-6 space-y-2 text-sm">{items.map((x) => <li key={x}>✦ {x}</li>)}</ul>
-              <a href={CONTACT} className="pill mt-8 self-start text-sm">Start here →</a>
-            </Reveal>
-          ))}
+      {/* 14 · Finale */}
+      <section id="contact" className={`${scene} bg-plum text-ivory`}>
+        <OrbitMark className="absolute -bottom-[20vw] left-1/2 w-[70vw] -translate-x-1/2 opacity-40 md:w-[40vw]" />
+        <div className="relative z-10">
+          <Words text="Let's take your next chapter from ideas *to impact.*" className={big} accentClass="text-gold" />
+          <Fade delay={0.6}><a href={CONTACT} className="mt-12 inline-block rounded-full bg-gold px-8 py-4 font-display text-base font-extrabold uppercase text-obsidian transition hover:scale-105">Book a call →</a></Fade>
         </div>
-        <p className="mt-6 text-sm text-muted-foreground">INR, ex-GST, from the SORYTH 2026 rate card. Ad spend and shoots extra.</p>
-      </Section>
-
-      {/* 05 Founders */}
-      <Section n="05" id="founders" title="The people behind the orbit.">
-        <div className="grid gap-6 md:grid-cols-2">
-          {[
-            ["Artee Makhija", "Co-founder · Strategy & Brand", "https://www.linkedin.com/in/artee-makhija-36316083/", arteeImg.url, "Founder's office, brand positioning and strategic operations. Six years across growth, marketing, sales and procurement — working beside founders to connect strategy with execution."],
-            ["Pratik Mishra", "Co-founder · Product & Technology", "https://www.linkedin.com/in/pm1946/", pratikImg.url, "Engineer turned product manager. Builds products, systems and AI-led workflows — from product strategy and UX to go-to-market — with a gamer's eye for what keeps people engaged."],
-          ].map(([name, role, url, img, bio]) => (
-            <a key={name} href={url} target="_blank" rel="noreferrer" className="group flex items-center gap-6 rounded-[var(--radius)] border-2 border-plum p-6 transition hover:bg-plum hover:text-ivory">
-              <img src={img} alt={`Portrait of ${name}`} loading="lazy" width={800} height={800} className="size-28 shrink-0 rounded-full border-4 border-gold object-cover grayscale transition group-hover:grayscale-0" />
-              <span>
-                <span className="block font-display text-3xl font-extrabold">{name}</span>
-                <span className="eyebrow mt-1 block">{role}</span>
-                <span className="mt-3 block text-sm opacity-80">{bio}</span>
-                <span className="mt-3 block text-sm underline underline-offset-4">LinkedIn →</span>
-              </span>
-            </a>
-          ))}
-        </div>
-      </Section>
-
-      {/* 06 FAQs */}
-      <Section n="06" id="faqs" title="Questions, answered." tint>
-        <div className="divide-y-2 divide-plum/20 border-y-2 border-plum/20">
-          {faqs.map(([q, a]) => (
-            <details key={q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between font-display text-xl font-extrabold md:text-2xl">
-                {q}<span className="text-plum-2 transition group-open:rotate-45">+</span>
-              </summary>
-              <p className="mt-3 max-w-3xl text-lg">{a}</p>
-            </details>
-          ))}
-        </div>
-      </Section>
-
-      {/* 07 Contact */}
-      <section id="contact" className="bg-plum px-5 py-28 text-center text-ivory">
-        <p className="eyebrow text-gold">07 · Contact</p>
-        <h2 className="mx-auto mt-6 max-w-4xl text-5xl font-extrabold uppercase leading-none md:text-8xl">
-          Let's take your next chapter from ideas to <span className="text-gold">impact.</span>
-        </h2>
-        <a href={CONTACT} className="pill mt-12 text-lg">Book a call →</a>
-        <footer className="mx-auto mt-24 flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-ivory/15 pt-6 text-sm text-ivory/60 md:flex-row">
-          <span className="font-display font-extrabold tracking-[0.2em] text-ivory">SORYTH</span>
-          <span className="eyebrow">From Ideas to Impact</span>
+        <footer className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center justify-between gap-2 px-8 py-6 text-sm text-ivory/50 md:flex-row">
+          <span className="display-caps tracking-[0.3em] text-ivory">Soryth</span>
+          <span className="accent text-lg">From Ideas to Impact</span>
           <span>© 2026 SORYTH</span>
         </footer>
       </section>
     </main>
-  );
-}
-
-function Section({ n, id, title, children, dark, tint }: { n: string; id: string; title: string; children: React.ReactNode; dark?: boolean; tint?: boolean }) {
-  return (
-    <section id={id} className={`px-5 py-24 md:px-10 md:py-32 ${dark ? "bg-plum text-ivory" : tint ? "bg-petal" : ""}`}>
-      <div className="mx-auto max-w-6xl">
-        <p className={`eyebrow ${dark ? "text-gold" : "text-plum-2"}`}>{n} · {id}</p>
-        <Reveal><h2 className="mt-4 max-w-4xl text-4xl font-extrabold leading-[1] md:text-6xl">{title}</h2></Reveal>
-        <div className="mt-12">{children}</div>
-      </div>
-    </section>
   );
 }
