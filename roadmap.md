@@ -1,7 +1,15 @@
-# Roadmap
+# Roadmap — Master Website Evolution
 
-- [x] Build SORYTH site (P.O.R.T. style, brand palette)
-- [x] Pricing: "starting from" prices (confirmed)
-- [x] Founder titles, bios and photos
-- [ ] Real booking link / email — waiting on user
-- [x] Scroll storytelling animations (curtains, owl journey, orbit, timeline)
+## Done
+- [x] Brand positioning, hero "One origin. Infinite directions.", SORYTH letters reveal, 360° and Industries on home
+- [x] Pages: about, divisions (+6), industries (+4), services (+6), work, contact
+- [x] Sitemap, robots, canonical, JSON-LD (Organization, WebSite, Service, Breadcrumb, FAQ, Person)
+- [x] 12 FAQs, expanded pricing (who/includes/receive/next)
+- [x] Service area: Ahmedabad, India + international
+
+## Open
+- [ ] Insights section — needs real articles (topics/approval from user); skipped to avoid thin pages
+- [ ] Keyword research per page (SEO tools) to fine-tune titles
+- [ ] Six-divisions orbit with phoenix as anchor; closing phoenix → particles leaving symbol lit
+- [ ] Real booking link (still hello@soryth.com)
+- [ ] GSAP/true 3D model: waiting on a GLB of the phoenix

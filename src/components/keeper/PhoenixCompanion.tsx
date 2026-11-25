@@ -9,6 +9,10 @@ const OFF_LEFT: Stop = { x: -20, y: 45, w: 18, hidden: true };
 const JOURNEY: Record<string, Stop> = {
   top: OFF_LEFT, origin: OFF_LEFT,
   // every stop sits in empty space at the edge of its screen, never over words
+  positioning: { x: 88, y: 78, w: 12, perch: true, say: "Many disciplines. One flight." },
+  letters:   { x: 88, y: 76, w: 11, perch: true },
+  m360:      { x: 10, y: 80, w: 11, perch: true, say: "Every channel, connected." },
+  industries:{ x: 8, y: 84, w: 10, perch: true },
   about:     { x: 88, y: 76, w: 12, perch: true, say: "Every flight starts with one question." },
   hello:     { x: 10, y: 50, w: 12, perch: true, say: "Meet the two behind the fire." },
   leaks:     { x: 88, y: 78, w: 12, perch: true, say: "First, we hunt the leaks." },

@@ -7,43 +7,25 @@ import { PhoenixCompanion } from "@/components/keeper/PhoenixCompanion";
 import { motion, AnimatePresence } from "motion/react";
 import arteeImg from "@/assets/artee-makhija.png.asset.json";
 import pratikImg from "@/assets/pratik-mishra.jpg.asset.json";
+import { Link } from "@tanstack/react-router";
+import { SiteHeader, SiteFooter } from "@/components/site/Shell";
+import { CONTACT, faqs as siteFaqs, plans as sitePlans, stages as siteStages, divisions as siteDivisions, industries, services, letters } from "@/content/site";
+import { pageHead, orgLd, websiteLd, faqLd } from "@/lib/seo";
+import { Letters } from "@/components/site/Letters";
 import { Words, Fade, Trail, OrbitMark, Marquee, Choice, Bars, useSmoothScroll } from "@/components/scenes";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "SORYTH — From Ideas to Impact" },
-      { name: "description", content: "SORYTH is a multidisciplinary business ecosystem: brand, growth, intelligence, ventures, technology and people working as one team." },
-      { property: "og:title", content: "SORYTH — From Ideas to Impact" },
-      { property: "og:description", content: "One connected ecosystem. Multiple capabilities. Measurable impact." },
-    ],
+  head: () => pageHead({
+    title: "SORYTH — One Origin. Infinite Directions. | Multidisciplinary Business Ecosystem",
+    description: "SORYTH brings strategy, creativity, technology and business intelligence together — brand, 360° marketing, research, ventures, technology and people — to help organisations build, evolve and grow.",
+    path: "/", jsonLd: [orgLd, websiteLd, faqLd(siteFaqs)],
   }),
   component: Index,
 });
 
-const CONTACT = "mailto:hello@soryth.com";
 
-const nav: [string, string][] = [
-  ["About", "about"], ["Framework", "framework"], ["Proof", "proof"],
-  ["Pricing", "pricing"], ["FAQs", "faqs"], ["Contact", "contact"],
-];
 
-const divisions: [string, string][] = [
-  ["Brand", "Positioning, identity, content"],
-  ["Growth", "GTM, sales systems, CRM"],
-  ["Intelligence", "AI, analytics, attribution"],
-  ["Ventures", "Market entry, new lines"],
-  ["Technology", "Websites, platforms, automation"],
-  ["People", "Teams, roles, culture"],
-];
 
-const stages: [string, string][] = [
-  ["Discover", "We audit your business, search, funnel and reputation — from public data, before you pay us a rupee."],
-  ["Define", "At the Day-30 gate we agree priorities, metrics and budget from your own baseline. No invented targets."],
-  ["Design", "We build the pilot: pages, booking paths, CRM workflows and content, planned as one system."],
-  ["Deliver", "We run it in a pilot market, report every week and fix whatever leaks."],
-  ["Develop", "We scale what worked and drop what didn't. Every decision, with evidence."],
-];
 
 const findings: [string, string, string][] = [
   ["~90%", "of a national brand's search decline sat in blog pages that sold nothing.", "Search"],
@@ -52,27 +34,13 @@ const findings: [string, string, string][] = [
   ["10", "priorities, ranked by commercial impact, each with a KPI and an owner.", "Roadmap"],
 ];
 
-const plans: [string, string, string, string[], string][] = [
-  ["Brand audit", "₹25,000", "Best for teams who want an honest outside read before committing to anything bigger.", ["Business and search audit", "Competitor benchmark", "Ranked fix list"], "bg-petal text-plum"],
-  ["Diagnostic sprint", "₹2,20,000", "Best for businesses that know demand is leaking but not where — 30 days to find it and measure it.", ["Funnel diagnostics", "Attribution and reporting set-up", "Day-30 decision gate"], "bg-gold text-obsidian"],
-  ["90-day programme", "₹3,00,000", "Best for leaders ready to diagnose, pilot and run — multiple divisions under one engagement lead.", ["Everything in the sprint", "Pilot build and conversion fixes", "Monthly growth and content partnership"], "bg-ivory text-plum"],
-];
 
-const faqs: [string, string][] = [
-  ["Is SORYTH an agency?", "No. We're a multidisciplinary business transformation partner — six divisions under one leadership, so strategy and execution never get lost between vendors."],
-  ["Do you guarantee results?", "We don't promise numbers we haven't measured. Targets are set from your own baseline at the Day-30 gate, then tracked every week."],
-  ["Do I need all six divisions?", "Rarely. Every engagement starts with your origin — the problem you bring — and we bring only the divisions it needs."],
-  ["How does pricing work?", "Fixed fees in INR, ex-GST, from our own 2026 rate card. Ad spend and shoots are billed at cost, separately."],
-  ["How fast can we start?", "A discovery call this week. A diagnostic sprint the week after."],
-  ["What does SORYTH mean?", "The Orbit Origin: your idea sits at the centre, and our capabilities orbit it until it becomes impact."],
-];
 
 const scene = "scene-card relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-24 text-center md:px-10";
 const big = "display-caps mx-auto max-w-6xl text-[11vw] md:text-[6.4vw]";
 
 function Index() {
   useSmoothScroll();
-  const [menu, setMenu] = useState(false);
   const [faq, setFaq] = useState<number | null>(0);
   const originRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLElement>(null);
@@ -84,32 +52,7 @@ function Index() {
 
   return (
     <main className="overflow-x-clip bg-obsidian">
-      {/* Chrome */}
-      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-4 md:px-8">
-        <a href="#top" className="display-caps rounded-full bg-obsidian px-4 py-2 text-sm tracking-[0.3em] text-ivory">Soryth</a>
-        <div className="flex gap-2">
-          <a href={CONTACT} className="hidden rounded-full border border-gold bg-obsidian px-4 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-gold transition hover:bg-gold hover:text-obsidian md:block">Book a call →</a>
-          <button onClick={() => setMenu(true)} className="rounded-full bg-gold px-4 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-obsidian">☰ Menu</button>
-        </div>
-      </header>
-      <AnimatePresence>
-        {menu && (
-          <motion.div initial={{ clipPath: "circle(0% at 95% 4%)" }} animate={{ clipPath: "circle(150% at 95% 4%)" }} exit={{ clipPath: "circle(0% at 95% 4%)" }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="fixed inset-0 z-[60] flex flex-col bg-plum p-6 text-ivory md:p-12">
-            <button onClick={() => setMenu(false)} className="self-end rounded-full bg-gold px-4 py-2 font-display text-xs font-extrabold uppercase text-obsidian">× Close</button>
-            <nav className="mt-8 flex flex-col">
-              {nav.map(([label, id], i) => (
-                <button key={id} onClick={() => { setMenu(false); setTimeout(() => go(id), 400); }}
-                  className="group flex items-baseline gap-4 border-b border-ivory/10 py-3 text-left">
-                  <span className="display-caps text-5xl transition group-hover:translate-x-3 group-hover:text-gold md:text-7xl">{label}</span>
-                  <span className="font-mono text-sm text-gold">0{i + 1}</span>
-                </button>
-              ))}
-            </nav>
-            <p className="eyebrow mt-auto text-orchid">Strategic · Connected · Evidence-led · Transparent</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <SiteHeader />
 
       <PhoenixCompanion />
 
@@ -119,8 +62,9 @@ function Index() {
         <Keeper framing="hero" className="absolute inset-y-0 right-[-30vw] my-auto h-[70vh] w-[110vw] opacity-50 md:right-[-8vw] md:h-[90vh] md:w-[62vw] md:opacity-90" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_60%,var(--obsidian)_30%,transparent_75%)]" />
         <div className="relative z-10 mt-24 w-full max-w-6xl text-left">
-          <Words as="h1" text="The business partner growing companies call when their ideas need to *turn into impact*"
-            className="display-caps text-[10vw] md:text-[5.6vw]" accentClass="text-gold" />
+          <Words as="h1" text="One origin. *Infinite directions.*"
+            className="display-caps text-[12vw] md:text-[7vw]" accentClass="text-gold" />
+          <Fade delay={0.7}><p className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/80 md:text-xl">We bring strategy, creativity, technology and business intelligence together to help organisations build, evolve and grow.</p></Fade>
           <Fade delay={0.9} className="mt-10 flex flex-wrap items-center gap-4">
             <a href={CONTACT} className="rounded-full bg-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-obsidian">Book a call →</a>
             <button onClick={() => go("band")} className="eyebrow text-ivory/60">Scroll ↓</button>
@@ -148,6 +92,15 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* Positioning */}
+      <section data-phoenix="positioning" className={`${scene} bg-plum text-ivory`}>
+        <Words text="Beyond the boundaries of *a single discipline.*" className={big} accentClass="text-gold" />
+        <Fade delay={0.5}><p className="mx-auto mt-10 max-w-2xl text-lg leading-relaxed text-ivory/80 md:text-xl">SORYTH brings together specialist capabilities across brand, growth, intelligence, ventures, technology and people. We connect ideas with expertise and strategy with execution to solve complex business challenges.</p></Fade>
+      </section>
+
+      {/* Brand philosophy: the six letters */}
+      <div data-phoenix="letters"><Letters letters={letters} /></div>
 
       {/* 3 · The fork */}
       <section data-phoenix="about" id="about" className={`${scene} bg-petal text-plum`}>
@@ -186,23 +139,53 @@ function Index() {
       </section>
 
       {/* 6 · Framework (pinned) */}
-      <div id="framework" data-phoenix="framework"><FlightJourney stages={stages} /></div>
+      <div id="framework" data-phoenix="framework"><FlightJourney stages={siteStages.map((x) => [x.name, x.text] as [string, string])} /></div>
 
       {/* 7 · Divisions */}
       <section data-phoenix="divisions" className={`${scene} bg-plum text-ivory`}>
         <div className="grid w-full max-w-6xl items-center gap-12 text-left md:grid-cols-2">
           <Words text="Across six divisions that orbit *your origin*" className="display-caps text-[10vw] md:text-[4.6vw]" accentClass="text-gold" />
           <div className="rounded-3xl bg-petal p-4 text-plum md:p-6">
-            {divisions.map(([d, t], i) => (
-              <motion.div key={d} initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+            {siteDivisions.map(({ slug, name: d, short: t }, i) => (
+              <motion.div key={slug} initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
                 transition={{ delay: i * 0.08, duration: 0.6 }}
                 className="group flex items-baseline justify-between gap-4 border-b border-plum/15 py-3 last:border-0">
                 <span className="font-mono text-xs text-plum/50">0{i + 1}</span>
-                <span className="display-caps flex-1 text-2xl transition group-hover:translate-x-2 group-hover:text-orchid-deep md:text-3xl">{d}</span>
+                <Link to="/divisions/$slug" params={{ slug }} className="display-caps flex-1 text-2xl transition group-hover:translate-x-2 group-hover:text-orchid-deep md:text-3xl">{d}</Link>
                 <span className="accent text-right text-lg text-plum/70">{t}</span>
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 360° marketing */}
+      <section data-phoenix="m360" className={`${scene} bg-obsidian text-ivory`}>
+        <Words text="Every touchpoint. *One connected strategy.*" className={big} accentClass="text-gold" />
+        <Fade delay={0.4}><p className="mx-auto mt-8 max-w-2xl text-lg text-ivory/80">From the first brand impression to the final conversion, we connect brand, content, digital acquisition, PR, search and offline activations under one plan — and measure all of it.</p></Fade>
+        <div className="mx-auto mt-12 flex max-w-4xl flex-wrap justify-center gap-2">
+          {["Strategy", "Creative", "Social", "Performance", "SEO · AEO · GEO", "PR", "Influencers", "Events", "Offline", "Web & CRO", "Automation", "Analytics"].map((c, i) => (
+            <motion.span key={c} initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 + i * 0.05 }}
+              className="rounded-full border border-gold/40 px-4 py-2 font-mono text-xs uppercase tracking-wider text-gold">{c}</motion.span>
+          ))}
+        </div>
+        <Fade delay={0.9}><Link to="/services/$slug" params={{ slug: "360-marketing" }} className="mt-12 inline-block rounded-full bg-gold px-6 py-3 font-display text-sm font-extrabold uppercase text-obsidian">Explore 360° marketing →</Link></Fade>
+      </section>
+
+      {/* Industries */}
+      <section data-phoenix="industries" className={`${scene} bg-ivory text-plum`}>
+        <Words text="Different industries. *Connected thinking.*" className={big} accentClass="text-orchid-deep" />
+        <div className="mt-14 grid w-full max-w-6xl gap-4 text-left md:grid-cols-4">
+          {industries.map((ind, i) => (
+            <motion.div key={ind.slug} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.6 }}>
+              <Link to="/industries/$slug" params={{ slug: ind.slug }} className="group flex h-full flex-col rounded-3xl bg-plum p-6 text-ivory transition hover:-translate-y-1">
+                <span className="font-mono text-xs text-gold">0{i + 1}</span>
+                <span className="display-caps mt-2 text-xl">{ind.name}</span>
+                <span className="accent mt-2 text-xl text-gold">{ind.tagline}</span>
+                <span className="mt-auto pt-6 font-mono text-xs uppercase text-ivory/70 group-hover:text-gold">Explore →</span>
+              </Link>
+            </motion.div>
+          ))}
         </div>
       </section>
 
@@ -281,7 +264,7 @@ function Index() {
           <Words text="Pricing" className="display-caps text-[22vw] leading-[0.8] text-gold md:text-[14vw]" />
           <p className="accent mt-2 text-2xl text-ivory/70">fixed fees, no surprise retainers</p>
           <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {plans.map(([name, price, text, items, tone], i) => (
+            {sitePlans.map(({ name, price, who: text, includes: items, receive, next }, i) => { const tone = ["bg-petal text-plum", "bg-gold text-obsidian", "bg-ivory text-plum"][i]; return (
               <Fade key={name} delay={i * 0.12} className={`flex flex-col rounded-3xl p-8 ${tone}`}>
                 <h3 className="display-caps text-2xl">{name}</h3>
                 <p className="eyebrow mt-6 opacity-60">Starts at</p>
@@ -289,9 +272,11 @@ function Index() {
                 <p className="mt-1 text-sm opacity-70">+ GST</p>
                 <p className="mt-6 text-base">{text}</p>
                 <ul className="mt-6 space-y-2 text-sm">{items.map((x) => <li key={x}>✦ {x}</li>)}</ul>
+                <p className="mt-6 text-sm"><span className="eyebrow block opacity-60">You receive</span>{receive}</p>
+                <p className="mt-3 text-sm"><span className="eyebrow block opacity-60">What happens next</span>{next}</p>
                 <a href={CONTACT} className="mt-auto inline-block self-start rounded-full bg-obsidian px-5 py-2.5 pt-2.5 font-display text-xs font-extrabold uppercase text-ivory [margin-top:2rem]">Book a call →</a>
               </Fade>
-            ))}
+            ); })}
           </div>
           <p className="mt-6 text-sm text-ivory/50">INR, ex-GST, from the SORYTH 2026 rate card. Ad spend and shoots billed separately.</p>
         </div>
@@ -301,12 +286,12 @@ function Index() {
       <section data-phoenix="faqs" id="faqs" className="bg-gold px-5 pt-24 text-obsidian md:px-10">
         <div className="mx-auto flex max-w-6xl items-end justify-between">
           <Words text="FAQs" className="display-caps text-[22vw] leading-[0.8] md:text-[14vw]" />
-          <span className="accent mb-4 rotate-6 rounded-full bg-obsidian px-5 py-3 text-xl text-gold">{faqs.length} honest answers</span>
+          <span className="accent mb-4 rotate-6 rounded-full bg-obsidian px-5 py-3 text-xl text-gold">{siteFaqs.length} honest answers</span>
         </div>
       </section>
       <section className="bg-ivory px-5 py-16 text-plum md:px-10">
         <div className="mx-auto max-w-4xl">
-          {faqs.map(([q, a], i) => (
+          {siteFaqs.map(([q, a], i) => (
             <div key={q} className="border-b border-plum/15">
               <button onClick={() => setFaq(faq === i ? null : i)} className="flex w-full items-center gap-6 py-6 text-left">
                 <span className="accent text-2xl text-orchid-deep">{i + 1}</span>
@@ -333,12 +318,8 @@ function Index() {
           <Words text="Let's take your next chapter from ideas *to impact.*" className={big} accentClass="text-gold" />
           <Fade delay={0.6}><a href={CONTACT} className="mt-12 inline-block rounded-full bg-gold px-8 py-4 font-display text-base font-extrabold uppercase text-obsidian transition hover:scale-105">Book a call →</a></Fade>
         </div>
-        <footer className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center justify-between gap-2 px-8 py-6 text-sm text-ivory/50 md:flex-row">
-          <span className="display-caps tracking-[0.3em] text-ivory">Soryth</span>
-          <span className="accent text-lg">From Ideas to Impact</span>
-          <span>© 2026 SORYTH</span>
-        </footer>
       </section>
+      <SiteFooter />
     </main>
   );
 }

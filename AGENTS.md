@@ -29,3 +29,5 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 - The signature character (Eternal Phoenix) is one master artwork: <Keeper> (hero/origin/closing), <PhoenixCompanion> (travels between data-phoenix sections) and <FlightJourney> (sideways 5D chapter) all live in src/components/keeper and share LivePhoenix (transparent wing-beat video, still fallback for Safari/reduced motion) — one character for every appearance.
+- All site copy lives in src/content/site.ts; division/industry/service pages are $slug templates reading it, and the sitemap is generated from it — add an entry, never a new page file.
+- Every indexable route builds its head with pageHead() from src/lib/seo.ts (title, description, canonical, social tags, breadcrumb + JSON-LD) so SEO stays consistent.
