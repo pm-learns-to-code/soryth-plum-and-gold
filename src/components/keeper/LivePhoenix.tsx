@@ -9,7 +9,7 @@ import { autoplayRef, isAppleWebKit } from "@/lib/autoplay";
 export function LivePhoenix({ flip = false, className = "" }: { flip?: boolean; className?: string }) {
   const [safari, setSafari] = useState<boolean | null>(null);
   useEffect(() => {
-    setSafari(isAppleWebKit());
+    setSafari(isAppleWebKit() || window.matchMedia("(pointer: coarse)").matches);
   }, []);
   const style = { transform: flip ? "scaleX(-1)" : undefined };
   if (safari !== false)

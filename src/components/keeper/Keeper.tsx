@@ -1,8 +1,9 @@
-import { autoplayRef } from "@/lib/autoplay";
-import { useEffect, useRef } from "react";
+import { autoplayRef, isAppleWebKit } from "@/lib/autoplay";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useMotionValue, useMotionValueEvent, useSpring, useTransform, useMotionTemplate, animate, useReducedMotion } from "motion/react";
 import phoenix from "@/assets/golden_phoenix.png.asset.json";
 import flight from "@/assets/phoenix_flight_720.mp4.asset.json";
+import flightAnim from "@/assets/phoenix_flight_anim.webp.asset.json";
 
 /**
  * The Eternal Phoenix — Soryth's signature character, rendered from the master artwork.
@@ -20,6 +21,10 @@ export function Keeper({ framing = "hero", mode = "intro", target, className = "
   const my = useSpring(0, { stiffness: 40, damping: 18 });
   const lx = useMotionValue(50), ly = useMotionValue(40);
   const box = useRef<HTMLDivElement>(null);
+  // phones/tablets: browsers there may refuse to autoplay video (battery saver, data saver, in-app browsers),
+  // so they get the same loop as an animated image, which always plays the moment the page opens
+  const [touch, setTouch] = useState<boolean | null>(null);
+  useEffect(() => { setTouch(window.matchMedia("(pointer: coarse)").matches || isAppleWebKit()); }, []);
 
   useEffect(() => {
     if (mode !== "intro" || still) return;
@@ -62,7 +67,7 @@ export function Keeper({ framing = "hero", mode = "intro", target, className = "
         <motion.div className={`relative aspect-[1672/941] max-h-full w-full ${still ? "" : "animate-[phoenix-float_7s_ease-in-out_infinite]"}`}
           style={{ scaleX: wings, filter, WebkitMaskImage: mask, maskImage: mask }}>
           {/* the slow wing-beat loop is the character itself, so it plays even with Reduce Motion on */}
-          {<video src={flight.url} poster={phoenix.url} autoPlay muted loop playsInline preload={mode === "intro" ? "auto" : "metadata"} ref={autoplayRef()} className="h-full w-full object-cover" />}
+          {touch === null ? <img src={phoenix.url} alt="" className="h-full w-full object-cover" draggable={false} /> : touch ? <img src={flightAnim.url} alt="" className="h-full w-full object-cover" draggable={false} /> : <video src={flight.url} poster={phoenix.url} autoPlay muted loop playsInline preload={mode === "intro" ? "auto" : "metadata"} ref={autoplayRef()} className="h-full w-full object-cover" />}
           <motion.div className="absolute inset-0 mix-blend-overlay" style={{ backgroundImage: light }} />
           {!still && <div className="absolute inset-0 animate-[phoenix-sheen_9s_ease-in-out_infinite] bg-[linear-gradient(110deg,transparent_40%,color-mix(in_oklab,var(--ivory)_18%,transparent)_50%,transparent_60%)] bg-[length:250%_100%] mix-blend-overlay" />}
         </motion.div>
