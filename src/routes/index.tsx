@@ -9,8 +9,9 @@ import arteeImg from "@/assets/artee-makhija.png.asset.json";
 import pratikImg from "@/assets/pratik-mishra.jpg.asset.json";
 import { Link } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter } from "@/components/site/Shell";
-import { CONTACT, faqs as siteFaqs, plans as sitePlans, stages as siteStages, divisions as siteDivisions, industries, services, letters } from "@/content/site";
+import { CONTACT, faqs as siteFaqs, plans as sitePlans, stages as siteStages, industries, services, letters } from "@/content/site";
 import { pageHead, orgLd, websiteLd, faqLd } from "@/lib/seo";
+import { SplitServices } from "@/components/site/SplitServices";
 import { Letters } from "@/components/site/Letters";
 import { Words, Fade, Trail, OrbitMark, Marquee, Choice, Bars, useSmoothScroll } from "@/components/scenes";
 
@@ -141,23 +142,8 @@ function Index() {
       {/* 6 · Framework (pinned) */}
       <div id="framework" data-phoenix="framework"><FlightJourney stages={siteStages.map((x) => [x.name, x.text] as [string, string])} /></div>
 
-      {/* 7 · Divisions */}
-      <section data-phoenix="divisions" className={`${scene} bg-plum text-ivory`}>
-        <div className="grid w-full max-w-6xl items-center gap-12 text-left md:grid-cols-2">
-          <Words text="Across six divisions that orbit *your origin*" className="display-caps text-[10vw] md:text-[4.6vw]" accentClass="text-gold" />
-          <div className="rounded-3xl bg-petal p-4 text-plum md:p-6">
-            {siteDivisions.map(({ slug, name: d, short: t }, i) => (
-              <motion.div key={slug} initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-                transition={{ delay: i * 0.08, duration: 0.6 }}
-                className="group flex items-baseline justify-between gap-4 border-b border-plum/15 py-3 last:border-0">
-                <span className="font-mono text-xs text-plum/50">0{i + 1}</span>
-                <Link to="/divisions/$slug" params={{ slug }} className="display-caps flex-1 text-2xl transition group-hover:translate-x-2 group-hover:text-orchid-deep md:text-3xl">{d}</Link>
-                <span className="accent text-right text-lg text-plum/70">{t}</span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 7 · Services — split screen */}
+      <div data-phoenix="divisions"><SplitServices /></div>
 
       {/* 360° marketing */}
       <section data-phoenix="m360" className={`${scene} bg-obsidian text-ivory`}>

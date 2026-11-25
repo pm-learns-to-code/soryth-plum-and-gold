@@ -19,7 +19,7 @@ const JOURNEY: Record<string, Stop> = {
   fix:       { x: 10, y: 78, w: 12, perch: true, say: "Then we fix them — together." },
   // hand-off: it lands where the sideways chapter's phoenix starts, then that one takes over
   framework: { x: 22, y: 80, w: 22, hidden: true },
-  divisions: { x: 10, y: 82, w: 11, perch: true, say: "Six divisions. One wingspan." },
+  divisions: { x: 50, y: 110, w: 11, hidden: true },
   askproof:  { x: 86, y: 78, w: 12, perch: true, say: "Fair question…" },
   proof:     { x: 93, y: 22, w: 9, perch: true },
   rupee:     { x: 88, y: 80, w: 11, perch: true },
