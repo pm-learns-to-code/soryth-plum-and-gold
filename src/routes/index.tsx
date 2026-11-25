@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { Keeper } from "@/components/keeper/Keeper";
 import { Embers, useEmberScroll } from "@/components/keeper/Embers";
+import { PhoenixCompanion } from "@/components/keeper/PhoenixCompanion";
 import { motion, AnimatePresence } from "motion/react";
 import arteeImg from "@/assets/artee-makhija.png.asset.json";
 import pratikImg from "@/assets/pratik-mishra.jpg.asset.json";
@@ -109,8 +110,10 @@ function Index() {
         )}
       </AnimatePresence>
 
+      <PhoenixCompanion />
+
       {/* 1 · Hero */}
-      <section id="top" ref={heroRef} className={`${scene} bg-obsidian text-ivory`}>
+      <section data-phoenix="top" id="top" ref={heroRef} className={`${scene} bg-obsidian text-ivory`}>
         <Embers intensity={heroEmbers} className="absolute inset-0" />
         <Keeper framing="hero" className="absolute inset-y-0 right-[-30vw] my-auto h-[70vh] w-[110vw] opacity-50 md:right-[-8vw] md:h-[90vh] md:w-[62vw] md:opacity-90" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_60%,var(--obsidian)_30%,transparent_75%)]" />
@@ -132,7 +135,7 @@ function Index() {
       </section>
 
       {/* 2b · The Infinite Origin — full reveal of the Keeper */}
-      <section id="origin" ref={originRef} className="relative h-[200svh] bg-obsidian text-ivory">
+      <section data-phoenix="origin" id="origin" ref={originRef} className="relative h-[200svh] bg-obsidian text-ivory">
         <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-end">
           <Keeper framing="origin" mode="scroll" target={originRef} className="absolute inset-x-0 top-0 h-[78%]" />
           <Embers intensity={originEmbers} className="absolute inset-0" />
@@ -146,13 +149,13 @@ function Index() {
       </section>
 
       {/* 3 · The fork */}
-      <section id="about" className={`${scene} bg-petal text-plum`}>
+      <section data-phoenix="about" id="about" className={`${scene} bg-petal text-plum`}>
         <Words text="Do you have an idea that *deserves to grow?*" className={big} accentClass="text-orchid-deep" />
         <Choice onYes={() => go("hello")} />
       </section>
 
       {/* 4 · Hello */}
-      <section id="hello" className={`${scene} bg-plum text-ivory`}>
+      <section data-phoenix="hello" id="hello" className={`${scene} bg-plum text-ivory`}>
         <Words as="p" text="Hi, we're *Artee & Pratik*" className="display-caps text-[9vw] md:text-[5vw]" accentClass="text-gold" />
         <Fade delay={0.3}><p className="eyebrow mt-4 text-orchid">Co-founders · Strategy, brand, product & technology</p></Fade>
         <div className="mt-14 flex flex-wrap justify-center gap-8">
@@ -172,20 +175,20 @@ function Index() {
       </section>
 
       {/* 5 · What we do */}
-      <section className={`${scene} bg-gold text-obsidian`}>
+      <section data-phoenix="leaks" className={`${scene} bg-gold text-obsidian`}>
         <Words text="We help growing businesses find exactly *where demand leaks.*" className={big} accentClass="text-plum" />
         <Trail d="M1200 60 C 800 200, 400 0, 0 140" tone="plum" className="bottom-4" />
       </section>
-      <section className={`${scene} bg-ivory text-plum`}>
+      <section data-phoenix="fix" className={`${scene} bg-ivory text-plum`}>
         <Words text="Then we fix it — brand, growth and tech — *as one team.*" className={big} accentClass="text-orchid-deep" />
         <Fade delay={0.6}><p className="mx-auto mt-10 max-w-xl text-lg text-plum/75">No relay race between an agency, a developer and a consultant. One engagement lead, the divisions your problem needs, and one set of numbers.</p></Fade>
       </section>
 
       {/* 6 · Framework (pinned) */}
-      <div id="framework"><FrameworkPinned stages={stages} /></div>
+      <div id="framework" data-phoenix="framework"><FrameworkPinned stages={stages} /></div>
 
       {/* 7 · Divisions */}
-      <section className={`${scene} bg-plum text-ivory`}>
+      <section data-phoenix="divisions" className={`${scene} bg-plum text-ivory`}>
         <div className="grid w-full max-w-6xl items-center gap-12 text-left md:grid-cols-2">
           <Words text="Across six divisions that orbit *your origin*" className="display-caps text-[10vw] md:text-[4.6vw]" accentClass="text-gold" />
           <div className="rounded-3xl bg-petal p-4 text-plum md:p-6">
@@ -203,7 +206,7 @@ function Index() {
       </section>
 
       {/* 8 · Show 'em */}
-      <section className={`${scene} bg-orchid text-obsidian`}>
+      <section data-phoenix="askproof" className={`${scene} bg-orchid text-obsidian`}>
         <motion.div initial={{ scale: 0.6, opacity: 0, rotate: -6 }} whileInView={{ scale: 1, opacity: 1, rotate: -3 }} viewport={{ once: true, amount: 0.5 }}
           transition={{ type: "spring", stiffness: 120, damping: 14 }}
           className="relative rounded-[3rem] bg-ivory px-10 py-12 md:px-20 md:py-16">
@@ -218,7 +221,7 @@ function Index() {
       </section>
 
       {/* 9 · The stat */}
-      <section id="proof" className={`${scene} bg-ivory text-plum`}>
+      <section data-phoenix="proof" id="proof" className={`${scene} bg-ivory text-plum`}>
         <div className="w-full max-w-5xl">
           <p className="eyebrow text-orchid-deep">Before our first meeting, we audited</p>
           <Words text="48 clinics of a *national chain*" className="display-caps mt-3 text-[10vw] md:text-[5.5vw]" accentClass="text-orchid-deep" />
@@ -231,14 +234,14 @@ function Index() {
       </section>
 
       {/* 10 · Narrative run */}
-      <section className={`${scene} bg-obsidian text-ivory`}>
+      <section data-phoenix="rupee" className={`${scene} bg-obsidian text-ivory`}>
         <Words text="By finding the leaks *first,*" className={big} accentClass="text-gold" />
         <Trail d="M0 20 C 300 200, 900 0, 1200 180" className="bottom-0" />
       </section>
       <section className={`${scene} bg-plum-2 text-ivory`}>
         <Words text="every rupee you spend *works harder*" className={big} accentClass="text-gold" />
       </section>
-      <section className={`${scene} bg-petal text-plum`}>
+      <section data-phoenix="measure" className={`${scene} bg-petal text-plum`}>
         <Words text="and growth stops being a guess. It becomes *measurable.*" className={big} accentClass="text-orchid-deep" />
         <Fade delay={0.8} className="mt-16">
           <p className="accent text-3xl text-plum/70">Our work here is done.</p>
@@ -247,7 +250,7 @@ function Index() {
       </section>
 
       {/* 11 · Stacked findings */}
-      <section id="cards" className="relative bg-ivory px-5 pt-24 pb-[30vh] text-plum md:px-10">
+      <section data-phoenix="cards" id="cards" className="relative bg-ivory px-5 pt-24 pb-[30vh] text-plum md:px-10">
         <div className="mx-auto max-w-5xl">
           <p className="display-caps text-center text-[18vw] leading-[0.8] text-orchid-deep md:text-[13vw]">Found</p>
           <p className="accent mt-4 text-center text-2xl text-plum/70">in recent diagnostics — before anyone signed anything</p>
@@ -272,7 +275,7 @@ function Index() {
       </section>
 
       {/* 12 · Pricing */}
-      <section id="pricing" className="relative bg-obsidian px-5 py-28 text-ivory md:px-10">
+      <section data-phoenix="pricing" id="pricing" className="relative bg-obsidian px-5 py-28 text-ivory md:px-10">
         <div className="mx-auto max-w-6xl">
           <Words text="Pricing" className="display-caps text-[22vw] leading-[0.8] text-gold md:text-[14vw]" />
           <p className="accent mt-2 text-2xl text-ivory/70">fixed fees, no surprise retainers</p>
@@ -294,7 +297,7 @@ function Index() {
       </section>
 
       {/* 13 · FAQs */}
-      <section id="faqs" className="bg-gold px-5 pt-24 text-obsidian md:px-10">
+      <section data-phoenix="faqs" id="faqs" className="bg-gold px-5 pt-24 text-obsidian md:px-10">
         <div className="mx-auto flex max-w-6xl items-end justify-between">
           <Words text="FAQs" className="display-caps text-[22vw] leading-[0.8] md:text-[14vw]" />
           <span className="accent mb-4 rotate-6 rounded-full bg-obsidian px-5 py-3 text-xl text-gold">{faqs.length} honest answers</span>
@@ -321,7 +324,7 @@ function Index() {
       </section>
 
       {/* 14 · Finale */}
-      <section id="contact" ref={contactRef} className={`${scene} bg-plum text-ivory`}>
+      <section data-phoenix="contact" id="contact" ref={contactRef} className={`${scene} bg-plum text-ivory`}>
         <Keeper framing="origin" mode="retreat" target={contactRef} className="absolute inset-0 opacity-50" />
         <OrbitMark className="absolute -bottom-[20vw] left-1/2 w-[70vw] -translate-x-1/2 opacity-40 md:w-[40vw]" />
         <Embers intensity={contactEmbers} className="absolute inset-0" />
