@@ -188,7 +188,7 @@ export function Bars({ rows, max, min, fmt = (v: number) => v.toFixed(2) }: { ro
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   return (
-    <div ref={ref} className="grid grid-cols-5 items-end gap-2 border-t-2 border-plum pt-4 md:gap-4" style={{ height: "22rem" }}>
+    <div ref={ref} className="grid items-end gap-2 border-t-2 border-plum pt-4 md:gap-4" style={{ height: "22rem", gridTemplateColumns: `repeat(${rows.length}, minmax(0, 1fr))` }}>
       {rows.map(([label, v, note], i) => (
         <div key={label} className="flex h-full flex-col justify-end">
           <p className="eyebrow mb-auto text-plum">{label}</p>

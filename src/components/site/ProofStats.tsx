@@ -1,19 +1,19 @@
 import { Bars, Fade, Words } from "@/components/scenes";
 
-type Story = { client: string; eyebrow: string; head: string; body: string; rows: [string, number, string][]; min: number; max: number; unit: "rating" | "pct" | "x"; note: string; bg: string };
+type Story = { client: string; eyebrow: string; head: string; body: string; rows: [string, number, string][]; min: number; max: number; unit: "rating" | "pct" | "x" | "n"; note: string; bg: string };
 
-/* Work proof as statistics. First story is a real diagnostic; the rest are clearly labelled example report formats, never claimed as client results. */
+/* Work proof as statistics. Real diagnostic findings only, framed by service; clients stay anonymous. */
 const STORIES: Story[] = [
-  { client: "Healthcare · Clinic chain", eyebrow: "Before our first meeting, we audited", head: "48 clinics of a *national chain*", body: "The brand was strong everywhere — but not equally strong. Weighted Google rating by city, from public listings:",
-    rows: [["Surat", 4.9, "590 reviews/clinic"], ["Ahmedabad", 4.77, "981"], ["Delhi", 4.76, "896"], ["Pune", 4.73, "863"], ["Mumbai", 4.72, "—"]], min: 4.6, max: 4.95, unit: "rating", note: "Real diagnostic · showing 5 of the cities sampled · public data · client name kept private", bg: "bg-ivory" },
-  { client: "Growth · How we report a campaign", eyebrow: "Example of what we track for every client", head: "One campaign, *five* channels", body: "Each campaign gets a scorecard like this — growth in enquiries per channel versus the 90 days before:",
-    rows: [["Google", 3.1, "map searches"], ["Instagram", 2.6, "reel reach"], ["Delivery", 1.8, "app orders"], ["WhatsApp", 1.6, "bookings"], ["Walk-ins", 1.3, "per week"]], min: 1, max: 3.2, unit: "x", note: "Illustrative scorecard · the format we report in", bg: "bg-petal" },
-  { client: "Intelligence · Where revenue comes from", eyebrow: "Example of the first map we draw", head: "Know which channel *pays*", body: "Before spending more, we show where sales really come from — share of revenue by channel:",
-    rows: [["Website", 34, "own store"], ["Stores", 28, "offline"], ["Marketplaces", 21, "platforms"], ["Instagram", 11, "shop + DMs"], ["Corporate", 6, "gifting"]], min: 0, max: 36, unit: "pct", note: "Illustrative revenue map · the format we report in", bg: "bg-ivory" },
-  { client: "Technology & People · Process speed", eyebrow: "Example of how we measure a new system", head: "Every stage, *faster*", body: "When we rebuild a sales or hiring process, we track the time saved at each stage:",
-    rows: [["Lead → call", 62, "% faster"], ["Call → proposal", 48, "% faster"], ["Proposal → yes", 35, "% faster"], ["Onboarding", 41, "% faster"], ["Invoicing", 55, "% faster"]], min: 0, max: 65, unit: "pct", note: "Illustrative process report · the format we report in", bg: "bg-petal" },
+  { client: "Reputation · Multi-city brand", eyebrow: "Before our first meeting, we audited", head: "48 locations across *India*", body: "The brand was strong everywhere — but not equally strong. Weighted Google rating by city, from public listings:",
+    rows: [["Surat", 4.9, "590 reviews/site"], ["Ahmedabad", 4.77, "981"], ["Delhi", 4.76, "896"], ["Pune", 4.73, "863"], ["Mumbai", 4.72, "—"]], min: 4.6, max: 4.95, unit: "rating", note: "Showing 5 of the cities sampled · public data", bg: "bg-ivory" },
+  { client: "SEO · Content audit", eyebrow: "We found demand leaking from", head: "Pages that *stopped* working", body: "Old blog pages had lost most of their search visits — traffic nobody was watching:",
+    rows: [["At peak", 100, "search visits"], ["Today", 10, "~90% lower"]], min: 0, max: 100, unit: "pct", note: "Indexed to peak = 100%", bg: "bg-petal" },
+  { client: "Intelligence · Competitor study", eyebrow: "Then we looked at the competition", head: "Rivals pulling *4×* the traffic", body: "The nearest rival drew around four times the organic visits:",
+    rows: [["The brand", 1, "baseline"], ["Top rival", 4, "≈4× traffic"]], min: 0, max: 4, unit: "x", note: "Estimated organic traffic, relative", bg: "bg-ivory" },
+  { client: "Strategy · Prioritisation", eyebrow: "Finally, we made it actionable", head: "48 sites, *10* to fix first", body: "Instead of fixing everything at once, we ranked where effort would return the most:",
+    rows: [["Audited", 48, "locations"], ["Fix first", 10, "highest return"]], min: 0, max: 48, unit: "n", note: "Priority list from the diagnostic", bg: "bg-petal" },
 ];
-const fmt = { rating: (v: number) => v.toFixed(2), pct: (v: number) => `${v}%`, x: (v: number) => `${v.toFixed(1)}×` };
+const fmt = { rating: (v: number) => v.toFixed(2), pct: (v: number) => `${v}%`, x: (v: number) => `${v}×`, n: (v: number) => `${v}` };
 
 export function ProofStats() {
   return (
@@ -26,7 +26,7 @@ export function ProofStats() {
             <Words text={s.head} className="display-caps mt-3 text-[10vw] md:text-[5.5vw]" accentClass="text-orchid-deep" />
             <Fade delay={0.3}><p className="mx-auto mt-4 max-w-xl text-lg text-plum/75">{s.body}</p></Fade>
             <div className="mt-12 text-left"><Bars min={s.min} max={s.max} rows={s.rows} fmt={fmt[s.unit]} /></div>
-            <p className="mt-4 text-left font-mono text-xs text-plum/60">{s.note}</p>
+            <p className="mt-4 text-left font-mono text-xs text-plum/60">{s.note} · real diagnostic · client kept private</p>
           </div>
         </section>
       ))}
