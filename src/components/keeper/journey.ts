@@ -29,8 +29,9 @@ export const birdSize = (width: number) => (width < 768 ? 72 : width < 1024 ? 10
 export function place(stop: Stop, width: number, height: number) {
   const base = birdSize(width);
   const size = base * (stop.scale ?? 1);
-  // the perched art fills the middle half of its square, so this keeps its body clear of the edge
-  const edge = base * 0.3;
+  // Keep the entire artwork inside the viewport, including the wider flying wings and glow.
+  // LivePhoenix spans 150% of the guide square, so body-only padding clips feathers at either edge.
+  const edge = size * 0.8 + 14;
   const x = stop.side === "l" ? edge : stop.side === "r" ? width - edge : (stop.x ?? 0.5) * width;
   // resting places stay fully on screen and below the header
   const y = stop.hidden ? stop.y * height : Math.min(height - size / 2 - 14, Math.max(84 + size / 2, stop.y * height));

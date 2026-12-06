@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { journeyFrame, birdSize } from "./journey";
+import { journeyFrame, birdSize, place, STOPS } from "./journey";
 
 const H = 800;
 const sections = [
@@ -15,6 +15,19 @@ const sections = [
 ];
 
 describe("Phoenix guide journey", () => {
+  it("keeps the full perched and flying artwork inside both screen edges at every visible stop", () => {
+    for (const width of [390, 820, 1083, 1308]) {
+      for (const stop of Object.values(STOPS)) {
+        if (stop.hidden) continue;
+        const f = place(stop, width, H);
+        // The flying artwork reaches 76% of the guide size from its centre.
+        expect(f.x - f.size * 0.76).toBeGreaterThanOrEqual(14);
+        expect(f.x + f.size * 0.76).toBeLessThanOrEqual(width - 14);
+        expect(f.y - f.size / 2).toBeGreaterThanOrEqual(84);
+        expect(f.y + f.size / 2).toBeLessThanOrEqual(H - 14);
+      }
+    }
+  });
   it("is visible and fully on screen while the reader is between the hero and the 5D chapter", () => {
     for (const width of [390, 820, 1308]) {
       for (let scroll = 900; scroll <= 5000; scroll += 50) {
